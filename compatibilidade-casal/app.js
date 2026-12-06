@@ -5,7 +5,7 @@
   const C = window.CC;
   const app = document.getElementById('app');
   const toastEl = document.getElementById('toast');
-  const KEY = { prog: 'cc1:progress', sent: 'cc1:sent', res: 'cc1:result', theme: 'cc1:theme' };
+  const KEY = { prog: 'cc1:progress', sent: 'cc1:sent', res: 'cc1:result', theme: 'cc1:theme', plan: 'cc1:plan:' };
   const STEPS = buildSteps();
   let state = null;          // progresso de quem está respondendo
   let justFinished = false;  // a pessoa B acabou de terminar
@@ -414,8 +414,10 @@
 
   function renderResult(d) {
     const r = C.computeResult(d.ra, d.rb);
+    const plan = C.buildPlan(r, { a: d.a, b: d.b });
     const url = linkFor('r', current.payload);
-    const shareMsg = 'O resultado do nosso teste Nós Dois 💞';
+    const shareMsg = C.shareText(r);
+    current.shareMsg = shareMsg;
     const hello = justFinished
       ? '<section class="card soft"><h2>Pronto, ' + esc(d.b) + '!</h2><p>Mande este resultado para ' + esc(d.a) + ' e combinem um momento tranquilo para lerem juntos.</p>'
         + '<div class="row"><a class="btn wa" href="' + esc(waHref(shareMsg, url)) + '" target="_blank" rel="noopener">Mandar pelo WhatsApp</a>'
@@ -428,6 +430,7 @@
       + '<div class="legend" aria-label="Cores"><span><i class="sw a"></i>' + esc(d.a) + '</span><span><i class="sw b"></i>' + esc(d.b) + '</span></div></header>'
       + hello
       + summaryCard(r, d)
+      + planCard(plan, d)
       + strengthsCard(r)
       + talksCard(r, d)
       + big5Card(r, d)
@@ -444,21 +447,90 @@
       + '<button class="btn full" data-act="copyResult">Copiar o link</button>'
       + '<button class="btn ghost full" data-act="redo">Fazer o teste de novo</button></section>';
     show(html);
+    bindPlan(current.payload);
   }
 
   function summaryCard(r, d) {
-    const parts = [
-      ['Personalidade', r.big5Score], ['Jeito de se vincular', r.attachScore], ['Comunicação', r.commScore],
-      ['Valores e planos', r.valuesScore], ['Fé', r.faithScore]
-    ];
+    const weights = r.parts.map((p) => esc(p.name.toLowerCase()) + ' ' + p.weight + '%').join(', ');
     return '<section class="card" aria-labelledby="h-sum"><h2 id="h-sum" class="center">Um retrato de vocês hoje</h2>'
-      + '<div class="ring" style="--v:' + r.overall + '" role="img" aria-label="Sintonia geral: ' + r.overall + ' de 100"><div><span><b>' + r.overall + '</b><small>sintonia hoje</small></span></div></div>'
+      + '<div class="ring" style="--v:' + r.overall + '" role="img" aria-label="Compatibilidade do casal hoje: ' + r.overall + '%. Meta: 90%.">'
+      + '<i class="goal" aria-hidden="true"></i><div><span><b>' + r.overall + '%</b><small>compatibilidade do casal hoje</small></span></div></div>'
+      + '<p class="center small muted goal-note"><i class="goal-dot" aria-hidden="true"></i>A marca no anel é a meta de 90%</p>'
       + '<p class="center"><strong>' + C.overallLabel(r.overall) + '</strong></p>'
       + '<p>' + esc(d.a) + ' e ' + esc(d.b) + ', vocês acabaram de fazer algo bonito: parar para se conhecer melhor. '
       + 'Apareceram <strong>' + r.strengths.length + ' pontos fortes</strong> e <strong>' + r.talks.length + ' conversas</strong> que merecem um momento calmo.</p>'
-      + '<p class="small muted">Esse número junta as partes do teste e é um retrato de hoje, não uma nota nem uma previsão. Nenhum casal pensa igual em tudo; o que faz diferença é conversar sobre o que apareceu aqui.</p>'
-      + '<div class="bars">' + parts.map((p) => '<div><div class="lbl"><span>' + p[0] + '</span><span class="muted">' + p[1] + '</span></div><div class="track"><div class="t"><i style="width:' + p[1] + '%;background:var(--brand)"></i></div></div></div>').join('') + '</div>'
+      + '<div class="bars">' + r.parts.map((p) => '<div><div class="lbl"><span>' + p.icon + ' ' + esc(p.name) + ' <span class="muted small">(peso ' + p.weight + '%)</span></span><b>' + p.score + '%</b></div>'
+        + '<div class="track goalbar"><div class="t" role="img" aria-label="' + esc(p.name) + ': ' + p.score + '%"><i style="width:' + p.score + '%;background:var(--brand)"></i></div></div></div>').join('') + '</div>'
+      + '<p class="small how"><strong>Como calculamos:</strong> a porcentagem geral é a média ponderada das partes, com estes pesos: ' + weights + '. A linha fina em cada barra marca 90%.</p>'
+      + '<p class="small muted">É um retrato de hoje, não uma nota nem uma previsão, e ele muda quando vocês cuidam da relação. Nenhum casal pensa igual em tudo; o que faz diferença é conversar sobre o que apareceu aqui.</p>'
       + '</section>';
+  }
+
+  /* ---------- plano para chegar a 90% ---------- */
+  function planKey(payload) {
+    let h = 5381;
+    for (let i = 0; i < payload.length; i++) h = ((h * 33) ^ payload.charCodeAt(i)) >>> 0;
+    return KEY.plan + h.toString(36);
+  }
+
+  function planCard(plan, d) {
+    const head = plan.reached
+      ? '<p class="plan-big">Vocês já passaram de 90%</p><p>Que alegria! Agora o plano é para manter o que está bom e cuidar das partes um pouco mais baixas.</p>'
+      : '<p class="plan-big">Faltam ' + plan.missing + ' ' + (plan.missing === 1 ? 'ponto' : 'pontos') + ' para 90%</p>'
+        + '<p>Juntando as ações abaixo, vocês podem sair de <strong>' + plan.current + '%</strong> para <strong>' + plan.projected + '%</strong>. As ações estão na ordem do quanto cada uma pode somar.</p>'
+        + '<div class="planbar" role="img" aria-label="Hoje ' + plan.current + '%. Com o plano, ' + plan.projected + '%. Meta 90%.">'
+        + '<i class="now" style="width:' + plan.current + '%"></i><i class="add" style="left:' + plan.current + '%;width:' + (plan.projected - plan.current) + '%"></i><span class="mark" style="left:90%"></span></div>'
+        + '<div class="planbar-legend" aria-hidden="true"><span><i class="sw now"></i>Hoje ' + plan.current + '%</span><span><i class="sw add"></i>Com o plano ' + plan.projected + '%</span><span>| meta 90%</span></div>';
+
+    const actions = plan.actions.map((a, i) => '<div class="action">'
+      + '<div class="action-top"><span class="from">' + a.icon + ' ' + esc(a.name) + '</span>'
+      + (plan.reached ? '<span class="chip ok">Para manter</span>' : '<span class="chip gain">+' + a.gain + ' ' + (a.gain === 1 ? 'ponto' : 'pontos') + '</span>') + '</div>'
+      + '<h3>' + (i + 1) + '. ' + esc(a.title) + '</h3>'
+      + (plan.reached
+        ? '<p class="small muted">Hoje: ' + a.score + '%.</p>'
+        : '<p class="small gain-text">+' + a.gain + ' ' + (a.gain === 1 ? 'ponto' : 'pontos') + ' se vocês levarem ' + esc(a.name) + ' de ' + a.score + '% para ' + a.target + '%.</p>')
+      + '<p class="note"><strong>Por que importa:</strong> ' + esc(a.why) + '</p>'
+      + (a.verse ? '<blockquote>' + esc(a.verse.text) + '<cite>' + esc(a.verse.ref) + '</cite></blockquote>' : '')
+      + '<p class="tip"><b>Frequência:</b> ' + esc(a.freq) + '</p></div>').join('');
+
+    const weeks = [0, 1, 2, 3].map((w) => '<fieldset class="week"><legend>Semana ' + (w + 1) + '</legend>'
+      + plan.actions.map((a) => {
+        const id = 'pl-' + a.part + '-' + w;
+        return '<div class="check"><input type="checkbox" id="' + id + '" data-plan="' + a.part + '-' + w + '">'
+          + '<label for="' + id + '"><span class="from">' + a.icon + ' ' + esc(a.name) + '</span>' + esc(a.steps[w]) + '</label></div>';
+      }).join('') + '</fieldset>').join('');
+
+    return '<section class="card plan" aria-labelledby="h-plan"><h2 id="h-plan">🎯 ' + (plan.reached ? 'Plano para manter acima de 90%' : 'Plano para chegar a 90%') + '</h2>'
+      + head
+      + '<p class="small muted">' + (plan.reached ? '' : 'Os pontos são uma estimativa para orientar vocês, não uma promessa. ')
+      + 'Personalidade muda pouco; comunicação, valores e fé são onde o casal mais consegue evoluir.</p>'
+      + actions
+      + '<h3 class="weeks-title">Plano de 4 semanas</h3>'
+      + '<p class="small muted">Marquem o que já fizeram. As marcações ficam salvas neste celular.</p>'
+      + '<p class="small plan-count" id="planCount" aria-live="polite"></p>'
+      + weeks
+      + '<div class="redo-box"><p><strong>Refaçam o teste em 30 dias para ver a evolução.</strong></p>'
+      + '<button class="btn pri full" data-act="redo">Refazer o teste</button></div>'
+      + '</section>';
+  }
+
+  function bindPlan(payload) {
+    const key = planKey(payload);
+    const boxes = Array.from(app.querySelectorAll('input[data-plan]'));
+    if (!boxes.length) return;
+    const saved = store.get(key);
+    const done = new Set(Array.isArray(saved) ? saved : []);
+    const count = document.getElementById('planCount');
+    const update = () => { count.textContent = done.size + ' de ' + boxes.length + ' passos feitos'; };
+    boxes.forEach((b) => {
+      b.checked = done.has(b.dataset.plan);
+      b.addEventListener('change', () => {
+        if (b.checked) done.add(b.dataset.plan); else done.delete(b.dataset.plan);
+        store.set(key, Array.from(done));
+        update();
+      });
+    });
+    update();
   }
 
   function strengthsCard(r) {
@@ -586,7 +658,7 @@
       if (s) shareLink(linkFor('c', s.payload), s.a + ' te convidou para o Nós Dois, um teste para a gente se conhecer melhor.');
     },
     copyInvite: () => { const s = store.get(KEY.sent); if (s) copyText(linkFor('c', s.payload)); },
-    shareResult: () => shareLink(linkFor('r', current.payload), 'O resultado do nosso teste Nós Dois 💞'),
+    shareResult: () => shareLink(linkFor('r', current.payload), current.shareMsg || 'O resultado do nosso teste Nós Dois 💞'),
     copyResult: () => copyText(linkFor('r', current.payload)),
     redo: () => {
       store.del(KEY.prog);

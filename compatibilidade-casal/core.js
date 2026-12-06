@@ -336,9 +336,7 @@
     ax.style = attachStyle(ax.anx, ax.avo);
     bx.style = attachStyle(bx.anx, bx.avo);
     const pk = pairKey(ax.style, bx.style);
-    const attachScore = pk === 'seguro+seguro' ? 90
-      : pk.startsWith('seguro') ? 75
-      : pk === 'ansioso+evitativo' ? 55 : 62;
+    const attachScore = attachPairScore(ax, bx, pk);
 
     const comm = COMM_ORDER.map((k) => ({ k, a: to100(groupMean(a, 'comun', k)), b: to100(groupMean(b, 'comun', k)) }));
     const commScore = Math.round(mean(comm.map((c) => (c.a + c.b) / 2)));
@@ -352,9 +350,15 @@
     const valuesScore = closeness(values);
     const faithScore = closeness(faith);
 
-    const overall = Math.round(mean([big5Score, attachScore, commScore, valuesScore, faithScore]));
+    const loveScore = loveMatch(la, lb);
+
+    const scores = { big5: big5Score, apego: attachScore, comun: commScore, amor: loveScore, valores: valuesScore, fe: faithScore };
+    const parts = PARTS.map((p) => ({ id: p.id, name: p.name, icon: p.icon, weight: p.weight, move: p.move, score: scores[p.id] }));
+    const overallExact = parts.reduce((acc, p) => acc + (p.weight * p.score) / 100, 0);
+    const overall = Math.round(overallExact);
 
     return {
+      parts, overallExact, loveScore,
       big5, big5Score,
       attach: { a: ax, b: bx, pair: pk, text: ATTACH_PAIRS[pk] }, attachScore,
       comm, commScore,
@@ -365,6 +369,22 @@
       strengths: findStrengths({ big5, ax, bx, comm, love, values, faith }),
       talks: findTalks({ big5, pk, comm, values, faith })
     };
+  }
+
+  /* Segurança no vínculo: quanto menos medo de perder (ansiedade) e menos fuga da proximidade (evitação),
+     mais seguro. Vai de 40 (os dois no máximo de medo e fuga) a 100 (os dois bem seguros).
+     O par "ansioso + evitativo" perde alguns pontos porque costuma entrar num ciclo de buscar e se afastar. */
+  function attachPairScore(ax, bx, pk) {
+    const security = (p) => 100 - (((p.anx - 1) / 4) * 50 + ((p.avo - 1) / 4) * 50);
+    const base = 40 + 0.6 * mean([security(ax), security(bx)]);
+    return Math.max(0, Math.min(100, Math.round(base - (pk === 'ansioso+evitativo' ? 8 : 0))));
+  }
+
+  /* Linguagens do amor: o quanto os dois se sentem amados de um jeito parecido.
+     Cada um faz 10 escolhas; a diferença total vai de 0 (iguais) a 20 (opostos). */
+  function loveMatch(la, lb) {
+    const diff = LOVE_ORDER.reduce((acc, k) => acc + Math.abs(la[k] - lb[k]), 0);
+    return Math.max(20, Math.round(100 - diff * 4));
   }
 
   function overallLabel(score) {
@@ -394,6 +414,194 @@
     if (d.pk === 'ansioso+evitativo') out.push({ w: 30, section: 'Vínculo', title: 'O ciclo de buscar e se afastar', ask: ['Quando eu me afasto ou busco demais, o que estou sentindo por dentro?', 'Que frase podemos combinar para pedir proximidade ou espaço sem brigar?'] });
     d.big5.filter((t) => t.band === 'diff').forEach((t) => out.push({ w: 18, section: 'Personalidade', title: TRAITS[t.k].name, ask: [TRAITS[t.k].tip] }));
     return out.sort((x, y) => y.w - x.w).slice(0, 5);
+  }
+
+  /* ---------- porcentagem e plano para chegar a 90% ----------
+     weight: peso de cada parte na porcentagem geral (somam 100).
+     move: o quanto a parte costuma mudar com esforço do casal (1 = muda bastante, 0.35 = muda pouco).
+     Personalidade muda pouco; comunicação, valores e fé são onde o casal mais consegue evoluir. */
+  const PARTS = [
+    { id: 'comun', name: 'Comunicação', icon: '💬', weight: 20, move: 1 },
+    { id: 'valores', name: 'Valores e planos', icon: '🏡', weight: 20, move: 1 },
+    { id: 'fe', name: 'Fé', icon: '✝️', weight: 20, move: 1 },
+    { id: 'apego', name: 'Vínculo', icon: '🤝', weight: 15, move: 0.7 },
+    { id: 'big5', name: 'Personalidade', icon: '🌱', weight: 15, move: 0.35 },
+    { id: 'amor', name: 'Linguagens do amor', icon: '💝', weight: 10, move: 0.55 }
+  ];
+  const GOAL = 90;
+
+  /* Exercício de uma semana para cada hábito de comunicação. */
+  const COMM_PLAN = {
+    crit: 'Troquem a crítica pelo pedido. Quando algo incomodar, usem a frase "eu me senti… quando… e preciso de…". No fim da semana, contem um ao outro como foi.',
+    desp: 'Todo dia, cada um agradece por mensagem algo específico que o outro fez. Nas discussões, combinem: nada de ironia, deboche ou revirar os olhos.',
+    defe: 'Quando o outro reclamar de algo, antes de se explicar, digam qual parte é de vocês: "nisso você tem razão, desculpa". Treinem pelo menos uma vez nesta semana.',
+    retr: 'Combinem a pausa de 20 minutos: quem precisar diz "preciso de 20 minutos e já volto", faz algo calmo e volta para terminar a conversa.',
+    repa: 'Escolham juntos um gesto ou frase de paz (um toque na mão, "vamos recomeçar?") e usem na próxima discussão. Quem receber, aceita.',
+    mapa: 'Num jantar sem celular, façam a pergunta da semana: "o que está te preocupando? o que você espera com alegria?". Anotem para lembrar depois.',
+    admi: 'Todo dia, digam uma coisa específica que admiram ou agradecem no outro. Vale bilhete, áudio ou ao vivo.'
+  };
+
+  function listJoin(items) {
+    if (items.length <= 1) return items.join('');
+    return items.slice(0, -1).join(', ') + ' e ' + items[items.length - 1];
+  }
+  function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function answerWord(v) { return lower(LIKERT[v - 1]); }
+
+  /* Quanto cada parte pode somar. Distribui os pontos que faltam entre as partes,
+     dando mais a quem tem mais espaço para crescer (distância até 100 × peso × o quanto muda).
+     Nenhuma parte passa de 100%. */
+  function splitGains(parts, need) {
+    const room = parts.map((p) => (p.weight * (100 - p.score)) / 100);
+    const total = (k) => parts.reduce((acc, p, i) => acc + room[i] * Math.min(1, k * p.move), 0);
+    let lo = 0;
+    let hi = 1 / Math.min(...parts.map((p) => p.move));
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (total(mid) >= need) hi = mid; else lo = mid;
+    }
+    return parts.map((p, i) => room[i] * Math.min(1, hi * p.move));
+  }
+
+  function planAction(id, r, n) {
+    const A = n.a;
+    const B = n.b;
+    if (id === 'comun') {
+      const low = r.comm.slice().sort((x, y) => Math.min(x.a, x.b) - Math.min(y.a, y.b) || (x.a + x.b) - (y.a + y.b)).slice(0, 3);
+      return {
+        title: 'Conversar sem machucar',
+        why: 'Os hábitos mais baixos de vocês foram ' + listJoin(low.map((c) => '"' + COMM[c.k].name + '" (' + A + ' ' + c.a + '%, ' + B + ' ' + c.b + '%)')) + '. São hábitos que se aprendem: com prática, a conversa fica mais leve rápido.',
+        freq: '3 vezes por semana, 20 minutos de conversa sem celular, e um elogio por dia.',
+        steps: [
+          COMM[low[0].k].name + ': ' + COMM_PLAN[low[0].k],
+          COMM[low[1].k].name + ': ' + COMM_PLAN[low[1].k],
+          COMM[low[2].k].name + ': ' + COMM_PLAN[low[2].k],
+          'Conversa de revisão: cada um conta um momento do mês em que sentiu o outro mais cuidadoso ao conversar. Escolham juntos o hábito que vão manter.'
+        ]
+      };
+    }
+    if (id === 'valores') {
+      const top = r.values.slice().sort((x, y) => y.dist - x.dist).slice(0, 3);
+      const far = top.filter((v) => v.dist >= 1);
+      return {
+        title: 'Alinhar os planos de vida',
+        why: far.length
+          ? 'As maiores diferenças apareceram nestes temas: ' + listJoin(far.map((v) => VALUES[v.k].topic.toLowerCase() + ' (' + A + ': ' + answerWord(v.a) + '; ' + B + ': ' + answerWord(v.b) + ')')) + '. Não é preciso pensar igual: é preciso conversar e combinar.'
+          : 'Vocês responderam igual em todos os temas. Vale confirmar os detalhes conversando.',
+        freq: '1 conversa por semana, de 30 minutos, num momento tranquilo e sem celular.',
+        steps: top.map((v) => 'Conversa sobre ' + VALUES[v.k].topic.toLowerCase() + ': ' + VALUES[v.k].ask.join(' ') + ' Ouçam antes de responder.')
+          .concat(['Escrevam juntos 3 combinados sobre o que conversaram (um papel na geladeira ou uma nota no celular dos dois).'])
+      };
+    }
+    if (id === 'fe') {
+      const top = r.faith.slice().sort((x, y) => y.dist - x.dist).slice(0, 2);
+      const f1 = FAITH[top[0].k];
+      const f2 = FAITH[top[1].k];
+      const far = top.filter((f) => f.dist >= 1);
+      return {
+        title: 'Crescer juntos na fé',
+        why: far.length
+          ? 'Vocês responderam mais diferente nestes temas: ' + listJoin(far.map((f) => FAITH[f.k].topic.toLowerCase() + ' (' + A + ': ' + answerWord(f.a) + '; ' + B + ': ' + answerWord(f.b) + ')')) + '. Práticas de fé feitas a dois aproximam o casal e dão uma linguagem comum para as decisões.'
+          : 'Vocês pensam igual sobre a fé. Viver isso junto, com constância, é o que mantém o cordão forte.',
+        freq: 'Devocional juntos 3 vezes por semana (10 minutos) e oração a dois antes de dormir.',
+        verse: { text: f1.verse, ref: f1.ref },
+        steps: [
+          'Devocional juntos 3 vezes nesta semana, 10 minutos: leiam um capítulo curto (Filipenses é uma boa escolha), contem o que tocou cada um e orem 2 minutos um pelo outro. Num dos dias, leiam ' + f1.ref + ', sobre ' + f1.topic.toLowerCase() + '.',
+          f1.topic + ': ' + f1.practice + ' Mantenham o devocional 3 vezes na semana.',
+          'Procurem um casal mentor da igreja, mais experiente, e marquem um café. "Os planos fracassam por falta de conselho, mas com muitos conselheiros dão certo" (Provérbios 15:22).',
+          f2.topic + ': ' + f2.practice + ' No devocional, leiam ' + f2.ref + '.'
+        ]
+      };
+    }
+    if (id === 'apego') {
+      const sa = ATTACH[r.attach.a.style].name.toLowerCase();
+      const sb = ATTACH[r.attach.b.style].name.toLowerCase();
+      const heavy = r.attach.pair.indexOf('misto') >= 0 || r.attach.pair === 'ansioso+ansioso';
+      return {
+        title: 'Criar segurança um no outro',
+        why: 'Hoje o jeito de se vincular de ' + A + ' aparece como ' + sa + ', e o de ' + B + ' como ' + sb + '. Esse jeito muda com o tempo quando a relação vira um lugar previsível e acolhedor.'
+          + (r.attach.pair === 'ansioso+evitativo' ? ' Vocês podem cair no ciclo de um buscar e o outro se afastar; os combinados abaixo ajudam a quebrá-lo.' : ''),
+        freq: '10 minutos por dia de conexão, sem celular.',
+        steps: [
+          'Cada um completa e conta ao outro: "eu me sinto perto de você quando…" e "eu me sinto longe quando…".',
+          'Combinem duas frases: uma para pedir proximidade ("preciso de um abraço") e outra para pedir espaço avisando que volta ("preciso de 20 minutos e já venho").',
+          'Ritual de 10 minutos no fim do dia: cada um conta o melhor e o mais difícil do dia. Quem ouve só pergunta e acolhe.',
+          'Contem um ao outro um medo que vocês têm na relação. Quem ouve responde "obrigado(a) por me contar", sem tentar resolver.'
+            + (heavy ? ' Se esses medos pesam muito, procurem um casal mentor ou uma terapia de casal.' : '')
+        ]
+      };
+    }
+    if (id === 'amor') {
+      const la = r.love.topA.map((k) => LOVE[k].name.toLowerCase());
+      const lb = r.love.topB.map((k) => LOVE[k].name.toLowerCase());
+      return {
+        title: 'Amar na linguagem do outro',
+        why: A + ' se sente mais amado(a) com ' + listJoin(la) + '; ' + B + ', com ' + listJoin(lb) + '. O jeito de se sentir amado muda pouco. O que muda é cada um aprender a falar a língua do outro.',
+        freq: '1 gesto por dia na linguagem do outro.',
+        steps: [
+          'Cada um escreve 5 gestos pequenos que fazem se sentir amado(a) e troca a lista com o outro.',
+          A + ' faz todo dia um gesto de ' + listJoin(lb) + ' para ' + B + ', usando a lista.',
+          B + ' faz todo dia um gesto de ' + listJoin(la) + ' para ' + A + ', usando a lista.',
+          'Contem um ao outro qual gesto do mês mais tocou o coração e qual vale repetir sempre.'
+        ]
+      };
+    }
+    // personalidade
+    const gaps = r.big5.slice().sort((x, y) => Math.abs(y.a - y.b) - Math.abs(x.a - x.b)).slice(0, 2);
+    return {
+      title: 'Acolher as diferenças de jeito',
+      why: 'Personalidade muda pouco, e tudo bem. As maiores diferenças estão em ' + listJoin(gaps.map((t) => TRAITS[t.k].name.toLowerCase() + ' (' + A + ' ' + t.a + '%, ' + B + ' ' + t.b + '%)'))
+        + '. Aqui o plano não é mudar quem vocês são, e sim acolher o jeito do outro. Por isso o ganho estimado é menor.',
+      freq: '1 conversa por semana.',
+      steps: [
+        TRAITS[gaps[0].k].name + ': ' + TRAITS[gaps[0].k].tip,
+        TRAITS[gaps[1].k].name + ': ' + TRAITS[gaps[1].k].tip,
+        'Cada um diz uma coisa que admira no jeito diferente do outro e que equilibra o seu.',
+        'Alternem os programas do fim de semana: um do jeito de um, o outro do jeito do outro.'
+      ]
+    };
+  }
+
+  /* Monta o plano. names: { a, b }.
+     Se ainda não chegou a 90%, a soma dos pontos das ações é igual ao que falta para 90%.
+     Se já passou, o plano é de manutenção, com as três partes mais baixas. */
+  function buildPlan(r, names) {
+    const reached = r.overall >= GOAL;
+    const out = { goal: GOAL, current: r.overall, reached, missing: Math.max(0, GOAL - r.overall), actions: [] };
+    if (reached) {
+      out.actions = r.parts.slice().sort((x, y) => x.score - y.score || y.weight - x.weight).slice(0, 3)
+        .map((p) => Object.assign({ part: p.id, name: p.name, icon: p.icon, score: p.score, target: p.score, gain: 0 }, planAction(p.id, r, names)));
+      out.projected = r.overall;
+      return out;
+    }
+    // distribui exatamente os pontos que faltam e arredonda pelo maior resto,
+    // para que a soma das ações mostradas seja igual ao que falta
+    const exact = splitGains(r.parts, out.missing);
+    const caps = r.parts.map((p) => (p.weight * (100 - p.score)) / 100);
+    const shown = exact.map((g) => Math.floor(g + 1e-9));
+    let left = out.missing - shown.reduce((acc, g) => acc + g, 0);
+    const order = exact.map((g, i) => i).filter((i) => exact[i] > 1e-6)
+      .sort((x, y) => (exact[y] - Math.floor(exact[y])) - (exact[x] - Math.floor(exact[x])));
+    const fits = (i) => shown[i] + 1 <= caps[i] + 1e-9;
+    order.filter(fits).concat(order.filter((i) => !fits(i))).forEach((i) => {
+      if (left > 0) { shown[i] += 1; left -= 1; }
+    });
+    out.actions = r.parts.map((p, i) => ({ p, g: shown[i], e: exact[i] }))
+      .filter((x) => x.g > 0)
+      .map((x) => Object.assign({
+        part: x.p.id, name: x.p.name, icon: x.p.icon, score: x.p.score, gain: x.g,
+        target: Math.min(100, Math.round(x.p.score + (x.g * 100) / x.p.weight))
+      }, planAction(x.p.id, r, names)))
+      .sort((x, y) => y.gain - x.gain || x.score - y.score);
+    out.projected = Math.min(100, r.overall + out.actions.reduce((acc, a) => acc + a.gain, 0));
+    return out;
+  }
+
+  /* Mensagem de compartilhar o resultado. */
+  function shareText(r) {
+    return r.overall >= GOAL
+      ? 'Nossa compatibilidade no Nós Dois deu ' + r.overall + '%! Já passamos de 90%. Veja nosso resultado e o plano para manter 💞'
+      : 'Nossa compatibilidade no Nós Dois deu ' + r.overall + '%. Veja nosso resultado e o plano para chegar a 90% 💞';
   }
 
   /* ---------- link (respostas codificadas no #hash) ---------- */
@@ -442,6 +650,6 @@
 
   return {
     VERSION, SECTIONS, LIKERT, Q, N, TRAITS, TRAIT_ORDER, ATTACH, COMM, COMM_ORDER, LOVE, LOVE_ORDER, VALUES, FAITH,
-    computeResult, overallLabel, encode, decode, cleanName, validAnswers
+    PARTS, GOAL, computeResult, overallLabel, buildPlan, shareText, encode, decode, cleanName, validAnswers
   };
 });
