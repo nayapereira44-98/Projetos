@@ -13,6 +13,7 @@ Regras da Influee: 8 fotos ou vídeos, pelo menos 4 vídeos falando (1 para a c�
 | 5 | `05_foto_elevador.jpg` | Foto no espelho do elevador |
 | 6 | `06_foto_livro.jpg` | Mão segurando o livro "Os Quatro Compromissos" |
 | 7 | `07_foto_biblia.jpg` | Foto da Bíblia aberta |
+| 8 | `08_produto_luz_selfie.mp4` + capa | Mostrando uma luz de selfie (sem/com), 39s, legendado, sem a faixa "11.11" |
 
 ## Falta
-- 1 vídeo de análise de produto falando para a câmera (sugestão: resenha de "Os Quatro Compromissos")
+- Influee recusou a primeira versão (pouco produto, luz fraca, imagem tremida). Precisa de pelo menos 4 vídeos falando de um produto; a peça 8 é o primeiro.
