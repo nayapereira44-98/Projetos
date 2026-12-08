@@ -2,7 +2,7 @@
 
 **Rascunho navegável (wireframe), não é o site final.** Tudo em cinza, de propósito: aqui validamos só a **estrutura** (quais blocos, em que ordem, com que conteúdo). A identidade visual entra depois.
 
-Endereço: https://nayapereira44-98.github.io/Projetos/igreja-arena/
+Endereço: https://nayapereira44-98.github.io/Projetos/rascunhos/igreja-arena/
 
 ## Objetivo
 Hoje o QR Code atrás das cadeiras leva só ao Pix. A ideia é trocar por um QR que abre este link, uma espécie de "jornal digital" da igreja. Na chamada para ofertar, a pessoa escaneia, contribui em 2 toques e, no mesmo lugar, se sente parte do movimento: vê o que está acontecendo, pede oração, entra num grupo de devocional e encontra um ministério para servir.
