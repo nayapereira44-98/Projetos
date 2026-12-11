@@ -115,3 +115,35 @@ test('validar cadastro', () => {
 test('pedido de oração (v1)', () => {
   assert.equal(c.fraseDoPulpito({ familia: 2, saude: 1 }), 'Hoje temos 2 pedidos por família e 1 pedido por enfermidade.');
 });
+
+test('rotas: Contribuir e Primeira vez abrem sem conta', () => {
+  const telas = ['entrada', 'inicio', 'contribuir', 'primeira-vez', 'agenda', 'passagens'];
+  assert.deepEqual(c.destinoRota('contribuir', false, telas), { tela: 'contribuir' });
+  assert.deepEqual(c.destinoRota('primeira-vez', false, telas), { tela: 'primeira-vez' });
+  assert.deepEqual(c.destinoRota('entrada', false, telas), { tela: 'entrada' });
+  assert.deepEqual(c.destinoRota('agenda', false, telas), { redirecionar: '#/entrada', guardar: '#/agenda' });
+  assert.deepEqual(c.destinoRota('passagens', false, telas), { redirecionar: '#/entrada', guardar: '#/passagens' });
+  assert.deepEqual(c.destinoRota('', false, telas), { redirecionar: '#/entrada', guardar: null });
+  assert.deepEqual(c.destinoRota('qualquer', false, telas), { redirecionar: '#/entrada', guardar: null });
+  // com conta: entrada e rota desconhecida vão para o início
+  assert.deepEqual(c.destinoRota('entrada', true, telas), { redirecionar: '#/inicio', guardar: null });
+  assert.deepEqual(c.destinoRota('xyz', true, telas), { redirecionar: '#/inicio', guardar: null });
+  assert.deepEqual(c.destinoRota('contribuir', true, telas), { tela: 'contribuir' });
+  assert.deepEqual(c.destinoRota('agenda', true, telas), { tela: 'agenda' });
+});
+
+test('telefone com DDD', () => {
+  assert.equal(c.telefoneValido('(19) 99999-0000'), true);
+  assert.equal(c.telefoneValido('99999-0000'), false);
+  assert.equal(c.telefoneValido(''), false);
+});
+
+test('frase do dia: estável no dia, troca no dia seguinte', () => {
+  const frases = ['A', 'B'];
+  assert.equal(c.fraseDoDia(frases, '2026-12-13'), c.fraseDoDia(frases, '2026-12-13'));
+  assert.notEqual(c.fraseDoDia(frases, '2026-12-13'), c.fraseDoDia(frases, '2026-12-14'));
+  assert.equal(c.fraseDoDia([], '2026-12-13'), '');
+  const t = c.textoFrase('Deus abriu o mar.', 'https://x.y/');
+  assert.ok(t.startsWith('"Deus abriu o mar."'));
+  assert.ok(t.endsWith('https://x.y/'));
+});

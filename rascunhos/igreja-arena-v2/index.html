@@ -18,6 +18,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="svg-aviao" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 12.5h17"/>
+      <path d="M10 12.5 7.5 5H10l5 7.5"/>
+      <path d="M10 12.5 7.5 20H10l5-7.5"/>
+      <path d="M5.5 12.5 4 9.5h1.5l2 3"/>
+      <path d="M5.5 12.5 4 15.5h1.5l2-3"/>
+    </g>
+  </symbol>
+</svg>
 <div class="app">
 
   <p class="faixa-wireframe">Wireframe v2 · versão para validação · sem identidade visual</p>
@@ -44,20 +55,26 @@
       </div>
 
       <div class="entrada-painel" id="painel-entrada">
-        <!-- Passo: botões -->
+        <!-- Passo: botões (zona do polegar) -->
         <div class="passo passo-botoes" data-passo="botoes">
-          <h1 id="t-entrada">Igreja de Cristo Arena</h1>
-          <p class="entrada-frase">Que bom ter você aqui.</p>
+          <h1 id="t-entrada">Bem-vindo</h1>
+          <p class="entrada-frase">Igreja de Cristo Arena. Que bom ter você aqui.</p>
           <a class="btn btn-claro btn-bloco btn-grande" href="#/entrada/cadastro">Não tenho conta</a>
           <a class="btn btn-contorno-claro btn-bloco btn-grande" href="#/entrada/login">Tenho conta</a>
-          <button type="button" class="link-seta js-termos">Termos de uso</button>
+          <p class="ou ou-claro"><span>ou entre sem conta</span></p>
+          <div class="atalhos-sem-conta">
+            <a class="btn-sem-conta" href="#/contribuir"><span class="ico ico-pix" aria-hidden="true"></span>Só quero contribuir</a>
+            <a class="btn-sem-conta" href="#/primeira-vez"><span class="ico ico-1a" aria-hidden="true">1ª</span>É minha primeira vez</a>
+          </div>
+          <button type="button" class="link-seta link-claro pequeno js-termos">Termos de uso</button>
         </div>
 
-        <!-- Passo: cadastro -->
+        <!-- Passo: cadastro (cartão que sobe por cima do vídeo) -->
         <div class="passo passo-form" data-passo="cadastro" hidden>
+          <span class="alca" aria-hidden="true"></span>
           <a class="voltar" href="#/entrada">Voltar</a>
-          <h2 id="t-cadastro" tabindex="-1">Bem-vindo à Igreja de Cristo Arena</h2>
-          <p class="suave">Crie sua conta em menos de 1 minuto.</p>
+          <h2 id="t-cadastro" tabindex="-1">Criar conta</h2>
+          <p class="suave">Bem-vindo à Igreja de Cristo Arena. Leva menos de 1 minuto.</p>
           <button type="button" class="btn btn-sec btn-bloco btn-google" id="cad-google">
             <span class="g" aria-hidden="true">G</span> Continuar com Google
           </button>
@@ -68,23 +85,26 @@
             <div class="duas-col">
               <div class="campo">
                 <label for="cad-nome">Nome</label>
-                <input type="text" id="cad-nome" name="nome" autocomplete="given-name" maxlength="40" aria-describedby="erro-nome">
+                <input type="text" id="cad-nome" name="nome" autocomplete="given-name" autocapitalize="words" maxlength="40" aria-describedby="erro-nome">
                 <p class="erro" id="erro-nome" hidden></p>
               </div>
               <div class="campo">
                 <label for="cad-sobrenome">Sobrenome</label>
-                <input type="text" id="cad-sobrenome" name="sobrenome" autocomplete="family-name" maxlength="60" aria-describedby="erro-sobrenome">
+                <input type="text" id="cad-sobrenome" name="sobrenome" autocomplete="family-name" autocapitalize="words" maxlength="60" aria-describedby="erro-sobrenome">
                 <p class="erro" id="erro-sobrenome" hidden></p>
               </div>
             </div>
             <div class="campo">
               <label for="cad-email">E-mail</label>
-              <input type="email" id="cad-email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="erro-email">
+              <input type="email" id="cad-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="erro-email">
               <p class="erro" id="erro-email" hidden></p>
             </div>
             <div class="campo" id="campo-senha">
               <label for="cad-senha">Senha <span class="suave">(mínimo 6)</span></label>
-              <input type="password" id="cad-senha" name="senha" autocomplete="new-password" maxlength="60" aria-describedby="erro-senha">
+              <div class="campo-olho">
+                <input type="password" id="cad-senha" name="senha" autocomplete="new-password" maxlength="60" aria-describedby="erro-senha">
+                <button type="button" class="btn-olho js-olho" aria-controls="cad-senha" aria-pressed="false">Mostrar</button>
+              </div>
               <p class="erro" id="erro-senha" hidden></p>
             </div>
             <fieldset aria-describedby="erro-perfil">
@@ -95,18 +115,19 @@
               </div>
               <p class="erro" id="erro-perfil" hidden></p>
             </fieldset>
-            <div class="campo">
-              <label class="check"><input type="checkbox" name="termos" aria-describedby="erro-termos"> <span>Li e aceito os <button type="button" class="link-inline js-termos">termos de uso e o aviso de privacidade</button></span></label>
+            <div class="termos-peq">
+              <label class="check check-peq"><input type="checkbox" name="termos" aria-describedby="erro-termos"> <span>Li e aceito os <button type="button" class="link-inline js-termos">termos de uso e o aviso de privacidade</button></span></label>
               <p class="erro" id="erro-termos" hidden></p>
-              <label class="check"><input type="checkbox" name="lembrar" checked> Continuar conectado neste aparelho</label>
+              <label class="check check-peq"><input type="checkbox" name="lembrar" checked> Continuar conectado neste aparelho</label>
             </div>
-            <button type="submit" class="btn btn-bloco btn-grande">Criar minha conta</button>
+            <button type="submit" class="btn btn-bloco btn-grande">Criar conta</button>
           </form>
-          <p class="centro"><a class="link-seta" href="#/entrada/login">Já tenho conta</a></p>
+          <p class="centro pequeno">Já tem conta? <a class="link-seta" href="#/entrada/login">Entrar</a></p>
         </div>
 
-        <!-- Passo: login -->
+        <!-- Passo: login (mesmo cartão) -->
         <div class="passo passo-form" data-passo="login" hidden>
+          <span class="alca" aria-hidden="true"></span>
           <a class="voltar" href="#/entrada">Voltar</a>
           <h2 id="t-login" tabindex="-1">Bem-vindo de volta</h2>
           <p class="suave">Entre sempre com a mesma conta para guardar suas passagens.</p>
@@ -117,34 +138,41 @@
           <form class="form" id="form-login" novalidate>
             <div class="campo">
               <label for="login-email">E-mail</label>
-              <input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="erro-login">
+              <input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="erro-login">
             </div>
             <div class="campo">
               <label for="login-senha">Senha</label>
-              <input type="password" id="login-senha" name="senha" autocomplete="current-password" maxlength="60">
+              <div class="campo-olho">
+                <input type="password" id="login-senha" name="senha" autocomplete="current-password" maxlength="60">
+                <button type="button" class="btn-olho js-olho" aria-controls="login-senha" aria-pressed="false">Mostrar</button>
+              </div>
             </div>
             <p class="erro" id="erro-login" hidden></p>
-            <label class="check"><input type="checkbox" name="lembrar" checked> Continuar conectado neste aparelho</label>
             <button type="submit" class="btn btn-bloco btn-grande">Entrar</button>
-            <button type="button" class="link-seta pequeno js-esqueci">Esqueci minha senha</button>
+            <div class="termos-peq">
+              <label class="check check-peq"><input type="checkbox" name="lembrar" checked> Continuar conectado neste aparelho</label>
+              <button type="button" class="link-seta pequeno js-esqueci">Esqueci minha senha</button>
+            </div>
           </form>
-          <p class="centro"><a class="link-seta" href="#/entrada/cadastro">Não tenho conta</a></p>
+          <p class="centro pequeno">Não tem conta? <a class="link-seta" href="#/entrada/cadastro">Criar conta</a></p>
           <p class="pequeno suave centro">Protótipo: qualquer e-mail novo entra como <b>membro de exemplo</b>.</p>
         </div>
       </div>
 
       <div class="notas-entrada">
         <aside class="nota" data-n="1">
-          <strong>Entrada.</strong> Fundo inteiro com o <strong>vídeo do logo animado</strong> em loop. O vídeo pode ser trocado de tempos em tempos (ex.: pessoas se abraçando no culto).
+          <strong>Entrada.</strong> Fundo escuro em tela cheia com o <strong>vídeo do logo animado</strong> em loop, "Bem-vindo" e os botões empilhados embaixo, onde o polegar alcança. O vídeo pode ser trocado de tempos em tempos (ex.: pessoas se abraçando no culto).
           <ul>
-            <li>Dois caminhos grandes: <strong>Não tenho conta</strong> (vira cadastro aqui mesmo, sem trocar de página) e <strong>Tenho conta</strong>.</li>
+            <li>Ação principal: <strong>Não tenho conta</strong> (abre o cadastro num cartão que sobe por cima do vídeo). Depois, <strong>Tenho conta</strong>.</li>
+            <li><strong>Decidido: entrar sem conta.</strong> "Só quero contribuir" e "É minha primeira vez" abrem direto, sem cadastro. Quem escaneia só para ofertar não esbarra em formulário.</li>
             <li>"Continuar conectado": a pessoa entra uma vez e o celular lembra. Na próxima vez que escanear a cadeira, já cai no início.</li>
-            <li>Decidir: exigir conta logo na entrada pode afastar o visitante. Alternativa: deixar "Contribuir" e "Primeira vez" abertos sem conta.</li>
           </ul>
         </aside>
         <aside class="nota" data-n="2">
-          <strong>Cadastro.</strong> Nome, sobrenome, e-mail, senha e a escolha <strong>membro ou visitante</strong> (obrigatória).
+          <strong>Cadastro em cartão.</strong> Sobe por cima do vídeo, com cantos arredondados no topo. Ordem: Google primeiro, "ou", Nome e Sobrenome lado a lado, E-mail, Senha (com "Mostrar"), membro ou visitante (obrigatório) e o botão escuro "Criar conta".
           <ul>
+            <li>Campos com letra de 16 px (o iPhone não dá zoom) e teclado certo: o de e-mail já abre com @; o celular sugere nome e e-mail.</li>
+            <li>Termos em letra pequena, mas com caixinha: a conta guarda presença no culto (dado de fé, sensível pela LGPD), então o aceite precisa ser claro.</li>
             <li><strong>Visitante</strong> vê quase tudo; ferramentas de membro aparecem com cadeado e o botão "Quero ser membro".</li>
             <li>O app guarda a data da primeira visita e cada volta (check-in), para o acompanhamento pastoral.</li>
             <li><strong>Google de verdade</strong> é possível na versão real com Supabase ou Firebase (os dois são grátis no começo).</li>
@@ -178,12 +206,21 @@
 
       <div class="secao" id="bloco-primeira-vez" hidden>
         <a class="card-convite" href="#/primeira-vez">
+          <div class="ph ph-cadeira" role="img" aria-label="Espaço para foto: uma cadeira de destaque entre as outras"><span>[Foto: uma cadeira de destaque entre as outras]</span></div>
           <span class="rotulo">Primeira vez aqui?</span>
           <strong>Ficamos felizes com a sua presença!</strong>
           <span>Deixe um recado para o pastor, combine sua volta ou peça uma carona.</span>
           <span class="seta" aria-hidden="true">Abrir</span>
         </a>
       </div>
+
+      <section class="secao" aria-labelledby="t-frase">
+        <div class="card-frase">
+          <h2 id="t-frase" class="rotulo">Frase do dia <span class="exemplo">exemplo</span></h2>
+          <p class="frase-texto" id="frase-texto"></p>
+          <button type="button" class="btn btn-claro" id="compartilhar-frase">Compartilhar</button>
+        </div>
+      </section>
 
       <section class="secao" aria-labelledby="t-jornal">
         <div class="secao-cabeca linha">
@@ -222,9 +259,10 @@
         </ul>
       </section>
       <aside class="nota" data-n="4">
-        <strong>Início.</strong> Ordem: chamada do manifesto, os dois botões que mais importam (agenda e contribuir), check-in do culto, Jornal Arena, Relembre o culto e o resto do dia a dia.
+        <strong>Início.</strong> Ordem: chamada do manifesto, os dois botões que mais importam (agenda e contribuir), check-in do culto, Frase do dia, Jornal Arena, Relembre o culto e o resto do dia a dia.
         <ul>
-          <li>Visitante vê também o cartão "Primeira vez aqui?".</li>
+          <li><strong>Frase do dia:</strong> fundo liso escuro, frase curta em letra grande e "Compartilhar" (abre o menu do celular ou o WhatsApp com a frase e o link). A Mídia publica uma por dia ou por semana. As duas frases são exemplo.</li>
+          <li>Visitante vê também o cartão "Primeira vez aqui?", com a <strong>foto da cadeira</strong>: a Mídia fotografa uma cadeira de destaque entre as outras, na própria igreja. O QR fica atrás das cadeiras, então a foto liga o app ao gesto de escanear.</li>
           <li>Tudo isso também está no <strong>Menu</strong> (botão redondo embaixo).</li>
         </ul>
       </aside>
@@ -233,7 +271,7 @@
     <!-- ================= CONTRIBUA ================= -->
     <section class="tela" data-tela="contribuir" aria-labelledby="t-contribuir" hidden>
       <div class="cabeca-tela">
-        <a class="voltar" href="#/inicio">Início</a>
+        <a class="voltar js-voltar-inicio" href="#/inicio">Início</a>
         <h1 id="t-contribuir" tabindex="-1">Contribua com a obra</h1>
         <p class="sub-tela">para a missão e o templo</p>
       </div>
@@ -281,9 +319,18 @@
           <p class="pequeno">Dúvidas sobre contribuição: [contato da tesouraria].</p>
         </details>
       </div>
+      <aside class="convite-conta" data-sem-conta hidden>
+        <span class="ico-aviao-g" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#svg-aviao"/></svg></span>
+        <div>
+          <b>Crie sua conta para ganhar sua passagem a cada culto</b>
+          <span class="pequeno">É opcional. Leva menos de 1 minuto.</span>
+        </div>
+        <a class="btn btn-sec btn-p" href="#/entrada/cadastro">Criar conta</a>
+      </aside>
       <aside class="nota" data-n="5">
         <strong>Contribua com a obra.</strong> Três círculos (Dízimo, Oferta, Missões); em Missões a pessoa escolhe qual missão.
         <ul>
+          <li><strong>Aberta sem conta.</strong> Quem chega pelo atalho "Só quero contribuir" vê um topo simples com "Entrar" e, no fim, um convite leve para criar conta. Nada bloqueia o Pix.</li>
           <li><strong>Abrir no meu banco:</strong> não existe um link que abra "o banco da pessoa" direto (cada um usa um banco). O que funciona: o código <strong>Pix copia e cola</strong> é copiado e a pessoa cola no app do banco. Este código já é gerado aqui a partir da chave (formato oficial do Banco Central), com um identificador diferente para cada tipo.</li>
           <li>Para valor fixo, confirmação automática ou recibo: Pix dinâmico pela tesouraria (banco) ou um serviço como Mercado Pago ou PagBank.</li>
           <li><strong>Compartilhar Pix com um irmão:</strong> abre o WhatsApp (ou o menu do celular) com uma mensagem pronta diferente para dízimo, oferta e cada missão.</li>
@@ -413,7 +460,8 @@
     <!-- ================= PRIMEIRA VEZ ================= -->
     <section class="tela" data-tela="primeira-vez" aria-labelledby="t-primeira" hidden>
       <div class="boas-vindas">
-        <a class="voltar voltar-claro" href="#/inicio">Início</a>
+        <a class="voltar voltar-claro js-voltar-inicio" href="#/inicio">Início</a>
+        <div class="ph ph-cadeira" role="img" aria-label="Espaço para foto: uma cadeira de destaque entre as outras"><span>[Foto: uma cadeira de destaque entre as outras]</span></div>
         <span class="rotulo rotulo-claro">Primeira vez aqui</span>
         <h1 id="t-primeira" tabindex="-1">Ficamos felizes com a sua presença!</h1>
         <p>Você não chegou aqui por acaso. Aqui tem lugar para você, do jeito que você está. Sem pressa e sem pressão. <span class="exemplo">exemplo</span></p>
@@ -428,6 +476,16 @@
           </div>
         </div>
         <form class="form" id="form-recado" novalidate>
+          <div class="duas-col" data-sem-conta hidden>
+            <div class="campo">
+              <label for="recado-nome">Seu nome <span class="suave">(opcional)</span></label>
+              <input type="text" id="recado-nome" autocomplete="given-name" autocapitalize="words" maxlength="40">
+            </div>
+            <div class="campo">
+              <label for="recado-tel">WhatsApp <span class="suave">(opcional)</span></label>
+              <input type="tel" id="recado-tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(19) 90000-0000">
+            </div>
+          </div>
           <div class="campo">
             <label for="recado-texto">Sua mensagem para o pastor</label>
             <textarea id="recado-texto" maxlength="500" placeholder="Ex.: Gostei muito do culto. Queria conversar sobre..." aria-describedby="erro-recado"></textarea>
@@ -447,6 +505,11 @@
             <div class="chips-radio coluna" id="opcoes-voltarei"></div>
             <p class="erro" id="erro-voltarei" hidden>Escolha um dia.</p>
           </fieldset>
+          <div class="campo" data-sem-conta hidden>
+            <label for="voltarei-nome">Como podemos te chamar?</label>
+            <input type="text" id="voltarei-nome" autocomplete="given-name" autocapitalize="words" maxlength="40" aria-describedby="erro-voltarei-nome">
+            <p class="erro" id="erro-voltarei-nome" hidden>Escreva seu nome.</p>
+          </div>
           <div class="campo">
             <label for="voltarei-tel">Seu WhatsApp <span class="suave">(para o lembrete)</span></label>
             <input type="tel" id="voltarei-tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(19) 90000-0000" aria-describedby="erro-tel">
@@ -466,8 +529,20 @@
       <section class="secao" aria-labelledby="t-carona">
         <div class="card">
           <h2 id="t-carona" class="h2-menor">Precisa de carona?</h2>
-          <p class="pequeno">Conectamos você com membros que moram perto. Só pedimos o bairro.</p>
+          <p class="pequeno">Conectamos você com membros que moram perto. Só pedimos o bairro<span data-sem-conta hidden>, seu nome e um WhatsApp para combinar</span>.</p>
           <form class="form" id="form-carona" novalidate>
+            <div class="duas-col" data-sem-conta hidden>
+              <div class="campo">
+                <label for="carona-nome">Seu nome</label>
+                <input type="text" id="carona-nome" autocomplete="given-name" autocapitalize="words" maxlength="40" aria-describedby="erro-carona-nome">
+                <p class="erro" id="erro-carona-nome" hidden>Escreva seu nome.</p>
+              </div>
+              <div class="campo">
+                <label for="carona-tel">WhatsApp</label>
+                <input type="tel" id="carona-tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(19) 90000-0000" aria-describedby="erro-carona-tel">
+                <p class="erro" id="erro-carona-tel" hidden>Confira o número com DDD.</p>
+              </div>
+            </div>
             <div class="campo">
               <label for="carona-bairro">Seu bairro</label>
               <input type="text" id="carona-bairro" maxlength="60" autocomplete="address-level3" aria-describedby="erro-bairro">
@@ -483,9 +558,19 @@
           <p class="pequeno suave">Privacidade: seu bairro só aparece para a equipe que organiza as caronas. Seu endereço completo nunca é pedido aqui.</p>
         </div>
       </section>
+      <aside class="convite-conta" data-sem-conta hidden>
+        <span class="ico-aviao-g" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#svg-aviao"/></svg></span>
+        <div>
+          <b>Crie sua conta para ganhar sua passagem a cada culto</b>
+          <span class="pequeno">É opcional. Leva menos de 1 minuto.</span>
+        </div>
+        <a class="btn btn-sec btn-p" href="#/entrada/cadastro">Criar conta</a>
+      </aside>
       <aside class="nota" data-n="10">
         <strong>Primeira vez aqui.</strong> Objetivo: o visitante não vai embora sem um próximo passo.
         <ul>
+          <li><strong>Aberta sem conta</strong> (atalho "É minha primeira vez" na entrada). Sem conta, cada parte pede só o necessário: recado (nome e WhatsApp opcionais), Voltarei (nome e WhatsApp) e carona (nome, WhatsApp e bairro). No fim, convite leve para criar conta.</li>
+          <li><strong>Foto da cadeira</strong> no topo: a Mídia fotografa uma cadeira de destaque entre as outras, na própria igreja (o QR fica atrás das cadeiras).</li>
           <li><strong>Voltarei outro dia:</strong> a data vai para a agenda dele e para a lista da equipe; o Pr. Leandro ou um membro liga ou manda mensagem reconvidando para o dia escolhido.</li>
           <li><strong>Carona:</strong> pede só o bairro. A equipe cruza com membros que se ofereceram para dar carona. Decidir: quem organiza?</li>
           <li>Decidir: a mensagem para o pastor vai direto para ele ou para uma equipe de acolhimento?</li>
@@ -661,6 +746,13 @@
         <a class="voltar" href="#/inicio">Início</a>
         <span class="rotulo">Rumo à eternidade</span>
         <h1 id="t-passagens" tabindex="-1">Minhas passagens</h1>
+      </div>
+      <div class="faixa-aviao ph" role="img" aria-label="Espaço para ilustração: avião de papel com a sombra de um avião. Meus planos, os planos de Deus.">
+        <span class="faixa-linha um" aria-hidden="true">— Meus planos.</span>
+        <span>[Ilustração: avião de papel com sombra de avião]</span>
+        <span class="faixa-linha dois" aria-hidden="true">— Os planos de Deus.</span>
+      </div>
+      <div class="secao secao-curta">
         <p class="contador-embarques" id="contador-embarques"></p>
       </div>
       <div class="secao">
@@ -675,6 +767,7 @@
       <aside class="nota" data-n="16">
         <strong>Minhas passagens.</strong> A cada culto, o check-in gera uma "passagem", como um bilhete de viagem rumo à eternidade. A pessoa coleciona bilhetes e conquista selos.
         <ul>
+          <li><strong>Tema do avião:</strong> no topo, faixa com a ilustração do avião de papel cuja sombra é um avião de verdade ("Meus planos / Os planos de Deus"). A Mídia desenha ou fotografa; não usar a imagem de referência, só a ideia. No bilhete, um ícone de avião em traço.</li>
           <li>Sem ranking público: cada um vê só o seu.</li>
           <li>Na versão real, o check-in só vale no horário do culto e com o QR do dia (ou localização), para não dar para marcar de casa.</li>
           <li>Para a equipe, cada check-in de visitante conta como uma volta.</li>
@@ -799,6 +892,7 @@
   </div>
   <button type="button" class="btn btn-bloco js-fechar" id="vou-ok">Pronto</button>
   <aside class="nota" data-n="V">
+    <strong>Painéis que sobem de baixo.</strong> Confirmações (Vou, bilhete novo, Abrir no meu banco, agenda) aparecem neste painel com alça, perto do polegar. Fecha pelo botão, tocando fora, arrastando a alça para baixo ou com Esc.<br>
     <strong>Recado do pastor.</strong> Mensagem automática no WhatsApp é o caminho mais simples (serviço de mensagens, custo baixo por mensagem). Ligação automática com a voz do pastor é possível depois, com serviço pago.
   </aside>
 </dialog>

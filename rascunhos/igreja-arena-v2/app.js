@@ -74,6 +74,11 @@
     { nome: 'Sede Campinas', end: '[Endereço da sede de Campinas]', horarios: 'Sáb 19h30 (Jovens) · Dom 18h' },
     { nome: '[Outras sedes]', end: '[Endereço]', horarios: '[Horários]' },
   ];
+  /* Frase do dia: a Mídia publica uma por dia ou por semana. Estas são exemplo. */
+  const FRASES = [
+    'Se você tem o sim do céu, não importa o não da terra.',
+    'O limite de Moisés era o mar. Deus abriu o mar.',
+  ];
   const PEDIDOS_EXEMPLO = { familia: 5, saude: 3, financas: 2, libertacao: 1, gratidao: 2, outro: 0 };
   const VISITANTES_EXEMPLO = [
     { nome: 'Carla Mendes', visitas: [-21, -14, -7, 0] },
@@ -193,6 +198,39 @@
   function fecharDialogos() {
     $$('dialog[open]').forEach((d) => d.close());
   }
+  /* Painéis que sobem de baixo: alça no topo; arrastar a alça para baixo fecha. */
+  function iniciarPaineis() {
+    $$('dialog.folha').forEach((d) => {
+      d.insertAdjacentHTML('afterbegin', '<span class="alca" aria-hidden="true"></span>');
+      const pega = [$('.alca', d), $('.folha-topo', d)].filter(Boolean);
+      let inicioY = null;
+      let dy = 0;
+      const soltar = () => {
+        if (inicioY === null) return;
+        d.style.transform = '';
+        d.style.transition = '';
+        if (dy > 80) d.close();
+        inicioY = null;
+        dy = 0;
+      };
+      pega.forEach((el) => {
+        el.addEventListener('pointerdown', (ev) => {
+          if (ev.target.closest('button, a')) return;
+          inicioY = ev.clientY;
+          dy = 0;
+          d.style.transition = 'none';
+          el.setPointerCapture(ev.pointerId);
+        });
+        el.addEventListener('pointermove', (ev) => {
+          if (inicioY === null) return;
+          dy = Math.max(0, ev.clientY - inicioY);
+          d.style.transform = `translateY(${dy}px)`;
+        });
+        el.addEventListener('pointerup', soltar);
+        el.addEventListener('pointercancel', soltar);
+      });
+    });
+  }
 
   /* ---------- Eventos da agenda ---------- */
   const cacheMeses = {};
@@ -259,7 +297,8 @@
     const barras = core.barras(p.numero).map((w) => `<i style="width:${w * 2}px"></i>`).join('');
     return `<article class="bilhete${novo ? ' novo-bilhete' : ''}" aria-label="Passagem ${esc(p.numero)}">` +
       '<div class="bilhete-topo"><span class="ph ph-logo-mini" aria-hidden="true"><span>[Logo]</span></span>' +
-      '<div><strong>Embarque confirmado</strong><span class="suave pequeno">Igreja de Cristo Arena</span></div></div>' +
+      '<div><strong>Embarque confirmado</strong><span class="suave pequeno">Igreja de Cristo Arena</span></div>' +
+      '<svg class="ico-aviao" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><use href="#svg-aviao"/></svg></div>' +
       '<div class="picote" aria-hidden="true"></div>' +
       '<dl class="campos-bilhete">' +
       '<div class="largo"><dt>Destino</dt><dd class="destino">Eternidade</dd></div>' +
@@ -305,7 +344,16 @@
 
   function renderTopo() {
     const u = usuario();
-    if (!u) return;
+    $$('[data-sem-conta]').forEach((el) => { el.hidden = Boolean(u); });
+    $$('.js-voltar-inicio').forEach((a) => {
+      a.href = u ? '#/inicio' : '#/entrada';
+      a.textContent = u ? 'Início' : 'Voltar ao começo';
+    });
+    $('.barra-topo .marca').href = u ? '#/inicio' : '#/entrada';
+    if (!u) {
+      $('#quem').innerHTML = '<a class="btn btn-sec btn-p" href="#/entrada/login">Entrar</a>';
+      return;
+    }
     $('#quem').innerHTML = `<b>Olá, ${esc(u.nome)}</b><span class="selo-perfil">${u.perfil === 'membro' ? 'Membro' : 'Visitante'}</span>`;
     $('#menu-perfil').textContent = u.perfil === 'membro' ? 'membro' : 'visitante';
     $('#trocar-perfil').textContent = u.perfil === 'membro' ? 'Ver como visitante' : 'Ver como membro';
@@ -324,6 +372,7 @@
         `<button type="button" class="btn btn-bloco btn-grande js-checkin">Estou no culto</button>` +
         `<span class="pequeno suave">${esc(core.fraseEmbarques(n))}</span></div>`;
     $('#bloco-primeira-vez').hidden = ehMembro();
+    $('#frase-texto').textContent = core.fraseDoDia(FRASES, HOJE);
     const noticias = ESPECIAIS.filter((e) => !e.soMembros).slice(0, 4).map((e) => buscarEvento(`${e.data}-${core.slug(e.titulo)}`));
     $('#carrossel-jornal').innerHTML = noticias.map(htmlNoticia).join('');
     $('#sub-passagens').textContent = core.fraseEmbarques(n);
@@ -562,14 +611,11 @@
     const sub = partes[1] || '';
     const u = usuario();
 
-    if (!u) {
-      if (tela !== 'entrada') {
-        if (tela && TELAS.includes(tela)) gravarJSON(sessionStorage, 'arena2-depois', `#/${tela}`);
-        location.replace('#/entrada');
-        return;
-      }
-    } else if (tela === 'entrada' || !TELAS.includes(tela)) {
-      location.replace('#/inicio');
+    /* Contribuir e Primeira vez abrem sem conta; o resto pede conta (regra em core.destinoRota). */
+    const destino = core.destinoRota(tela, Boolean(u), TELAS);
+    if (destino.redirecionar) {
+      if (destino.guardar) gravarJSON(sessionStorage, 'arena2-depois', destino.guardar);
+      location.replace(destino.redirecionar);
       return;
     }
 
@@ -577,8 +623,9 @@
     telaAtual = tela;
     $$('[data-tela]').forEach((s) => { s.hidden = s.dataset.tela !== tela; });
     const logado = Boolean(u);
-    document.body.classList.toggle('sem-login', !logado);
-    $('#barra-topo').hidden = !logado;
+    document.body.classList.toggle('na-entrada', tela === 'entrada');
+    document.body.classList.toggle('sem-nav', !logado);
+    $('#barra-topo').hidden = tela === 'entrada';
     $('#nav-inferior').hidden = !logado;
     $$('.nav-inferior [data-nav]').forEach((a) => {
       if (a.dataset.nav === tela) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -714,6 +761,15 @@
       }
 
       if (alvo.classList.contains('js-fechar')) { alvo.closest('dialog').close(); return; }
+      if (alvo.classList.contains('js-olho')) {
+        const campo = document.getElementById(alvo.getAttribute('aria-controls'));
+        const mostrar = campo.type === 'password';
+        campo.type = mostrar ? 'text' : 'password';
+        alvo.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+        alvo.setAttribute('aria-pressed', String(mostrar));
+        alvo.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+        return;
+      }
       if (alvo.classList.contains('js-termos')) { abrirDialogo('dlg-termos'); return; }
       if (alvo.classList.contains('js-quero-membro')) { abrirDialogo('dlg-membro'); return; }
       if (alvo.classList.contains('js-checkin')) { fazerCheckin(); return; }
@@ -832,7 +888,9 @@
       erro.hidden = true;
       t.removeAttribute('aria-invalid');
       const u = usuario();
-      dados.recados.push({ nome: `${u.nome} ${u.sobrenome}`.trim(), texto: t.value.trim().slice(0, 500), criadoEm: HOJE });
+      const nome = u ? `${u.nome} ${u.sobrenome}`.trim() : ($('#recado-nome').value.trim().slice(0, 40) || 'Sem nome (sem conta)');
+      const tel = u ? '' : $('#recado-tel').value.replace(/\D/g, '').slice(0, 13);
+      dados.recados.push({ nome, tel, texto: t.value.trim().slice(0, 500), criadoEm: HOJE });
       salvar();
       t.value = '';
       $('#status-recado').textContent = 'Mensagem enviada ao Pr. Leandro (simulado). Ele ou alguém da equipe vai te responder.';
@@ -842,19 +900,26 @@
     let escolhido = null;
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
+      const u = usuario();
       const marcado = form.querySelector('input[name="voltarei"]:checked');
+      const campoNome = $('#voltarei-nome');
+      const nomeOk = Boolean(u) || Boolean(campoNome.value.trim());
       const tel = $('#voltarei-tel');
       const digitos = tel.value.replace(/\D/g, '');
       $('#erro-voltarei').hidden = Boolean(marcado);
-      const telOk = digitos.length >= 10 && digitos.length <= 13;
+      $('#erro-voltarei-nome').hidden = nomeOk;
+      if (nomeOk) campoNome.removeAttribute('aria-invalid'); else campoNome.setAttribute('aria-invalid', 'true');
+      const telOk = core.telefoneValido(digitos);
       $('#erro-tel').hidden = telOk;
       if (telOk) tel.removeAttribute('aria-invalid'); else tel.setAttribute('aria-invalid', 'true');
       if (!marcado) { form.querySelector('input[name="voltarei"]').focus(); return; }
+      if (!nomeOk) { campoNome.focus(); return; }
       if (!telOk) { tel.focus(); return; }
       escolhido = buscarEvento(marcado.value);
-      const u = usuario();
-      dados.voltarei = dados.voltarei.filter((v) => v.email !== u.email);
-      dados.voltarei.push({ email: u.email, nome: `${u.nome} ${u.sobrenome}`.trim(), data: escolhido.data, culto: escolhido.titulo, hora: escolhido.hora, tel: digitos, criadoEm: HOJE });
+      const quem = u ? u.email : `tel:${digitos}`;
+      const nome = u ? `${u.nome} ${u.sobrenome}`.trim() : campoNome.value.trim().slice(0, 40);
+      dados.voltarei = dados.voltarei.filter((v) => v.email !== quem);
+      dados.voltarei.push({ email: quem, nome, data: escolhido.data, culto: escolhido.titulo, hora: escolhido.hora, tel: digitos, criadoEm: HOJE });
       salvar();
       form.hidden = true;
       const ok = $('#ok-voltarei');
@@ -874,18 +939,27 @@
 
     $('#form-carona').addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const b = $('#carona-bairro');
-      const erro = $('#erro-bairro');
-      if (!b.value.trim()) {
-        erro.hidden = false;
-        b.setAttribute('aria-invalid', 'true');
-        b.focus();
-        return;
-      }
-      erro.hidden = true;
-      b.removeAttribute('aria-invalid');
       const u = usuario();
-      dados.carona.push({ nome: `${u.nome} ${u.sobrenome}`.trim(), bairro: b.value.trim().slice(0, 60), sede: $('#carona-sede').value, criadoEm: HOJE });
+      const b = $('#carona-bairro');
+      const cNome = $('#carona-nome');
+      const cTel = $('#carona-tel');
+      const marcar = (campo, erroId, ok) => {
+        $(erroId).hidden = ok;
+        if (ok) campo.removeAttribute('aria-invalid'); else campo.setAttribute('aria-invalid', 'true');
+        return ok;
+      };
+      /* Sem conta: nome e WhatsApp para a equipe combinar a carona. */
+      const okNome = marcar(cNome, '#erro-carona-nome', Boolean(u) || Boolean(cNome.value.trim()));
+      const okTel = marcar(cTel, '#erro-carona-tel', Boolean(u) || core.telefoneValido(cTel.value));
+      const okBairro = marcar(b, '#erro-bairro', Boolean(b.value.trim()));
+      if (!okNome) { cNome.focus(); return; }
+      if (!okTel) { cTel.focus(); return; }
+      if (!okBairro) { b.focus(); return; }
+      dados.carona.push({
+        nome: u ? `${u.nome} ${u.sobrenome}`.trim() : cNome.value.trim().slice(0, 40),
+        tel: u ? '' : cTel.value.replace(/\D/g, '').slice(0, 13),
+        bairro: b.value.trim().slice(0, 60), sede: $('#carona-sede').value, criadoEm: HOJE,
+      });
       salvar();
       b.value = '';
       $('#status-carona').textContent = 'Pedido anotado (simulado). Vamos procurar alguém que mora perto de você.';
@@ -1031,6 +1105,10 @@
       }
       abrirDialogo('dlg-instalar');
     });
+    $('#compartilhar-frase').addEventListener('click', async () => {
+      const ok = await compartilhar(core.textoFrase(core.fraseDoDia(FRASES, HOJE), URL_APP), 'Frase do dia');
+      if (ok) avisar('Frase pronta para compartilhar.');
+    });
     $('#compartilhar-link').addEventListener('click', () => {
       compartilhar(`Conheça a Igreja de Cristo Arena: agenda, contribuição, pedidos de oração e muito mais num só lugar. ${URL_APP}`);
     });
@@ -1072,6 +1150,7 @@
     });
   }
 
+  iniciarPaineis();
   iniciarEntrada();
   iniciarCliques();
   iniciarContribuir();

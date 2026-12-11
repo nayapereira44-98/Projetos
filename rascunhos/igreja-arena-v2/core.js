@@ -338,7 +338,41 @@
     return erros;
   }
 
+  /* ---------- Rotas: o que abre sem conta ---------- */
+  /* Quem escaneia a cadeira só para ofertar ou porque é a primeira vez não esbarra em cadastro. */
+  const ROTAS_ABERTAS = ['contribuir', 'primeira-vez'];
+
+  /* Decide a tela a mostrar. Devolve { tela } ou { redirecionar, guardar }. */
+  function destinoRota(tela, logado, telas) {
+    const existe = (telas || []).includes(tela);
+    if (!logado) {
+      if (tela === 'entrada') return { tela };
+      if (ROTAS_ABERTAS.includes(tela) && existe) return { tela };
+      return { redirecionar: '#/entrada', guardar: existe ? `#/${tela}` : null };
+    }
+    if (tela === 'entrada' || !existe) return { redirecionar: '#/inicio', guardar: null };
+    return { tela };
+  }
+
+  /* ---------- Telefone ---------- */
+  function telefoneValido(texto) {
+    const d = String(texto || '').replace(/\D/g, '');
+    return d.length >= 10 && d.length <= 13;
+  }
+
+  /* ---------- Frase do dia ---------- */
+  /* Mesma frase o dia inteiro; troca no dia seguinte (a Mídia publica a lista). */
+  function fraseDoDia(frases, iso) {
+    if (!frases || !frases.length) return '';
+    const dias = Math.floor(deISO(iso).getTime() / 86400000);
+    return frases[((dias % frases.length) + frases.length) % frases.length];
+  }
+  function textoFrase(frase, url) {
+    return `"${frase}"\n\nFrase do dia · Igreja de Cristo Arena\n${url}`;
+  }
+
   const api = {
+    ROTAS_ABERTAS, destinoRota, telefoneValido, fraseDoDia, textoFrase,
     DIAS_CURTOS, MESES, RECORRENTES, TEMAS,
     paraISO, deISO, somarDias, diasEntre, dataCurta, dataLonga, horaBonita, slug,
     contagemBase, eventosDoMes, gradeDoMes, proximos, gerarICS, linkGoogleAgenda,
