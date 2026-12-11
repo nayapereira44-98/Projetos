@@ -28,6 +28,24 @@
       <path d="M5.5 12.5 4 15.5h1.5l2-3"/>
     </g>
   </symbol>
+  <symbol id="svg-camera" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+      <circle cx="12" cy="13" r="3.5"/>
+    </g>
+  </symbol>
+  <symbol id="svg-play" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M10 8.5v7l5.5-3.5z"/>
+    </g>
+  </symbol>
+  <symbol id="svg-cadeado" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="11" width="14" height="9" rx="1.5"/>
+      <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+    </g>
+  </symbol>
 </svg>
 <div class="app">
 
@@ -391,11 +409,21 @@
           </div>
           <div class="cal-semana" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
           <div class="cal-grade" id="cal-grade" role="grid" aria-labelledby="titulo-mes"></div>
-          <p class="cal-legenda pequeno suave"><i class="ponto"></i> culto <i class="ponto ponto-esp"></i> especial</p>
+          <ul class="cal-legenda pequeno suave" aria-label="Legenda do calendário">
+            <li><i class="ponto" aria-hidden="true"></i> culto</li>
+            <li><i class="ponto ponto-esp" aria-hidden="true"></i> especial</li>
+            <li><i class="anel" aria-hidden="true"></i> suas fotos e vídeos</li>
+          </ul>
         </div>
 
         <h2 class="h2-menor" id="titulo-dia" style="margin-top:20px"></h2>
         <ul class="lista-eventos" id="eventos-dia"></ul>
+        <div class="midias-dia" id="midias-dia" hidden>
+          <h3>Suas fotos e vídeos deste culto</h3>
+          <p class="pequeno suave" id="midias-dia-resumo"></p>
+          <ul class="grade-midia" id="midias-dia-lista"></ul>
+          <a class="link-seta pequeno" href="#/midias">Ver todas em Minhas mídias</a>
+        </div>
 
         <h2 class="h2-menor" style="margin-top:24px">Próximos eventos</h2>
         <ul class="lista-eventos" id="eventos-proximos"></ul>
@@ -407,6 +435,7 @@
           <li><strong>Agenda:</strong> salva no calendário do celular (arquivo de agenda) ou no Google Agenda.</li>
           <li><strong>Levar alguém:</strong> manda um convite pronto pelo WhatsApp.</li>
           <li>Membros veem quantos vão e quantos vão levar alguém (a equipe também vê).</li>
+          <li><strong>Anel no dia:</strong> diferente do ponto de evento, marca os dias em que a pessoa guardou foto ou vídeo do culto. Tocar no dia mostra as miniaturas, que abrem grandes. A legenda explica os três sinais.</li>
         </ul>
       </aside>
     </section>
@@ -754,6 +783,10 @@
       </div>
       <div class="secao secao-curta">
         <p class="contador-embarques" id="contador-embarques"></p>
+        <a class="atalho-midias" href="#/midias">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><use href="#svg-camera"/></svg>
+          <span><b>Minhas mídias</b><span class="pequeno suave" id="sub-atalho-midias"></span></span>
+        </a>
       </div>
       <div class="secao">
         <button type="button" class="btn btn-bloco btn-grande js-checkin">Estou no culto</button>
@@ -771,6 +804,30 @@
           <li>Sem ranking público: cada um vê só o seu.</li>
           <li>Na versão real, o check-in só vale no horário do culto e com o QR do dia (ou localização), para não dar para marcar de casa.</li>
           <li>Para a equipe, cada check-in de visitante conta como uma volta.</li>
+          <li><strong>Foto do culto:</strong> o bilhete mostra quantas fotos e vídeos a pessoa guardou daquele culto ("3 fotos · 1 vídeo") e as miniaturas. Dá para adicionar depois, pelo botão embaixo de cada bilhete.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= MINHAS MÍDIAS ================= -->
+    <section class="tela" data-tela="midias" aria-labelledby="t-midias" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/passagens">Minhas passagens</a>
+        <span class="rotulo">Lembranças dos cultos</span>
+        <h1 id="t-midias" tabindex="-1">Minhas mídias</h1>
+      </div>
+      <div class="secao secao-curta">
+        <p class="contador-embarques" id="contador-midias"></p>
+        <div id="midias-acao"></div>
+        <div class="privacidade-midia" data-privacidade></div>
+      </div>
+      <div class="secao" id="grupos-midia"></div>
+      <aside class="nota" data-n="18">
+        <strong>Minhas mídias.</strong> Fotos e vídeos que a pessoa guardou no check-in, agrupados por culto (o mais recente em cima). Tocar abre grande, com anterior e próximo, baixar e apagar (apagar pede um segundo toque).
+        <ul>
+          <li>Só para quem tem conta (membro ou visitante). Sem conta, o link leva para a entrada.</li>
+          <li>Neste rascunho tudo fica guardado só neste aparelho. Fotos são reduzidas para 1600 px; vídeos até 60 segundos e 50 MB.</li>
+          <li><strong>Próxima etapa:</strong> a chave "Compartilhar no mural da Arena" vira o caminho para o feed da comunidade. Antes disso, decidir moderação e regras para fotos de crianças e de outras pessoas (ver README).</li>
         </ul>
       </aside>
     </section>
@@ -854,6 +911,7 @@
     <li><a href="#/devocional"><span class="circ">DE</span>Devocional</a></li>
     <li><a href="#/pastores"><span class="circ">FP</span>Fale com os pastores</a></li>
     <li><a href="#/passagens"><span class="circ">MP</span>Minhas passagens</a></li>
+    <li><a href="#/midias"><span class="circ">MM</span>Minhas mídias</a></li>
     <li><a href="#/primeira-vez"><span class="circ">1ª</span>Primeira vez aqui</a></li>
     <li><a href="#/contatos"><span class="circ">CO</span>Contatos e sedes</a></li>
   </ul>
@@ -959,7 +1017,45 @@
     <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
   </div>
   <div id="bilhete-novo"></div>
-  <a class="btn btn-bloco" href="#/passagens" id="ver-passagens">Ver minhas passagens</a>
+  <div id="bilhete-midia"></div>
+  <a class="link-seta pequeno centro-auto" href="#/passagens" id="ver-passagens">Ver minhas passagens</a>
+  <aside class="nota" data-n="B">
+    <strong>Foto no check-in.</strong> Logo depois de "Estou no culto", a pessoa pode guardar fotos e vídeos daquele culto. No celular, o botão abre a câmera ou a galeria e aceita várias de uma vez. "Agora não" fecha sem pressão: dá para adicionar depois em Minhas passagens ou Minhas mídias.
+  </aside>
+</dialog>
+
+<!-- Adicionar fotos e vídeos depois -->
+<dialog class="folha" id="dlg-add-midia" aria-labelledby="t-add-midia">
+  <div class="folha-topo">
+    <h2 id="t-add-midia">Fotos e vídeos do culto</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="campo">
+    <label for="add-culto">De qual culto?</label>
+    <select id="add-culto"></select>
+  </div>
+  <div id="add-midia-bloco"></div>
+  <a class="link-seta pequeno centro-auto" href="#/midias">Ver Minhas mídias</a>
+</dialog>
+
+<!-- Ver mídia grande -->
+<dialog class="folha folha-midia" id="dlg-ver-midia" aria-labelledby="t-ver-midia">
+  <div class="folha-topo">
+    <div>
+      <h2 id="t-ver-midia"></h2>
+      <p class="pequeno suave" id="ver-info" aria-live="polite"></p>
+    </div>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="ver-palco" id="ver-palco"></div>
+  <div class="linha-botoes linha-nav-midia">
+    <button type="button" class="btn btn-sec btn-p" id="ver-anterior">Anterior</button>
+    <button type="button" class="btn btn-sec btn-p" id="ver-proximo">Próximo</button>
+  </div>
+  <div class="linha-botoes">
+    <a class="btn btn-p" id="ver-baixar" href="#" download>Baixar</a>
+    <button type="button" class="btn btn-sec btn-p btn-apagar" id="ver-apagar">Apagar</button>
+  </div>
 </dialog>
 
 <!-- Termos -->

@@ -147,3 +147,70 @@ test('frase do dia: estável no dia, troca no dia seguinte', () => {
   assert.ok(t.startsWith('"Deus abriu o mar."'));
   assert.ok(t.endsWith('https://x.y/'));
 });
+
+test('mídias: tipo, limites de vídeo e foto', () => {
+  const L = c.LIMITES_MIDIA;
+  assert.equal(c.tipoMidia('image/jpeg'), 'foto');
+  assert.equal(c.tipoMidia('video/quicktime'), 'video');
+  assert.equal(c.tipoMidia('application/pdf'), null);
+  assert.equal(c.validarMidia({ mime: 'application/pdf', tamanho: 10 }).ok, false);
+  assert.deepEqual(c.validarMidia({ mime: 'image/png', tamanho: 5e6 }), { ok: true, tipo: 'foto' });
+  assert.equal(c.validarMidia({ mime: 'image/png', tamanho: L.fotoBytes + 1 }).ok, false);
+  // vídeo: 50 MB e 60 s
+  assert.equal(c.validarMidia({ mime: 'video/mp4', tamanho: L.videoBytes }).ok, true);
+  const grande = c.validarMidia({ mime: 'video/mp4', tamanho: 82 * 1024 * 1024 });
+  assert.equal(grande.ok, false);
+  assert.match(grande.erro, /82 MB.*limite é 50 MB/);
+  assert.equal(c.validarMidia({ mime: 'video/mp4', tamanho: 1e6, duracao: 60.3 }).ok, true); // folga de meio segundo
+  const longo = c.validarMidia({ mime: 'video/mp4', tamanho: 1e6, duracao: 92 });
+  assert.equal(longo.ok, false);
+  assert.match(longo.erro, /1 min 32 s.*até 60 segundos/);
+  assert.equal(c.duracaoBonita(45), '45 s');
+  assert.equal(c.duracaoBonita(120), '2 min');
+  assert.equal(c.duracaoCurta(65), '1:05');
+});
+
+test('mídias: foto reduzida a 1600 px no lado maior', () => {
+  assert.deepEqual(c.medidasReduzidas(4032, 3024, 1600), { largura: 1600, altura: 1200 });
+  assert.deepEqual(c.medidasReduzidas(3024, 4032, 1600), { largura: 1200, altura: 1600 });
+  assert.deepEqual(c.medidasReduzidas(800, 600, 1600), { largura: 800, altura: 600 }); // não aumenta
+});
+
+test('mídias: agrupar por culto, mais recente primeiro', () => {
+  const passagens = [
+    { data: '2026-12-06', culto: 'Culto de Celebração', numero: 'ARN-20261206-0002', hora: '18:00' },
+    { data: '2026-11-29', culto: 'Culto da Família', numero: 'ARN-20261129-0001', hora: '10:00' },
+  ];
+  const midias = [
+    { id: 'a', data: '2026-11-29', tipo: 'foto', criadoEm: '2026-11-29T11:00' },
+    { id: 'b', data: '2026-12-06', tipo: 'video', criadoEm: '2026-12-06T19:10' },
+    { id: 'c', data: '2026-12-06', tipo: 'foto', criadoEm: '2026-12-06T19:00' },
+    { id: 'd', data: '2026-12-06', tipo: 'foto', criadoEm: '2026-12-06T19:05' },
+    { id: 'e', data: '2026-12-09', tipo: 'foto', culto: 'Culto de Oração', numero: 'X', criadoEm: '2026-12-09T20:00' },
+  ];
+  const g = c.agruparPorCulto(midias, passagens);
+  assert.deepEqual(g.map((x) => x.data), ['2026-12-09', '2026-12-06', '2026-11-29']);
+  assert.deepEqual(g[1].itens.map((m) => m.id), ['c', 'd', 'b']); // em ordem de envio
+  assert.equal(g[1].culto, 'Culto de Celebração');
+  assert.equal(g[1].numero, 'ARN-20261206-0002'); // nº vem do bilhete atual
+  assert.equal(g[1].resumo, '2 fotos · 1 vídeo');
+  assert.equal(g[0].culto, 'Culto de Oração'); // sem passagem: usa o que foi guardado
+  assert.deepEqual(c.agruparPorCulto([], passagens), []);
+});
+
+test('mídias: dias com mídia (bolinha da agenda) e resumos', () => {
+  const m = [{ data: '2026-12-06', tipo: 'foto' }, { data: '2026-11-29', tipo: 'foto' }, { data: '2026-12-06', tipo: 'video' }];
+  assert.deepEqual(c.diasComMidia(m), ['2026-11-29', '2026-12-06']);
+  assert.deepEqual(c.diasComMidia([]), []);
+  assert.equal(c.resumoMidias([{ tipo: 'foto' }]), '1 foto');
+  assert.equal(c.resumoMidias([{ tipo: 'foto' }, { tipo: 'foto' }, { tipo: 'foto' }, { tipo: 'video' }]), '3 fotos · 1 vídeo');
+  assert.equal(c.resumoMidias([]), '');
+  assert.equal(c.fraseMidias(m), '2 fotos · 1 vídeo em 2 cultos');
+  assert.equal(c.fraseMidias([]), 'Nenhuma foto ou vídeo ainda.');
+});
+
+test('rotas: Minhas mídias pede conta', () => {
+  const telas = ['entrada', 'inicio', 'midias'];
+  assert.deepEqual(c.destinoRota('midias', false, telas), { redirecionar: '#/entrada', guardar: '#/midias' });
+  assert.deepEqual(c.destinoRota('midias', true, telas), { tela: 'midias' });
+});

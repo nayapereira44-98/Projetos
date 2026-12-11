@@ -371,7 +371,133 @@
     return `"${frase}"\n\nFrase do dia · Igreja de Cristo Arena\n${url}`;
   }
 
+  /* ---------- Minhas mídias (fotos e vídeos do culto) ---------- */
+  /* Limites do protótipo: foto reduzida a 1600 px no lado maior; vídeo até 60 s e 50 MB. */
+  const LIMITES_MIDIA = {
+    videoSegundos: 60,
+    videoBytes: 50 * 1024 * 1024,
+    fotoBytes: 30 * 1024 * 1024,
+    ladoFoto: 1600,
+    ladoMini: 360,
+  };
+
+  function tipoMidia(mime) {
+    const m = String(mime || '').toLowerCase();
+    if (m.startsWith('image/')) return 'foto';
+    if (m.startsWith('video/')) return 'video';
+    return null;
+  }
+
+  /* 52428800 -> '50 MB'; 900000 -> '879 KB' */
+  function tamanhoBonito(bytes) {
+    const n = Number(bytes) || 0;
+    if (n >= 1024 * 1024) return `${Math.round(n / (1024 * 1024))} MB`;
+    return `${Math.max(1, Math.round(n / 1024))} KB`;
+  }
+
+  /* 92 -> '1 min 32 s'; 45 -> '45 s'; 120 -> '2 min' */
+  function duracaoBonita(segundos) {
+    const s = Math.round(Number(segundos) || 0);
+    const min = Math.floor(s / 60);
+    const resto = s % 60;
+    if (!min) return `${resto} s`;
+    return resto ? `${min} min ${resto} s` : `${min} min`;
+  }
+
+  /* 92 -> '1:32' (no canto da miniatura do vídeo) */
+  function duracaoCurta(segundos) {
+    const s = Math.round(Number(segundos) || 0);
+    return `${Math.floor(s / 60)}:${dois(s % 60)}`;
+  }
+
+  /* Confere tipo, tamanho e (para vídeo) duração. A duração pode vir depois, ao ler o vídeo. */
+  function validarMidia({ mime, tamanho, duracao }) {
+    const tipo = tipoMidia(mime);
+    const L = LIMITES_MIDIA;
+    if (!tipo) return { ok: false, erro: 'Esse arquivo não é foto nem vídeo. Escolha uma foto ou um vídeo.' };
+    if (tipo === 'foto' && tamanho > L.fotoBytes) {
+      return { ok: false, tipo, erro: `Essa foto é grande demais (${tamanhoBonito(tamanho)}). Escolha outra foto.` };
+    }
+    if (tipo === 'video' && tamanho > L.videoBytes) {
+      return {
+        ok: false, tipo,
+        erro: `Esse vídeo tem ${tamanhoBonito(tamanho)}. O limite é ${tamanhoBonito(L.videoBytes)}: grave um vídeo mais curto ou corte este no celular.`,
+      };
+    }
+    /* Meio segundo de folga: celular costuma gravar 60,2 s quando a pessoa para no 60. */
+    if (tipo === 'video' && duracao !== undefined && duracao !== null && Number(duracao) > L.videoSegundos + 0.5) {
+      return {
+        ok: false, tipo,
+        erro: `Esse vídeo tem ${duracaoBonita(duracao)}. Aqui cabem vídeos de até ${L.videoSegundos} segundos: corte o vídeo no celular e tente de novo.`,
+      };
+    }
+    return { ok: true, tipo };
+  }
+
+  /* Medidas para reduzir a foto mantendo a proporção (nunca aumenta). */
+  function medidasReduzidas(largura, altura, max) {
+    const w = Number(largura) || 0;
+    const h = Number(altura) || 0;
+    const maior = Math.max(w, h);
+    if (!maior || maior <= max) return { largura: w, altura: h };
+    const f = max / maior;
+    return { largura: Math.max(1, Math.round(w * f)), altura: Math.max(1, Math.round(h * f)) };
+  }
+
+  /* '3 fotos · 1 vídeo'; '' quando não há nada. */
+  function resumoMidias(itens) {
+    const fotos = (itens || []).filter((m) => m.tipo === 'foto').length;
+    const videos = (itens || []).filter((m) => m.tipo === 'video').length;
+    const partes = [];
+    if (fotos) partes.push(`${fotos} ${fotos === 1 ? 'foto' : 'fotos'}`);
+    if (videos) partes.push(`${videos} ${videos === 1 ? 'vídeo' : 'vídeos'}`);
+    return partes.join(' · ');
+  }
+
+  /* Agrupa por culto (1 passagem por dia, então a data liga a mídia ao bilhete).
+     Nome do culto e nº do bilhete vêm da passagem quando ela existe. Mais recente primeiro. */
+  function agruparPorCulto(midias, passagens) {
+    const porData = {};
+    (passagens || []).forEach((p) => { porData[p.data] = p; });
+    const grupos = {};
+    (midias || []).forEach((m) => {
+      if (!grupos[m.data]) {
+        const p = porData[m.data] || {};
+        grupos[m.data] = {
+          data: m.data,
+          culto: p.culto || m.culto || 'Culto',
+          numero: p.numero || m.numero || '',
+          hora: p.hora || m.hora || '',
+          itens: [],
+        };
+      }
+      grupos[m.data].itens.push(m);
+    });
+    return Object.values(grupos)
+      .map((g) => ({
+        ...g,
+        itens: g.itens.slice().sort((a, b) => String(a.criadoEm).localeCompare(String(b.criadoEm))),
+        resumo: resumoMidias(g.itens),
+      }))
+      .sort((a, b) => b.data.localeCompare(a.data));
+  }
+
+  /* Datas (sem repetir, em ordem) em que a pessoa guardou foto ou vídeo. */
+  function diasComMidia(midias) {
+    return Array.from(new Set((midias || []).map((m) => m.data))).sort();
+  }
+
+  /* '5 fotos · 2 vídeos em 3 cultos' */
+  function fraseMidias(midias) {
+    const lista = midias || [];
+    if (!lista.length) return 'Nenhuma foto ou vídeo ainda.';
+    const cultos = diasComMidia(lista).length;
+    return `${resumoMidias(lista)} em ${cultos} ${cultos === 1 ? 'culto' : 'cultos'}`;
+  }
+
   const api = {
+    LIMITES_MIDIA, tipoMidia, tamanhoBonito, duracaoBonita, duracaoCurta, validarMidia, medidasReduzidas,
+    resumoMidias, agruparPorCulto, diasComMidia, fraseMidias,
     ROTAS_ABERTAS, destinoRota, telefoneValido, fraseDoDia, textoFrase,
     DIAS_CURTOS, MESES, RECORRENTES, TEMAS,
     paraISO, deISO, somarDias, diasEntre, dataCurta, dataLonga, horaBonita, slug,
