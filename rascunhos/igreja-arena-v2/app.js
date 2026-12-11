@@ -74,6 +74,11 @@
     { nome: 'Sede Campinas', end: '[Endereço da sede de Campinas]', horarios: 'Sáb 19h30 (Jovens) · Dom 18h' },
     { nome: '[Outras sedes]', end: '[Endereço]', horarios: '[Horários]' },
   ];
+  /* Frase do dia: a Mídia publica uma por dia ou por semana. Estas são exemplo. */
+  const FRASES = [
+    'Se você tem o sim do céu, não importa o não da terra.',
+    'O limite de Moisés era o mar. Deus abriu o mar.',
+  ];
   const PEDIDOS_EXEMPLO = { familia: 5, saude: 3, financas: 2, libertacao: 1, gratidao: 2, outro: 0 };
   const VISITANTES_EXEMPLO = [
     { nome: 'Carla Mendes', visitas: [-21, -14, -7, 0] },
@@ -193,6 +198,39 @@
   function fecharDialogos() {
     $$('dialog[open]').forEach((d) => d.close());
   }
+  /* Painéis que sobem de baixo: alça no topo; arrastar a alça para baixo fecha. */
+  function iniciarPaineis() {
+    $$('dialog.folha').forEach((d) => {
+      d.insertAdjacentHTML('afterbegin', '<span class="alca" aria-hidden="true"></span>');
+      const pega = [$('.alca', d), $('.folha-topo', d)].filter(Boolean);
+      let inicioY = null;
+      let dy = 0;
+      const soltar = () => {
+        if (inicioY === null) return;
+        d.style.transform = '';
+        d.style.transition = '';
+        if (dy > 80) d.close();
+        inicioY = null;
+        dy = 0;
+      };
+      pega.forEach((el) => {
+        el.addEventListener('pointerdown', (ev) => {
+          if (ev.target.closest('button, a')) return;
+          inicioY = ev.clientY;
+          dy = 0;
+          d.style.transition = 'none';
+          el.setPointerCapture(ev.pointerId);
+        });
+        el.addEventListener('pointermove', (ev) => {
+          if (inicioY === null) return;
+          dy = Math.max(0, ev.clientY - inicioY);
+          d.style.transform = `translateY(${dy}px)`;
+        });
+        el.addEventListener('pointerup', soltar);
+        el.addEventListener('pointercancel', soltar);
+      });
+    });
+  }
 
   /* ---------- Eventos da agenda ---------- */
   const cacheMeses = {};
@@ -255,11 +293,12 @@
   }
 
   /* ---------- Bilhete (passagem) ---------- */
-  function htmlBilhete(p, nome, novo) {
+  function htmlBilhete(p, nome, novo, semMidias) {
     const barras = core.barras(p.numero).map((w) => `<i style="width:${w * 2}px"></i>`).join('');
     return `<article class="bilhete${novo ? ' novo-bilhete' : ''}" aria-label="Passagem ${esc(p.numero)}">` +
       '<div class="bilhete-topo"><span class="ph ph-logo-mini" aria-hidden="true"><span>[Logo]</span></span>' +
-      '<div><strong>Embarque confirmado</strong><span class="suave pequeno">Igreja de Cristo Arena</span></div></div>' +
+      '<div><strong>Embarque confirmado</strong><span class="suave pequeno">Igreja de Cristo Arena</span></div>' +
+      '<svg class="ico-aviao" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><use href="#svg-aviao"/></svg></div>' +
       '<div class="picote" aria-hidden="true"></div>' +
       '<dl class="campos-bilhete">' +
       '<div class="largo"><dt>Destino</dt><dd class="destino">Eternidade</dd></div>' +
@@ -269,7 +308,8 @@
       `<div><dt>Nº do bilhete</dt><dd>${esc(p.numero)}</dd></div>` +
       '</dl><div class="picote" aria-hidden="true"></div>' +
       `<div class="codigo-barras" aria-hidden="true">${barras}</div>` +
-      `<p class="num-barras" aria-hidden="true">${esc(p.numero.replace(/\D/g, ''))}</p></article>`;
+      `<p class="num-barras" aria-hidden="true">${esc(p.numero.replace(/\D/g, ''))}</p>` +
+      `${semMidias ? '' : htmlMidiasDoBilhete(p)}</article>`;
   }
   function checkinHoje() {
     return minhasPassagens().find((p) => p.data === HOJE);
@@ -279,7 +319,9 @@
     if (!u) return;
     const ja = checkinHoje();
     if (ja) {
-      $('#bilhete-novo').innerHTML = htmlBilhete(ja, `${u.nome} ${u.sobrenome}`.trim(), false);
+      bilheteAtual = ja;
+      $('#bilhete-novo').innerHTML = htmlBilhete(ja, `${u.nome} ${u.sobrenome}`.trim(), false, true);
+      $('#bilhete-midia').innerHTML = htmlBlocoMidia(ja.data, { agoraNao: true });
       abrirDialogo('dlg-bilhete');
       avisar('Seu embarque de hoje já está confirmado.');
       return;
@@ -295,9 +337,425 @@
     lista.push(p);
     dados.passagens[u.email] = lista;
     salvar();
-    $('#bilhete-novo').innerHTML = htmlBilhete(p, `${u.nome} ${u.sobrenome}`.trim(), true);
+    bilheteAtual = p;
+    $('#bilhete-novo').innerHTML = htmlBilhete(p, `${u.nome} ${u.sobrenome}`.trim(), true, true);
+    $('#bilhete-midia').innerHTML = htmlBlocoMidia(p.data, { agoraNao: true });
     abrirDialogo('dlg-bilhete');
     renderizarAtual();
+  }
+
+  /* ---------- Mídias do culto: guardadas só neste aparelho (IndexedDB) ---------- */
+  /* localStorage guarda só uns 5 MB; foto e vídeo precisam do IndexedDB. Tudo em try/catch:
+     se o navegador não deixar guardar, as mídias ficam só até fechar a página. */
+  const LIM = core.LIMITES_MIDIA;
+  const ICO_CAMERA = '<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#svg-camera"/></svg>';
+  const ICO_PLAY = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><use href="#svg-play"/></svg>';
+  const ICO_CADEADO = '<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="#svg-cadeado"/></svg>';
+
+  let bilheteAtual = null;
+  let midias = [];
+  let midiasDe = null;
+  let carregandoMidias = false;
+  let soMemoria = false;
+  const urls = new Map();
+  const processando = {};
+  const avisosBloco = {};
+
+  let bancoPromessa = null;
+  function abrirBanco() {
+    if (!bancoPromessa) {
+      bancoPromessa = new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open('arena2-midias', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('midias')) {
+              db.createObjectStore('midias', { keyPath: 'id' }).createIndex('email', 'email');
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+          req.onblocked = () => reject(new Error('bloqueado'));
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }
+    return bancoPromessa;
+  }
+  async function noBanco(modo, fazer) {
+    const db = await abrirBanco();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('midias', modo);
+      const req = fazer(tx.objectStore('midias'));
+      let resultado;
+      if (req) req.onsuccess = () => { resultado = req.result; };
+      tx.oncomplete = () => resolve(resultado);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('cancelado'));
+    });
+  }
+  const bancoListar = (email) => noBanco('readonly', (st) => st.index('email').getAll(email));
+  const bancoGuardar = (m) => noBanco('readwrite', (st) => st.put(m));
+  const bancoApagar = (id) => noBanco('readwrite', (st) => st.delete(id));
+  const bancoLimpar = () => noBanco('readwrite', (st) => st.clear());
+
+  function soltarUrls(id) {
+    const u = urls.get(id);
+    if (u) Object.values(u).forEach((x) => { try { URL.revokeObjectURL(x); } catch (e) { /* nada */ } });
+    urls.delete(id);
+  }
+  function urlDe(m, qual) {
+    const blob = qual === 'mini' ? m.miniatura : m.blob;
+    if (!blob) return null;
+    const u = urls.get(m.id) || {};
+    if (!u[qual]) {
+      u[qual] = URL.createObjectURL(blob);
+      urls.set(m.id, u);
+    }
+    return u[qual];
+  }
+
+  async function carregarMidias() {
+    const u = usuario();
+    const email = u ? u.email : null;
+    if (email === midiasDe) return;
+    midiasDe = email;
+    Array.from(urls.keys()).forEach(soltarUrls);
+    midias = [];
+    if (!email) return;
+    carregandoMidias = true;
+    let lista = [];
+    try {
+      lista = (await bancoListar(email)) || [];
+    } catch (e) {
+      soMemoria = true;
+    }
+    if (midiasDe !== email) return;
+    midias = lista;
+    carregandoMidias = false;
+    atualizarMidiasNaTela();
+  }
+
+  const midiasDoDia = (iso) => midias.filter((m) => m.data === iso)
+    .sort((a, b) => String(a.criadoEm).localeCompare(String(b.criadoEm)));
+  const nomeTipo = (m) => (m.tipo === 'video' ? 'vídeo' : 'foto');
+  const novoId = () => `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+  /* Foto: lê, reduz para 1600 px no lado maior e faz a miniatura. */
+  async function lerImagem(arquivo) {
+    if (window.createImageBitmap) {
+      try { return await createImageBitmap(arquivo, { imageOrientation: 'from-image' }); } catch (e) { /* tenta pelo <img> */ }
+    }
+    const url = URL.createObjectURL(arquivo);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return img;
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  }
+  function canvasParaBlob(canvas, qualidade) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('sem-imagem'))), 'image/jpeg', qualidade);
+    });
+  }
+  async function reduzir(fonte, largura, altura, max, qualidade) {
+    const med = core.medidasReduzidas(largura, altura, max);
+    const canvas = document.createElement('canvas');
+    canvas.width = med.largura;
+    canvas.height = med.altura;
+    canvas.getContext('2d').drawImage(fonte, 0, 0, med.largura, med.altura);
+    return { blob: await canvasParaBlob(canvas, qualidade), largura: med.largura, altura: med.altura };
+  }
+  async function prepararFoto(arquivo) {
+    const img = await lerImagem(arquivo);
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const cheio = await reduzir(img, w, h, LIM.ladoFoto, 0.85);
+    const mini = await reduzir(img, w, h, LIM.ladoMini, 0.7);
+    if (img.close) img.close();
+    return { blob: cheio.blob, mime: 'image/jpeg', largura: cheio.largura, altura: cheio.altura, miniatura: mini.blob };
+  }
+
+  /* Vídeo: lê a duração e tenta tirar o primeiro quadro para a miniatura. */
+  function esperar(el, evento, ms) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('demorou')), ms);
+      el.addEventListener(evento, () => { clearTimeout(t); resolve(); }, { once: true });
+      el.addEventListener('error', () => { clearTimeout(t); reject(new Error('erro')); }, { once: true });
+    });
+  }
+  async function lerVideo(arquivo) {
+    const url = URL.createObjectURL(arquivo);
+    const v = document.createElement('video');
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    try {
+      v.src = url;
+      await esperar(v, 'loadedmetadata', 10000);
+      const duracao = Number.isFinite(v.duration) ? v.duration : null;
+      const info = { duracao, largura: v.videoWidth, altura: v.videoHeight, miniatura: null };
+      if (duracao !== null && duracao > LIM.videoSegundos + 0.5) return info;
+      try {
+        v.currentTime = Math.min(0.1, (duracao || 1) / 2);
+        await esperar(v, 'seeked', 4000);
+        if (v.videoWidth) info.miniatura = (await reduzir(v, v.videoWidth, v.videoHeight, LIM.ladoMini, 0.7)).blob;
+      } catch (e) { /* sem quadro: a miniatura vira um bloco cinza com play */ }
+      return info;
+    } finally {
+      v.removeAttribute('src');
+      v.load();
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function guardarMidia(m) {
+    if (!soMemoria) {
+      try {
+        await bancoGuardar(m);
+      } catch (e) {
+        if (e && e.name === 'QuotaExceededError') throw new Error('cheio');
+        soMemoria = true;
+      }
+    }
+    midias.push(m);
+  }
+  async function apagarMidia(id) {
+    if (!soMemoria) {
+      try { await bancoApagar(id); } catch (e) { /* segue: some da tela mesmo assim */ }
+    }
+    midias = midias.filter((m) => m.id !== id);
+    soltarUrls(id);
+  }
+
+  async function adicionarArquivos(arquivos, iso) {
+    const u = usuario();
+    const p = minhasPassagens().find((x) => x.data === iso);
+    if (!u || !p || !arquivos.length) return;
+    const erros = [];
+    let guardados = 0;
+    processando[iso] = arquivos.length;
+    delete avisosBloco[iso];
+    atualizarMidiasNaTela();
+    for (const arq of arquivos) {
+      const nome = `"${String(arq.name || 'arquivo').slice(0, 40)}"`;
+      const v = core.validarMidia({ mime: arq.type, tamanho: arq.size });
+      if (!v.ok) { erros.push(`${nome}: ${v.erro}`); continue; }
+      try {
+        let conteudo;
+        if (v.tipo === 'foto') {
+          conteudo = await prepararFoto(arq);
+        } else {
+          const info = await lerVideo(arq);
+          const v2 = core.validarMidia({ mime: arq.type, tamanho: arq.size, duracao: info.duracao });
+          if (!v2.ok) { erros.push(`${nome}: ${v2.erro}`); continue; }
+          conteudo = { blob: arq, mime: arq.type, ...info };
+        }
+        await guardarMidia({
+          id: novoId(), email: u.email, data: p.data, culto: p.culto, numero: p.numero, hora: p.hora,
+          tipo: v.tipo, nome: String(arq.name || '').slice(0, 80), tamanho: conteudo.blob.size,
+          criadoEm: new Date().toISOString(), ...conteudo,
+        });
+        guardados += 1;
+      } catch (e) {
+        erros.push(e && e.message === 'cheio'
+          ? `${nome}: não coube no espaço do aparelho. Apague algumas mídias e tente de novo.`
+          : `${nome}: não deu para abrir este arquivo aqui. Tente outro ou tire a foto de novo.`);
+      }
+    }
+    delete processando[iso];
+    if (erros.length) avisosBloco[iso] = erros.join(' ');
+    atualizarMidiasNaTela();
+    if (guardados) avisar(guardados === 1 ? 'Guardado neste culto.' : `${guardados} arquivos guardados neste culto.`);
+  }
+
+  function htmlMini(m, rotulo) {
+    const mini = urlDe(m, 'mini');
+    const fig = mini
+      ? `<img src="${mini}" alt="" width="120" height="120" loading="lazy">`
+      : '<span class="mini-vazio" aria-hidden="true"></span>';
+    const play = m.tipo === 'video'
+      ? `<span class="mini-play" aria-hidden="true">${ICO_PLAY}${m.duracao ? `<span>${core.duracaoCurta(m.duracao)}</span>` : ''}</span>`
+      : '';
+    return `<button type="button" class="mini js-ver-midia" data-id="${m.id}" aria-label="Abrir ${esc(rotulo)}">${fig}${play}</button>`;
+  }
+  function htmlGradeMidia(itens, opcoes) {
+    const o = opcoes || {};
+    const lista = o.max ? itens.slice(0, o.max) : itens;
+    const sobra = itens.length - lista.length;
+    return `<ul class="grade-midia${o.classe ? ` ${o.classe}` : ''}">${lista.map((m, i) => {
+      const rotulo = `${nomeTipo(m)} ${i + 1} de ${itens.length}`;
+      const remover = o.remover
+        ? `<button type="button" class="mini-remover js-remover-midia" data-id="${m.id}" aria-label="Remover ${esc(rotulo)}">&times;</button>`
+        : '';
+      return `<li>${htmlMini(m, rotulo)}${remover}</li>`;
+    }).join('')}${sobra > 0 ? `<li><a class="mini mini-mais" href="#/midias" aria-label="Ver mais ${sobra} em Minhas mídias">+${sobra}</a></li>` : ''}</ul>`;
+  }
+  function htmlMidiasDoBilhete(p) {
+    const itens = midiasDoDia(p.data);
+    if (!itens.length) return '';
+    return `<div class="bilhete-midias"><p class="pequeno"><b>${esc(core.resumoMidias(itens))}</b> deste culto</p>` +
+      `${htmlGradeMidia(itens, { max: 4, classe: 'grade-4' })}</div>`;
+  }
+  function htmlPrivacidade() {
+    return '<div class="privacidade">' +
+      `<p class="pequeno">${ICO_CADEADO}<span>Suas fotos ficam só com você. Em breve você poderá escolher compartilhar no mural da igreja.</span></p>` +
+      '<label class="chave"><input type="checkbox" role="switch" disabled>' +
+      '<span class="chave-trilho" aria-hidden="true"></span><span>Compartilhar no mural da Arena <span class="exemplo">em breve</span></span></label>' +
+      (soMemoria ? '<p class="pequeno aviso-midia">Neste navegador as fotos ficam só até você fechar a página.</p>' : '') +
+      '</div>';
+  }
+  let seqArquivo = 0;
+  function htmlBlocoMidia(iso, opcoes) {
+    const o = opcoes || {};
+    const itens = midiasDoDia(iso);
+    const id = `arq-${seqArquivo += 1}`;
+    const proc = processando[iso];
+    return `<div class="bloco-midia" data-bloco="${iso}" data-agora-nao="${o.agoraNao ? '1' : ''}">` +
+      (itens.length
+        ? `<p class="pequeno"><b>${esc(core.resumoMidias(itens))}</b> guardados deste culto</p>${htmlGradeMidia(itens, { remover: true })}`
+        : '<p class="pequeno">Guarde uma lembrança deste culto: fotos ou vídeos curtos.</p>') +
+      (proc ? `<p class="pequeno status-midia" role="status">Preparando ${proc} ${proc === 1 ? 'arquivo' : 'arquivos'}...</p>` : '') +
+      `<p class="aviso-midia" role="alert"${avisosBloco[iso] ? '' : ' hidden'}>${esc(avisosBloco[iso] || '')}</p>` +
+      `<input type="file" id="${id}" class="arquivo-oculto js-arquivo" accept="image/*,video/*" multiple data-data="${iso}">` +
+      `<label for="${id}" class="btn btn-bloco btn-grande">${ICO_CAMERA}${itens.length ? 'Adicionar mais fotos ou vídeos' : 'Adicionar foto ou vídeo deste culto'}</label>` +
+      (o.agoraNao ? `<button type="button" class="btn btn-sec btn-bloco js-fechar">${itens.length ? 'Pronto' : 'Agora não'}</button>` : '') +
+      `<p class="pequeno suave">Pode escolher várias de uma vez. Vídeos de até ${LIM.videoSegundos} segundos e ${core.tamanhoBonito(LIM.videoBytes)}.</p>` +
+      `${htmlPrivacidade()}</div>`;
+  }
+
+  /* Redesenha tudo o que mostra mídias: a tela atual e os painéis abertos. */
+  function atualizarMidiasNaTela() {
+    const ativo = document.activeElement;
+    const blocoAtivo = ativo && ativo.closest ? ativo.closest('.bloco-midia') : null;
+    const dataAtiva = blocoAtivo ? blocoAtivo.dataset.bloco : null;
+    $$('.bloco-midia').forEach((b) => {
+      b.outerHTML = htmlBlocoMidia(b.dataset.bloco, { agoraNao: b.dataset.agoraNao === '1' });
+    });
+    if (bilheteAtual && $('#dlg-bilhete').open) {
+      const u = usuario();
+      if (u) $('#bilhete-novo').innerHTML = htmlBilhete(bilheteAtual, `${u.nome} ${u.sobrenome}`.trim(), false, true);
+    }
+    renderizarAtual();
+    if (dataAtiva && (!document.activeElement || document.activeElement === document.body)) {
+      const novo = $(`.bloco-midia[data-bloco="${dataAtiva}"] .js-arquivo`);
+      if (novo) novo.focus({ preventScroll: true });
+    }
+  }
+
+  /* Adicionar depois (a partir de Minhas passagens, Minhas mídias ou do Início). */
+  function abrirAdicionar(iso) {
+    const lista = minhasPassagens().slice().sort((a, b) => b.data.localeCompare(a.data));
+    if (!lista.length) {
+      avisar('Faça o check-in em um culto para guardar fotos dele.');
+      location.hash = '#/passagens';
+      return;
+    }
+    const alvo = lista.some((p) => p.data === iso) ? iso : lista[0].data;
+    $('#add-culto').innerHTML = lista.map((p) =>
+      `<option value="${p.data}"${p.data === alvo ? ' selected' : ''}>${core.dataCurta(p.data)} · ${esc(p.culto)}</option>`).join('');
+    $('#add-midia-bloco').innerHTML = htmlBlocoMidia(alvo);
+    abrirDialogo('dlg-add-midia');
+  }
+
+  /* Ver grande: anterior/próximo dentro do mesmo culto, baixar e apagar (dois toques). */
+  const ver = { lista: [], i: 0, confirmar: false, timer: null };
+  function abrirMidia(id) {
+    const m = midias.find((x) => x.id === id);
+    if (!m) return;
+    ver.lista = midiasDoDia(m.data);
+    ver.i = ver.lista.findIndex((x) => x.id === id);
+    desenharMidia();
+    abrirDialogo('dlg-ver-midia');
+  }
+  function resetarApagar() {
+    clearTimeout(ver.timer);
+    ver.confirmar = false;
+    const b = $('#ver-apagar');
+    b.textContent = 'Apagar';
+    b.classList.remove('confirmar');
+  }
+  function desenharMidia() {
+    const m = ver.lista[ver.i];
+    if (!m) return;
+    const p = minhasPassagens().find((x) => x.data === m.data) || m;
+    const n = ver.lista.length;
+    const rotulo = `${nomeTipo(m)} ${ver.i + 1} de ${n}`;
+    $('#t-ver-midia').textContent = p.culto || 'Culto';
+    $('#ver-info').innerHTML = `${core.dataCurta(m.data)} · ${rotulo.charAt(0).toUpperCase()}${rotulo.slice(1)}` +
+      (m.exemplo ? ' <span class="exemplo">exemplo</span>' : '');
+    const url = urlDe(m, 'cheio');
+    $('#ver-palco').innerHTML = m.tipo === 'video'
+      ? `<video src="${url}" controls playsinline preload="metadata"${m.largura ? ` width="${m.largura}" height="${m.altura}"` : ''}></video>`
+      : `<img src="${url}" alt="Foto ${ver.i + 1} do ${esc(p.culto || 'culto')}, ${core.dataLonga(m.data)}" width="${m.largura || 1600}" height="${m.altura || 1200}">`;
+    $('#ver-anterior').disabled = ver.i === 0;
+    $('#ver-proximo').disabled = ver.i >= n - 1;
+    const ext = m.tipo === 'video' ? ((String(m.nome).match(/\.(\w{2,4})$/) || [])[1] || 'mp4') : 'jpg';
+    const baixar = $('#ver-baixar');
+    baixar.href = url;
+    baixar.download = `arena-${m.data}-${core.slug(p.culto || 'culto')}-${ver.i + 1}.${ext}`;
+    baixar.setAttribute('aria-label', `Baixar ${rotulo}`);
+    resetarApagar();
+  }
+  function passarMidia(n) {
+    const i = ver.i + n;
+    if (i < 0 || i >= ver.lista.length) return;
+    ver.i = i;
+    desenharMidia();
+  }
+  async function apagarAtual() {
+    const btn = $('#ver-apagar');
+    if (!ver.confirmar) {
+      ver.confirmar = true;
+      btn.textContent = 'Toque de novo para apagar';
+      btn.classList.add('confirmar');
+      clearTimeout(ver.timer);
+      ver.timer = setTimeout(resetarApagar, 4000);
+      return;
+    }
+    const m = ver.lista[ver.i];
+    resetarApagar();
+    await apagarMidia(m.id);
+    ver.lista = midiasDoDia(m.data);
+    const dlg = $('#dlg-ver-midia');
+    if (!ver.lista.length) dlg.close();
+    else {
+      ver.i = Math.min(ver.i, ver.lista.length - 1);
+      desenharMidia();
+    }
+    atualizarMidiasNaTela();
+    avisar(m.tipo === 'video' ? 'Vídeo apagado.' : 'Foto apagada.');
+    if (dlg.open) $('#ver-apagar').focus();
+  }
+
+  /* Fotos de exemplo (blocos cinza) para o "simular 3 cultos passados". */
+  async function fotoExemplo(passagem, n) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 900;
+    const c = canvas.getContext('2d');
+    c.fillStyle = ['#d4d4d4', '#c6c6c6', '#bababa'][n % 3];
+    c.fillRect(0, 0, 1200, 900);
+    c.strokeStyle = '#a0a0a0';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(0, 0); c.lineTo(1200, 900); c.moveTo(1200, 0); c.lineTo(0, 900);
+    c.stroke();
+    c.fillStyle = '#e2e2e2';
+    c.fillRect(250, 360, 700, 180);
+    c.fillStyle = '#333';
+    c.textAlign = 'center';
+    c.font = 'bold 64px system-ui, sans-serif';
+    c.fillText('[Foto do culto]', 600, 450);
+    c.font = '34px system-ui, sans-serif';
+    c.fillText(`${passagem.culto} · ${core.dataCurta(passagem.data)}`, 600, 510);
+    const cheio = await reduzir(canvas, 1200, 900, LIM.ladoFoto, 0.8);
+    const mini = await reduzir(canvas, 1200, 900, LIM.ladoMini, 0.7);
+    return { blob: cheio.blob, mime: 'image/jpeg', largura: 1200, altura: 900, miniatura: mini.blob };
   }
 
   /* ---------- Renderização de cada tela ---------- */
@@ -305,7 +763,16 @@
 
   function renderTopo() {
     const u = usuario();
-    if (!u) return;
+    $$('[data-sem-conta]').forEach((el) => { el.hidden = Boolean(u); });
+    $$('.js-voltar-inicio').forEach((a) => {
+      a.href = u ? '#/inicio' : '#/entrada';
+      a.textContent = u ? 'Início' : 'Voltar ao começo';
+    });
+    $('.barra-topo .marca').href = u ? '#/inicio' : '#/entrada';
+    if (!u) {
+      $('#quem').innerHTML = '<a class="btn btn-sec btn-p" href="#/entrada/login">Entrar</a>';
+      return;
+    }
     $('#quem').innerHTML = `<b>Olá, ${esc(u.nome)}</b><span class="selo-perfil">${u.perfil === 'membro' ? 'Membro' : 'Visitante'}</span>`;
     $('#menu-perfil').textContent = u.perfil === 'membro' ? 'membro' : 'visitante';
     $('#trocar-perfil').textContent = u.perfil === 'membro' ? 'Ver como visitante' : 'Ver como membro';
@@ -318,12 +785,14 @@
     $('#bloco-checkin').innerHTML = hoje
       ? `<div class="card-checkin"><span class="rotulo">Check-in do culto</span><strong>Embarque de hoje confirmado</strong>` +
         `<span class="pequeno">Bilhete ${esc(hoje.numero)} · ${esc(core.fraseEmbarques(n))}</span>` +
+        `<button type="button" class="btn btn-bloco js-abrir-add" data-data="${hoje.data}">${ICO_CAMERA}${midiasDoDia(hoje.data).length ? `Fotos deste culto: ${esc(core.resumoMidias(midiasDoDia(hoje.data)))}` : 'Adicionar foto ou vídeo deste culto'}</button>` +
         '<a class="btn btn-sec btn-bloco" href="#/passagens">Ver minhas passagens</a></div>'
       : '<div class="card-checkin"><span class="rotulo">Check-in do culto</span><strong>Está no culto agora?</strong>' +
         '<span class="pequeno">Faça o check-in e ganhe sua passagem rumo à eternidade.</span>' +
         `<button type="button" class="btn btn-bloco btn-grande js-checkin">Estou no culto</button>` +
         `<span class="pequeno suave">${esc(core.fraseEmbarques(n))}</span></div>`;
     $('#bloco-primeira-vez').hidden = ehMembro();
+    $('#frase-texto').textContent = core.fraseDoDia(FRASES, HOJE);
     const noticias = ESPECIAIS.filter((e) => !e.soMembros).slice(0, 4).map((e) => buscarEvento(`${e.data}-${core.slug(e.titulo)}`));
     $('#carrossel-jornal').innerHTML = noticias.map(htmlNoticia).join('');
     $('#sub-passagens').textContent = core.fraseEmbarques(n);
@@ -347,6 +816,7 @@
     const eventos = eventosMes(ano, mes);
     const porDia = {};
     eventos.forEach((e) => { (porDia[e.data] = porDia[e.data] || []).push(e); });
+    const comMidia = new Set(core.diasComMidia(midias));
     if (!agendaEstado.dia || core.deISO(agendaEstado.dia).getMonth() !== mes) {
       const doMes = eventos.filter((e) => e.data >= HOJE);
       agendaEstado.dia = core.deISO(HOJE).getMonth() === mes && core.deISO(HOJE).getFullYear() === ano
@@ -358,15 +828,25 @@
     $('#cal-grade').innerHTML = core.gradeDoMes(ano, mes).map((semana) =>
       `<div class="cal-linha" role="row">${semana.map((d) => {
         const evs = porDia[d.data] || [];
-        const pontos = evs.slice(0, 3).map((e) => `<i class="ponto${e.especial ? ' ponto-esp' : ''}"></i>`).join('');
-        const rotulo = `${core.dataLonga(d.data)}${evs.length ? `, ${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}` : ', sem eventos'}`;
-        const cls = ['dia-cal', d.doMes ? '' : 'fora', d.data === HOJE ? 'hoje' : ''].join(' ').trim();
+        const midia = comMidia.has(d.data);
+        const pontos = evs.slice(0, midia ? 2 : 3).map((e) => `<i class="ponto${e.especial ? ' ponto-esp' : ''}"></i>`).join('') +
+          (midia ? '<i class="anel"></i>' : '');
+        const rotulo = `${core.dataLonga(d.data)}${evs.length ? `, ${evs.length} ${evs.length === 1 ? 'evento' : 'eventos'}` : ', sem eventos'}` +
+          (midia ? ', com suas fotos e vídeos' : '');
+        const cls = ['dia-cal', d.doMes ? '' : 'fora', d.data === HOJE ? 'hoje' : '', midia ? 'tem-midia' : ''].join(' ').replace(/\s+/g, ' ').trim();
         return `<button type="button" role="gridcell" class="${cls}" data-dia="${d.data}" aria-selected="${d.data === agendaEstado.dia}" aria-label="${rotulo}">` +
           `<span>${d.dia}</span><span class="pontos-dia" aria-hidden="true">${pontos}</span></button>`;
       }).join('')}</div>`).join('');
     const doDia = porDia[agendaEstado.dia] || [];
     $('#titulo-dia').textContent = `Em ${core.dataLonga(agendaEstado.dia)}`;
     $('#eventos-dia').innerHTML = doDia.length ? doDia.map(htmlEvento).join('') : '<li class="vazio">Nenhum evento neste dia.</li>';
+    const midiasDia = midiasDoDia(agendaEstado.dia);
+    $('#midias-dia').hidden = !midiasDia.length;
+    if (midiasDia.length) {
+      const p = minhasPassagens().find((x) => x.data === agendaEstado.dia) || midiasDia[0];
+      $('#midias-dia-resumo').textContent = `${p.culto} · ${core.resumoMidias(midiasDia)}`;
+      $('#midias-dia-lista').outerHTML = htmlGradeMidia(midiasDia).replace('<ul class="grade-midia"', '<ul class="grade-midia" id="midias-dia-lista"');
+    }
     $('#eventos-proximos').innerHTML = eventosDesde(HOJE, 2).filter((e) => e.data !== agendaEstado.dia).slice(0, 6).map(htmlEvento).join('');
   };
 
@@ -464,6 +944,7 @@
     const lista = minhasPassagens().slice().sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora));
     const nome = `${u.nome} ${u.sobrenome}`.trim();
     $('#contador-embarques').textContent = core.fraseEmbarques(lista.length);
+    $('#sub-atalho-midias').textContent = carregandoMidias ? 'Carregando...' : core.fraseMidias(midias);
     $('#checkin-info').textContent = checkinHoje()
       ? 'Check-in de hoje feito. Volte no próximo culto para a próxima passagem.'
       : 'Toque quando estiver no culto. Vale uma passagem por dia.';
@@ -477,10 +958,51 @@
     }
     const [ultimo, ...antigos] = lista;
     $('#pilha-bilhetes').innerHTML = htmlBilhete(ultimo, nome, false) +
+      `<button type="button" class="btn btn-sec btn-bloco js-abrir-add add-depois" data-data="${ultimo.data}">${ICO_CAMERA}Adicionar foto ou vídeo deste culto</button>` +
       (antigos.length
-        ? `<ul class="bilhetes-antigos" aria-label="Passagens anteriores">${antigos.map((p) =>
-          `<li class="canhoto"><span><b>${esc(p.culto)}</b>${core.dataCurta(p.data)} · ${core.horaBonita(p.hora)}</span><code>${esc(p.numero)}</code></li>`).join('')}</ul>`
+        ? `<ul class="bilhetes-antigos" aria-label="Passagens anteriores">${antigos.map((p) => {
+          const resumo = core.resumoMidias(midiasDoDia(p.data));
+          return `<li class="canhoto"><span><b>${esc(p.culto)}</b>${core.dataCurta(p.data)} · ${core.horaBonita(p.hora)}` +
+            `${resumo ? `<span class="canhoto-midia">${esc(resumo)}</span>` : ''}</span>` +
+            `<span class="canhoto-dir"><code>${esc(p.numero)}</code>` +
+            `<button type="button" class="btn btn-sec btn-p js-abrir-add" data-data="${p.data}" aria-label="Adicionar foto ou vídeo do ${esc(p.culto)}, ${core.dataLonga(p.data)}">${ICO_CAMERA}Foto</button></span></li>`;
+        }).join('')}</ul>`
         : '');
+  };
+
+  /* Minhas mídias */
+  render.midias = function () {
+    $$('[data-privacidade]').forEach((el) => { el.innerHTML = htmlPrivacidade(); });
+    if (carregandoMidias) {
+      $('#contador-midias').textContent = 'Carregando suas fotos...';
+      $('#midias-acao').innerHTML = '';
+      $('#grupos-midia').innerHTML = '';
+      return;
+    }
+    const passagens = minhasPassagens();
+    const ultima = passagens.slice().sort((a, b) => b.data.localeCompare(a.data))[0];
+    $('#contador-midias').textContent = core.fraseMidias(midias);
+    $('#midias-acao').innerHTML = midias.length && ultima
+      ? `<button type="button" class="btn btn-bloco js-abrir-add" data-data="${ultima.data}">${ICO_CAMERA}Adicionar foto ou vídeo</button>`
+      : '';
+    if (!midias.length) {
+      $('#grupos-midia').innerHTML = '<div class="vazio-midia">' +
+        '<svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><use href="#svg-camera"/></svg>' +
+        '<p><b>Suas lembranças dos cultos aparecem aqui.</b></p>' +
+        '<p class="pequeno suave">No próximo culto, toque em "Estou no culto" e adicione sua primeira foto. Também dá para guardar fotos dos cultos em que você já fez check-in.</p>' +
+        (ultima
+          ? `<button type="button" class="btn btn-bloco js-abrir-add" data-data="${ultima.data}">${ICO_CAMERA}Adicionar a primeira foto</button>`
+          : '<a class="btn btn-bloco" href="#/passagens">Fazer check-in</a>') +
+        '</div>';
+      return;
+    }
+    $('#grupos-midia').innerHTML = core.agruparPorCulto(midias, passagens).map((g) =>
+      `<section class="grupo-midia" aria-label="${esc(g.culto)}, ${core.dataLonga(g.data)}">` +
+      `<div class="grupo-topo"><div><h2 class="h2-menor">${esc(g.culto)}</h2>` +
+      `<p class="pequeno suave">${core.dataCurta(g.data)}${g.hora ? ` · ${core.horaBonita(g.hora)}` : ''}${g.numero ? ` · <code class="sem-quebra">${esc(g.numero)}</code>` : ''}</p></div>` +
+      `<span class="status-v">${esc(g.resumo)}</span></div>` +
+      `${htmlGradeMidia(g.itens)}` +
+      `<button type="button" class="link-seta pequeno js-abrir-add" data-data="${g.data}">Adicionar mais deste culto</button></section>`).join('');
   };
 
   /* Visão da equipe */
@@ -562,14 +1084,11 @@
     const sub = partes[1] || '';
     const u = usuario();
 
-    if (!u) {
-      if (tela !== 'entrada') {
-        if (tela && TELAS.includes(tela)) gravarJSON(sessionStorage, 'arena2-depois', `#/${tela}`);
-        location.replace('#/entrada');
-        return;
-      }
-    } else if (tela === 'entrada' || !TELAS.includes(tela)) {
-      location.replace('#/inicio');
+    /* Contribuir e Primeira vez abrem sem conta; o resto pede conta (regra em core.destinoRota). */
+    const destino = core.destinoRota(tela, Boolean(u), TELAS);
+    if (destino.redirecionar) {
+      if (destino.guardar) gravarJSON(sessionStorage, 'arena2-depois', destino.guardar);
+      location.replace(destino.redirecionar);
       return;
     }
 
@@ -577,14 +1096,16 @@
     telaAtual = tela;
     $$('[data-tela]').forEach((s) => { s.hidden = s.dataset.tela !== tela; });
     const logado = Boolean(u);
-    document.body.classList.toggle('sem-login', !logado);
-    $('#barra-topo').hidden = !logado;
+    document.body.classList.toggle('na-entrada', tela === 'entrada');
+    document.body.classList.toggle('sem-nav', !logado);
+    $('#barra-topo').hidden = tela === 'entrada';
     $('#nav-inferior').hidden = !logado;
     $$('.nav-inferior [data-nav]').forEach((a) => {
       if (a.dataset.nav === tela) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
 
     if (tela === 'entrada') mostrarPasso(['cadastro', 'login'].includes(sub) ? sub : 'botoes');
+    carregarMidias();
     renderizarAtual();
 
     window.scrollTo(0, 0);
@@ -714,9 +1235,28 @@
       }
 
       if (alvo.classList.contains('js-fechar')) { alvo.closest('dialog').close(); return; }
+      if (alvo.classList.contains('js-olho')) {
+        const campo = document.getElementById(alvo.getAttribute('aria-controls'));
+        const mostrar = campo.type === 'password';
+        campo.type = mostrar ? 'text' : 'password';
+        alvo.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+        alvo.setAttribute('aria-pressed', String(mostrar));
+        alvo.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+        return;
+      }
       if (alvo.classList.contains('js-termos')) { abrirDialogo('dlg-termos'); return; }
       if (alvo.classList.contains('js-quero-membro')) { abrirDialogo('dlg-membro'); return; }
       if (alvo.classList.contains('js-checkin')) { fazerCheckin(); return; }
+      if (alvo.classList.contains('js-ver-midia')) { abrirMidia(alvo.dataset.id); return; }
+      if (alvo.classList.contains('js-abrir-add')) { abrirAdicionar(alvo.dataset.data); return; }
+      if (alvo.classList.contains('js-remover-midia')) {
+        const m = midias.find((x) => x.id === alvo.dataset.id);
+        if (!m) return;
+        await apagarMidia(m.id);
+        atualizarMidiasNaTela();
+        avisar(m.tipo === 'video' ? 'Vídeo removido.' : 'Foto removida.');
+        return;
+      }
       if (alvo.classList.contains('js-esqueci')) { avisar('Na versão real, chega um e-mail para criar uma senha nova.'); return; }
       if (alvo.classList.contains('js-em-breve')) { ev.preventDefault(); avisar('Link a definir: a Mídia informa o endereço certo.'); return; }
       if (alvo.classList.contains('js-sala')) { avisar(`Sala ${alvo.dataset.sala}: na versão real abre o link do grupo.`); return; }
@@ -748,6 +1288,29 @@
         }
       }
     });
+
+    document.addEventListener('change', (ev) => {
+      const campo = ev.target;
+      if (campo.classList && campo.classList.contains('js-arquivo')) {
+        const arquivos = Array.from(campo.files || []);
+        const iso = campo.dataset.data;
+        campo.value = '';
+        adicionarArquivos(arquivos, iso);
+      }
+    });
+    $('#add-culto').addEventListener('change', (ev) => {
+      $('#add-midia-bloco').innerHTML = htmlBlocoMidia(ev.target.value);
+    });
+    $('#ver-anterior').addEventListener('click', () => passarMidia(-1));
+    $('#ver-proximo').addEventListener('click', () => passarMidia(1));
+    $('#ver-apagar').addEventListener('click', apagarAtual);
+    const dlgVer = $('#dlg-ver-midia');
+    dlgVer.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') passarMidia(-1);
+      if (ev.key === 'ArrowRight') passarMidia(1);
+    });
+    dlgVer.addEventListener('close', () => { $('#ver-palco').innerHTML = ''; resetarApagar(); });
+    $('#dlg-bilhete').addEventListener('close', () => { bilheteAtual = null; });
 
     $('#vou-agenda').addEventListener('click', () => { if (eventoDialogo) { $('#dlg-vou').close(); abrirAgenda(eventoDialogo); } });
     $('#vou-levar').addEventListener('click', async () => { if (eventoDialogo) { $('#dlg-vou').close(); await levarAlguem(eventoDialogo); } });
@@ -832,7 +1395,9 @@
       erro.hidden = true;
       t.removeAttribute('aria-invalid');
       const u = usuario();
-      dados.recados.push({ nome: `${u.nome} ${u.sobrenome}`.trim(), texto: t.value.trim().slice(0, 500), criadoEm: HOJE });
+      const nome = u ? `${u.nome} ${u.sobrenome}`.trim() : ($('#recado-nome').value.trim().slice(0, 40) || 'Sem nome (sem conta)');
+      const tel = u ? '' : $('#recado-tel').value.replace(/\D/g, '').slice(0, 13);
+      dados.recados.push({ nome, tel, texto: t.value.trim().slice(0, 500), criadoEm: HOJE });
       salvar();
       t.value = '';
       $('#status-recado').textContent = 'Mensagem enviada ao Pr. Leandro (simulado). Ele ou alguém da equipe vai te responder.';
@@ -842,19 +1407,26 @@
     let escolhido = null;
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
+      const u = usuario();
       const marcado = form.querySelector('input[name="voltarei"]:checked');
+      const campoNome = $('#voltarei-nome');
+      const nomeOk = Boolean(u) || Boolean(campoNome.value.trim());
       const tel = $('#voltarei-tel');
       const digitos = tel.value.replace(/\D/g, '');
       $('#erro-voltarei').hidden = Boolean(marcado);
-      const telOk = digitos.length >= 10 && digitos.length <= 13;
+      $('#erro-voltarei-nome').hidden = nomeOk;
+      if (nomeOk) campoNome.removeAttribute('aria-invalid'); else campoNome.setAttribute('aria-invalid', 'true');
+      const telOk = core.telefoneValido(digitos);
       $('#erro-tel').hidden = telOk;
       if (telOk) tel.removeAttribute('aria-invalid'); else tel.setAttribute('aria-invalid', 'true');
       if (!marcado) { form.querySelector('input[name="voltarei"]').focus(); return; }
+      if (!nomeOk) { campoNome.focus(); return; }
       if (!telOk) { tel.focus(); return; }
       escolhido = buscarEvento(marcado.value);
-      const u = usuario();
-      dados.voltarei = dados.voltarei.filter((v) => v.email !== u.email);
-      dados.voltarei.push({ email: u.email, nome: `${u.nome} ${u.sobrenome}`.trim(), data: escolhido.data, culto: escolhido.titulo, hora: escolhido.hora, tel: digitos, criadoEm: HOJE });
+      const quem = u ? u.email : `tel:${digitos}`;
+      const nome = u ? `${u.nome} ${u.sobrenome}`.trim() : campoNome.value.trim().slice(0, 40);
+      dados.voltarei = dados.voltarei.filter((v) => v.email !== quem);
+      dados.voltarei.push({ email: quem, nome, data: escolhido.data, culto: escolhido.titulo, hora: escolhido.hora, tel: digitos, criadoEm: HOJE });
       salvar();
       form.hidden = true;
       const ok = $('#ok-voltarei');
@@ -874,18 +1446,27 @@
 
     $('#form-carona').addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const b = $('#carona-bairro');
-      const erro = $('#erro-bairro');
-      if (!b.value.trim()) {
-        erro.hidden = false;
-        b.setAttribute('aria-invalid', 'true');
-        b.focus();
-        return;
-      }
-      erro.hidden = true;
-      b.removeAttribute('aria-invalid');
       const u = usuario();
-      dados.carona.push({ nome: `${u.nome} ${u.sobrenome}`.trim(), bairro: b.value.trim().slice(0, 60), sede: $('#carona-sede').value, criadoEm: HOJE });
+      const b = $('#carona-bairro');
+      const cNome = $('#carona-nome');
+      const cTel = $('#carona-tel');
+      const marcar = (campo, erroId, ok) => {
+        $(erroId).hidden = ok;
+        if (ok) campo.removeAttribute('aria-invalid'); else campo.setAttribute('aria-invalid', 'true');
+        return ok;
+      };
+      /* Sem conta: nome e WhatsApp para a equipe combinar a carona. */
+      const okNome = marcar(cNome, '#erro-carona-nome', Boolean(u) || Boolean(cNome.value.trim()));
+      const okTel = marcar(cTel, '#erro-carona-tel', Boolean(u) || core.telefoneValido(cTel.value));
+      const okBairro = marcar(b, '#erro-bairro', Boolean(b.value.trim()));
+      if (!okNome) { cNome.focus(); return; }
+      if (!okTel) { cTel.focus(); return; }
+      if (!okBairro) { b.focus(); return; }
+      dados.carona.push({
+        nome: u ? `${u.nome} ${u.sobrenome}`.trim() : cNome.value.trim().slice(0, 40),
+        tel: u ? '' : cTel.value.replace(/\D/g, '').slice(0, 13),
+        bairro: b.value.trim().slice(0, 60), sede: $('#carona-sede').value, criadoEm: HOJE,
+      });
       salvar();
       b.value = '';
       $('#status-carona').textContent = 'Pedido anotado (simulado). Vamos procurar alguém que mora perto de você.';
@@ -997,16 +1578,19 @@
     $('#mes-anterior').addEventListener('click', () => mudarMes(-1));
     $('#mes-seguinte').addEventListener('click', () => mudarMes(1));
 
-    $('#simular-passado').addEventListener('click', () => {
+    $('#simular-passado').addEventListener('click', async () => {
       const u = usuario();
       const lista = minhasPassagens().slice();
       const datas = new Set(lista.map((p) => p.data));
       const hoje = core.deISO(HOJE);
       let domingo = core.somarDias(HOJE, -hoje.getDay() || -7);
       let criados = 0;
+      const novos = [];
       while (criados < 3) {
         if (!datas.has(domingo)) {
-          lista.push({ data: domingo, hora: '18:00', culto: 'Culto de Celebração', numero: '' });
+          const p = { data: domingo, hora: '18:00', culto: 'Culto de Celebração', numero: '' };
+          lista.push(p);
+          novos.push(p);
           criados += 1;
         }
         domingo = core.somarDias(domingo, -7);
@@ -1015,7 +1599,22 @@
       dados.passagens[u.email] = lista;
       salvar();
       renderizarAtual();
-      avisar('3 domingos passados adicionados (só para testar os selos).');
+      /* Fotos de exemplo (blocos cinza) para a agenda já mostrar o anel nos dias com mídia. */
+      try {
+        for (let k = 0; k < novos.length; k += 1) {
+          const p = novos[k];
+          for (let n = 0; n < [2, 1, 3][k]; n += 1) {
+            const foto = await fotoExemplo(p, n);
+            await guardarMidia({
+              id: novoId(), email: u.email, data: p.data, culto: p.culto, numero: p.numero, hora: p.hora,
+              tipo: 'foto', nome: `exemplo-${n + 1}.jpg`, tamanho: foto.blob.size, exemplo: true,
+              criadoEm: `${p.data}T19:0${n}:00.000Z`, ...foto,
+            });
+          }
+        }
+      } catch (e) { /* sem fotos de exemplo: os bilhetes continuam */ }
+      atualizarMidiasNaTela();
+      avisar('3 domingos passados adicionados, com fotos de exemplo.');
     });
 
     window.addEventListener('beforeinstallprompt', (ev) => {
@@ -1031,6 +1630,10 @@
       }
       abrirDialogo('dlg-instalar');
     });
+    $('#compartilhar-frase').addEventListener('click', async () => {
+      const ok = await compartilhar(core.textoFrase(core.fraseDoDia(FRASES, HOJE), URL_APP), 'Frase do dia');
+      if (ok) avisar('Frase pronta para compartilhar.');
+    });
     $('#compartilhar-link').addEventListener('click', () => {
       compartilhar(`Conheça a Igreja de Cristo Arena: agenda, contribuição, pedidos de oração e muito mais num só lugar. ${URL_APP}`);
     });
@@ -1039,12 +1642,15 @@
       gravarJSON(sessionStorage, 'arena2-equipe', true);
       render.equipe();
     });
-    $('#zerar-teste').addEventListener('click', () => {
+    $('#zerar-teste').addEventListener('click', async () => {
       const u = usuario();
       const conta = dados.contas[u.email];
       dados = VAZIO();
       dados.contas[u.email] = conta;
       salvar();
+      Array.from(urls.keys()).forEach(soltarUrls);
+      midias = [];
+      try { await bancoLimpar(); } catch (e) { /* nada */ }
       renderizarAtual();
       avisar('Dados de teste apagados (sua conta de teste continua).');
     });
@@ -1072,6 +1678,7 @@
     });
   }
 
+  iniciarPaineis();
   iniciarEntrada();
   iniciarCliques();
   iniciarContribuir();
