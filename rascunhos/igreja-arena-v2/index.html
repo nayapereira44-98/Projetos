@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Igreja de Cristo Arena · Wireframe v2 do link da cadeira</title>
+<meta name="description" content="Wireframe navegável (versão 2) do link da cadeira da Igreja de Cristo Arena: entrada com conta, agenda em calendário, contribuição, manifesto, passagens e visão da equipe. Versão para validação, sem identidade visual.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nayapereira44-98.github.io/Projetos/rascunhos/igreja-arena-v2/">
+<meta property="og:title" content="Igreja de Cristo Arena · Wireframe v2">
+<meta property="og:description" content="Rascunho da versão 2 do link que abre pelo QR Code das cadeiras. Versão para validação.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nayapereira44-98.github.io/Projetos/rascunhos/igreja-arena-v2/">
+<meta name="theme-color" content="#161616">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <p class="faixa-wireframe">Wireframe v2 · versão para validação · sem identidade visual</p>
+
+  <aside class="nota nota-topo" data-n="0">
+    <strong>Como ler este rascunho:</strong> tudo é cinza de propósito. Aqui validamos o <strong>caminho</strong> que a pessoa faz e o <strong>conteúdo</strong> de cada tela. Textos com <span class="exemplo">exemplo</span> são inventados. O login é de mentira e tudo fica só neste aparelho: nada é enviado.
+  </aside>
+
+  <header class="barra-topo" id="barra-topo" hidden>
+    <a class="marca" href="#/inicio" aria-label="Ir para o início">
+      <span class="ph ph-logo-mini" aria-hidden="true"><span>[Logo]</span></span>
+      <span>Arena</span>
+    </a>
+    <p class="quem" id="quem"></p>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ================= TELA 1 + 2: ENTRADA E CADASTRO ================= -->
+    <section class="tela tela-entrada" data-tela="entrada" aria-labelledby="t-entrada" hidden>
+      <div class="video-fundo" role="img" aria-label="Espaço para o vídeo do logo animado, em loop">
+        <div class="logo-anim" aria-hidden="true"><span>[Logo]</span></div>
+        <span class="rotulo-video" aria-hidden="true">[Vídeo do logo animado · em loop]</span>
+      </div>
+
+      <div class="entrada-painel" id="painel-entrada">
+        <!-- Passo: botões -->
+        <div class="passo passo-botoes" data-passo="botoes">
+          <h1 id="t-entrada">Igreja de Cristo Arena</h1>
+          <p class="entrada-frase">Que bom ter você aqui.</p>
+          <a class="btn btn-claro btn-bloco btn-grande" href="#/entrada/cadastro">Não tenho conta</a>
+          <a class="btn btn-contorno-claro btn-bloco btn-grande" href="#/entrada/login">Tenho conta</a>
+          <button type="button" class="link-seta js-termos">Termos de uso</button>
+        </div>
+
+        <!-- Passo: cadastro -->
+        <div class="passo passo-form" data-passo="cadastro" hidden>
+          <a class="voltar" href="#/entrada">Voltar</a>
+          <h2 id="t-cadastro" tabindex="-1">Bem-vindo à Igreja de Cristo Arena</h2>
+          <p class="suave">Crie sua conta em menos de 1 minuto.</p>
+          <button type="button" class="btn btn-sec btn-bloco btn-google" id="cad-google">
+            <span class="g" aria-hidden="true">G</span> Continuar com Google
+          </button>
+          <p class="aviso-google pequeno" id="cad-google-ok" hidden>Conta Google conectada (simulado). Confira seus dados e escolha abaixo se é membro ou visitante.</p>
+          <p class="ou" aria-hidden="true"><span>ou</span></p>
+
+          <form class="form" id="form-cadastro" novalidate>
+            <div class="duas-col">
+              <div class="campo">
+                <label for="cad-nome">Nome</label>
+                <input type="text" id="cad-nome" name="nome" autocomplete="given-name" maxlength="40" aria-describedby="erro-nome">
+                <p class="erro" id="erro-nome" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="cad-sobrenome">Sobrenome</label>
+                <input type="text" id="cad-sobrenome" name="sobrenome" autocomplete="family-name" maxlength="60" aria-describedby="erro-sobrenome">
+                <p class="erro" id="erro-sobrenome" hidden></p>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="cad-email">E-mail</label>
+              <input type="email" id="cad-email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="erro-email">
+              <p class="erro" id="erro-email" hidden></p>
+            </div>
+            <div class="campo" id="campo-senha">
+              <label for="cad-senha">Senha <span class="suave">(mínimo 6)</span></label>
+              <input type="password" id="cad-senha" name="senha" autocomplete="new-password" maxlength="60" aria-describedby="erro-senha">
+              <p class="erro" id="erro-senha" hidden></p>
+            </div>
+            <fieldset aria-describedby="erro-perfil">
+              <legend>Você é:</legend>
+              <div class="escolha-perfil">
+                <label class="opcao-caixa"><input type="radio" name="perfil" value="membro"><span><b>Sou membro</b><small>Já faço parte da Arena</small></span></label>
+                <label class="opcao-caixa"><input type="radio" name="perfil" value="visitante"><span><b>Sou visitante</b><small>Estou conhecendo</small></span></label>
+              </div>
+              <p class="erro" id="erro-perfil" hidden></p>
+            </fieldset>
+            <div class="campo">
+              <label class="check"><input type="checkbox" name="termos" aria-describedby="erro-termos"> <span>Li e aceito os <button type="button" class="link-inline js-termos">termos de uso e o aviso de privacidade</button></span></label>
+              <p class="erro" id="erro-termos" hidden></p>
+              <label class="check"><input type="checkbox" name="lembrar" checked> Continuar conectado neste aparelho</label>
+            </div>
+            <button type="submit" class="btn btn-bloco btn-grande">Criar minha conta</button>
+          </form>
+          <p class="centro"><a class="link-seta" href="#/entrada/login">Já tenho conta</a></p>
+        </div>
+
+        <!-- Passo: login -->
+        <div class="passo passo-form" data-passo="login" hidden>
+          <a class="voltar" href="#/entrada">Voltar</a>
+          <h2 id="t-login" tabindex="-1">Bem-vindo de volta</h2>
+          <p class="suave">Entre sempre com a mesma conta para guardar suas passagens.</p>
+          <button type="button" class="btn btn-sec btn-bloco btn-google" id="login-google">
+            <span class="g" aria-hidden="true">G</span> Entrar com Google
+          </button>
+          <p class="ou" aria-hidden="true"><span>ou</span></p>
+          <form class="form" id="form-login" novalidate>
+            <div class="campo">
+              <label for="login-email">E-mail</label>
+              <input type="email" id="login-email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="erro-login">
+            </div>
+            <div class="campo">
+              <label for="login-senha">Senha</label>
+              <input type="password" id="login-senha" name="senha" autocomplete="current-password" maxlength="60">
+            </div>
+            <p class="erro" id="erro-login" hidden></p>
+            <label class="check"><input type="checkbox" name="lembrar" checked> Continuar conectado neste aparelho</label>
+            <button type="submit" class="btn btn-bloco btn-grande">Entrar</button>
+            <button type="button" class="link-seta pequeno js-esqueci">Esqueci minha senha</button>
+          </form>
+          <p class="centro"><a class="link-seta" href="#/entrada/cadastro">Não tenho conta</a></p>
+          <p class="pequeno suave centro">Protótipo: qualquer e-mail novo entra como <b>membro de exemplo</b>.</p>
+        </div>
+      </div>
+
+      <div class="notas-entrada">
+        <aside class="nota" data-n="1">
+          <strong>Entrada.</strong> Fundo inteiro com o <strong>vídeo do logo animado</strong> em loop. O vídeo pode ser trocado de tempos em tempos (ex.: pessoas se abraçando no culto).
+          <ul>
+            <li>Dois caminhos grandes: <strong>Não tenho conta</strong> (vira cadastro aqui mesmo, sem trocar de página) e <strong>Tenho conta</strong>.</li>
+            <li>"Continuar conectado": a pessoa entra uma vez e o celular lembra. Na próxima vez que escanear a cadeira, já cai no início.</li>
+            <li>Decidir: exigir conta logo na entrada pode afastar o visitante. Alternativa: deixar "Contribuir" e "Primeira vez" abertos sem conta.</li>
+          </ul>
+        </aside>
+        <aside class="nota" data-n="2">
+          <strong>Cadastro.</strong> Nome, sobrenome, e-mail, senha e a escolha <strong>membro ou visitante</strong> (obrigatória).
+          <ul>
+            <li><strong>Visitante</strong> vê quase tudo; ferramentas de membro aparecem com cadeado e o botão "Quero ser membro".</li>
+            <li>O app guarda a data da primeira visita e cada volta (check-in), para o acompanhamento pastoral.</li>
+            <li><strong>Google de verdade</strong> é possível na versão real com Supabase ou Firebase (os dois são grátis no começo).</li>
+            <li>LGPD: precisa de aviso de privacidade e jeito de apagar a conta.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= TELA 3: INÍCIO ================= -->
+    <section class="tela" data-tela="inicio" aria-labelledby="t-inicio" hidden>
+      <div class="chamada">
+        <div class="ph ph-chamada" role="img" aria-label="Espaço para foto ou vídeo de fundo da chamada"><span>[Foto ou vídeo de fundo]</span></div>
+        <div class="chamada-corpo">
+          <span class="rotulo rotulo-claro">Manifesto Arena</span>
+          <h1 id="t-inicio" tabindex="-1">Você é um mártir?</h1>
+          <p class="chamada-sub">Você sabe o que é ser um mártir?</p>
+          <a class="btn btn-claro" href="#/manifesto">Descobrir no manifesto</a>
+        </div>
+      </div>
+      <aside class="nota" data-n="3">
+        <strong>Chamada principal (editável).</strong> "Você é um mártir?" puxa para o manifesto: Arena lembra os primeiros cristãos levados à arena por não negarem o nome de Jesus. A Mídia pode trocar a frase e o fundo por temporada.
+      </aside>
+
+      <div class="atalhos-grandes">
+        <a class="atalho-grande" href="#/agenda"><span class="ico ico-agenda" aria-hidden="true"></span>Nossa agenda</a>
+        <a class="atalho-grande" href="#/contribuir"><span class="ico ico-pix" aria-hidden="true"></span>Contribua com a obra</a>
+      </div>
+
+      <div class="secao" id="bloco-checkin"></div>
+
+      <div class="secao" id="bloco-primeira-vez" hidden>
+        <a class="card-convite" href="#/primeira-vez">
+          <span class="rotulo">Primeira vez aqui?</span>
+          <strong>Ficamos felizes com a sua presença!</strong>
+          <span>Deixe um recado para o pastor, combine sua volta ou peça uma carona.</span>
+          <span class="seta" aria-hidden="true">Abrir</span>
+        </a>
+      </div>
+
+      <section class="secao" aria-labelledby="t-jornal">
+        <div class="secao-cabeca linha">
+          <div>
+            <span class="rotulo">Jornal Arena</span>
+            <h2 id="t-jornal">Acontecendo</h2>
+          </div>
+          <a class="link-seta pequeno" href="#/noticias">Ver tudo</a>
+        </div>
+        <ul class="carrossel" id="carrossel-jornal" aria-label="Notícias, arraste para o lado"></ul>
+        <p class="dica-arraste" aria-hidden="true">Arraste para o lado</p>
+      </section>
+
+      <section class="secao" aria-labelledby="t-relembre">
+        <div class="secao-cabeca">
+          <span class="rotulo">Perdeu ou quer rever?</span>
+          <h2 id="t-relembre">Relembre o culto</h2>
+        </div>
+        <a class="card card-link" href="#/resumo">
+          <div class="ph ph-video" role="img" aria-label="Espaço para miniatura do vídeo do culto"><span>[Miniatura do vídeo]</span></div>
+          <span class="suave pequeno">Último domingo · Culto de Celebração <span class="exemplo">exemplo</span></span>
+          <strong>[Título da mensagem]</strong>
+          <span class="seta" aria-hidden="true">Ler o resumo da palavra</span>
+        </a>
+      </section>
+
+      <section class="secao" aria-labelledby="t-mais">
+        <h2 id="t-mais" class="h2-menor">Para o dia a dia</h2>
+        <ul class="lista-links">
+          <li><a href="#/devocional"><span class="ico-c" aria-hidden="true">D</span><span><b>Devocional de hoje</b><small>Leitura de 3 min e salas de oração</small></span></a></li>
+          <li><a href="#/oracao"><span class="ico-c" aria-hidden="true">O</span><span><b>Pedido de oração</b><small>Pode ser anônimo</small></span></a></li>
+          <li><a href="#/ministerios"><span class="ico-c" aria-hidden="true">F</span><span><b>Ministérios · Faça parte</b><small id="sub-ministerios">Encontre seu lugar para servir</small></span></a></li>
+          <li><a href="#/passagens"><span class="ico-c" aria-hidden="true">P</span><span><b>Minhas passagens</b><small id="sub-passagens">Seus embarques nos cultos</small></span></a></li>
+          <li><a href="#/pastores"><span class="ico-c" aria-hidden="true">P</span><span><b>Fale com os pastores</b><small>Mensagem direta</small></span></a></li>
+          <li><a href="#/contatos"><span class="ico-c" aria-hidden="true">C</span><span><b>Contatos e sedes</b><small>Redes, como chegar, guardar o link</small></span></a></li>
+        </ul>
+      </section>
+      <aside class="nota" data-n="4">
+        <strong>Início.</strong> Ordem: chamada do manifesto, os dois botões que mais importam (agenda e contribuir), check-in do culto, Jornal Arena, Relembre o culto e o resto do dia a dia.
+        <ul>
+          <li>Visitante vê também o cartão "Primeira vez aqui?".</li>
+          <li>Tudo isso também está no <strong>Menu</strong> (botão redondo embaixo).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= CONTRIBUA ================= -->
+    <section class="tela" data-tela="contribuir" aria-labelledby="t-contribuir" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <h1 id="t-contribuir" tabindex="-1">Contribua com a obra</h1>
+        <p class="sub-tela">para a missão e o templo</p>
+      </div>
+
+      <div class="secao">
+        <fieldset class="circulos-tipo">
+          <legend class="sr">Tipo de contribuição</legend>
+          <label class="circulo-op"><input type="radio" name="tipo-oferta" value="dizimo"><span class="bola">D</span><span>Dízimo</span></label>
+          <label class="circulo-op"><input type="radio" name="tipo-oferta" value="oferta" checked><span class="bola">O</span><span>Oferta</span></label>
+          <label class="circulo-op"><input type="radio" name="tipo-oferta" value="missoes"><span class="bola">M</span><span>Missões</span></label>
+        </fieldset>
+
+        <div class="missoes" id="lista-missoes" hidden>
+          <p class="label">Para qual missão? <span class="exemplo">exemplo</span></p>
+          <div class="chips-radio" id="chips-missoes"></div>
+        </div>
+
+        <p class="texto-tipo" id="texto-tipo"></p>
+
+        <details class="expansivel caixa">
+          <summary>O que a Bíblia diz sobre isso?</summary>
+          <blockquote id="versiculo-tipo"></blockquote>
+          <p class="pequeno suave" id="contexto-tipo"></p>
+          <div class="ph ph-video" role="img" aria-label="Espaço para vídeo do pastor explicando"><span id="video-tipo">[Vídeo do pastor explicando o dízimo]</span></div>
+        </details>
+
+        <div class="card-pix">
+          <span class="pequeno">Pix copia e cola · <b id="rotulo-pix">Oferta</b> <span class="exemplo">exemplo</span></span>
+          <code id="codigo-pix" class="codigo-pix"></code>
+          <button type="button" class="btn btn-claro btn-bloco btn-grande" id="abrir-banco">Abrir no meu banco</button>
+          <button type="button" class="btn btn-contorno-claro btn-bloco" id="compartilhar-pix">Compartilhar Pix com um irmão</button>
+          <button type="button" class="link-seta link-claro pequeno" id="copiar-chave">Prefiro copiar só a chave Pix</button>
+          <p class="status" id="status-pix" role="status" aria-live="polite"></p>
+        </div>
+
+        <details class="expansivel caixa">
+          <summary>Saiba mais</summary>
+          <p class="pequeno">Para onde vai a contribuição <span class="exemplo">exemplo</span>:</p>
+          <ul class="destinos">
+            <li><strong>40%</strong>Templo e estrutura</li>
+            <li><strong>30%</strong>Missões</li>
+            <li><strong>30%</strong>Ação social</li>
+          </ul>
+          <p class="pequeno">Prestação de contas: [relatório trimestral, assembleia ou link, a tesouraria define].</p>
+          <p class="pequeno">Dúvidas sobre contribuição: [contato da tesouraria].</p>
+        </details>
+      </div>
+      <aside class="nota" data-n="5">
+        <strong>Contribua com a obra.</strong> Três círculos (Dízimo, Oferta, Missões); em Missões a pessoa escolhe qual missão.
+        <ul>
+          <li><strong>Abrir no meu banco:</strong> não existe um link que abra "o banco da pessoa" direto (cada um usa um banco). O que funciona: o código <strong>Pix copia e cola</strong> é copiado e a pessoa cola no app do banco. Este código já é gerado aqui a partir da chave (formato oficial do Banco Central), com um identificador diferente para cada tipo.</li>
+          <li>Para valor fixo, confirmação automática ou recibo: Pix dinâmico pela tesouraria (banco) ou um serviço como Mercado Pago ou PagBank.</li>
+          <li><strong>Compartilhar Pix com um irmão:</strong> abre o WhatsApp (ou o menu do celular) com uma mensagem pronta diferente para dízimo, oferta e cada missão.</li>
+          <li>Decidir: dízimo, oferta e missões usam a mesma chave?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= MANIFESTO ================= -->
+    <section class="tela" data-tela="manifesto" aria-labelledby="t-manifesto" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <h1 id="t-manifesto" tabindex="-1">Manifesto</h1>
+        <p class="sub-tela">O que somos, por que somos, nossa essência</p>
+      </div>
+      <div class="secao">
+        <article class="manifesto">
+          <span class="rotulo">Por que Arena? <span class="exemplo">texto de exemplo</span></span>
+          <p class="grande">Nos primeiros séculos, cristãos eram levados à arena. Bastava negar o nome de Jesus para sair vivos. Eles não negaram.</p>
+          <p>Foram chamados de <b>mártires</b>, palavra que quer dizer <b>testemunhas</b>. Não eram heróis: eram pessoas comuns que tinham encontrado algo que valia mais do que a própria vida.</p>
+          <p>Arena é o lugar onde a fé deixa de ser discurso e vira testemunho: em casa, no trabalho, na escola, na rua.</p>
+        </article>
+        <div class="tres-blocos">
+          <div class="bloco-m"><h2>O que somos</h2><p class="placeholder-texto">[1 a 2 linhas, a igreja escreve]</p></div>
+          <div class="bloco-m"><h2>Por que somos</h2><p class="placeholder-texto">[1 a 2 linhas, a igreja escreve]</p></div>
+          <div class="bloco-m"><h2>Nossa essência</h2><p class="placeholder-texto">[1 a 2 linhas, a igreja escreve]</p></div>
+        </div>
+        <h2 class="h2-menor" style="margin-top:24px">Manifesto completo</h2>
+        <div class="ph ph-video video-legenda" role="img" aria-label="Espaço para o vídeo do manifesto completo, com legenda">
+          <span>[Vídeo do manifesto completo]</span>
+          <i class="cc" aria-hidden="true">CC</i>
+          <i class="legenda-falsa" aria-hidden="true">[legenda aparece aqui]</i>
+        </div>
+        <p class="pequeno suave">Com legenda, para quem assiste sem som.</p>
+        <a class="btn btn-bloco" href="#/ministerios" style="margin-top:16px">Quero fazer parte</a>
+      </div>
+      <aside class="nota" data-n="6">
+        <strong>Manifesto.</strong> O texto acima é só exemplo, para mostrar o tom. A igreja reescreve.
+        <ul>
+          <li>Vídeo com <strong>legenda</strong> (muita gente assiste sem som, e ajuda quem tem dificuldade de ouvir).</li>
+          <li>Decidir: já existe um texto do manifesto? Quem grava o vídeo?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= AGENDA ================= -->
+    <section class="tela" data-tela="agenda" aria-labelledby="t-agenda" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <h1 id="t-agenda" tabindex="-1">Nossa agenda</h1>
+      </div>
+      <div class="secao">
+        <div class="calendario">
+          <div class="cal-topo">
+            <button type="button" class="btn-icone" id="mes-anterior" aria-label="Mês anterior">&lsaquo;</button>
+            <h2 id="titulo-mes" aria-live="polite"></h2>
+            <button type="button" class="btn-icone" id="mes-seguinte" aria-label="Próximo mês">&rsaquo;</button>
+          </div>
+          <div class="cal-semana" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="cal-grade" id="cal-grade" role="grid" aria-labelledby="titulo-mes"></div>
+          <p class="cal-legenda pequeno suave"><i class="ponto"></i> culto <i class="ponto ponto-esp"></i> especial</p>
+        </div>
+
+        <h2 class="h2-menor" id="titulo-dia" style="margin-top:20px"></h2>
+        <ul class="lista-eventos" id="eventos-dia"></ul>
+
+        <h2 class="h2-menor" style="margin-top:24px">Próximos eventos</h2>
+        <ul class="lista-eventos" id="eventos-proximos"></ul>
+      </div>
+      <aside class="nota" data-n="7">
+        <strong>Agenda em calendário.</strong> O mês inteiro em grade; os pontos mostram onde tem culto ou evento. Tocar no dia mostra o que tem.
+        <ul>
+          <li><strong>Vou:</strong> confirma presença e oferece o lembrete ("Importante lembrar"), com prévia do recado do pastor no dia.</li>
+          <li><strong>Agenda:</strong> salva no calendário do celular (arquivo de agenda) ou no Google Agenda.</li>
+          <li><strong>Levar alguém:</strong> manda um convite pronto pelo WhatsApp.</li>
+          <li>Membros veem quantos vão e quantos vão levar alguém (a equipe também vê).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= NOTÍCIAS ================= -->
+    <section class="tela" data-tela="noticias" aria-labelledby="t-noticias" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="rotulo">Jornal Arena</span>
+        <h1 id="t-noticias" tabindex="-1">Notícias</h1>
+      </div>
+      <ul class="secao lista-noticias" id="lista-noticias"></ul>
+      <aside class="nota" data-n="8">
+        <strong>Jornal Arena.</strong> Os mesmos eventos e avisos do Instagram e do culto, com os botões Vou, Agenda e Levar alguém. Quem atualiza: Mídia, toda semana (sugestão).
+      </aside>
+    </section>
+
+    <!-- ================= RESUMO DA PALAVRA ================= -->
+    <section class="tela" data-tela="resumo" aria-labelledby="t-resumo" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="rotulo">Relembre o culto</span>
+        <h1 id="t-resumo" tabindex="-1">Resumo da palavra</h1>
+      </div>
+      <div class="secao">
+        <article class="card">
+          <div class="ph ph-video" role="img" aria-label="Espaço para miniatura do vídeo do culto"><span>[Miniatura do vídeo]</span></div>
+          <p class="suave pequeno">Último domingo · Culto de Celebração <span class="exemplo">exemplo</span></p>
+          <h2 class="h2-menor">[Título da mensagem]</h2>
+          <p class="pequeno"><strong>Pregador:</strong> [Nome do pregador]</p>
+          <p class="pequeno"><strong>Versículo-base:</strong> [Livro capítulo:versículo]</p>
+          <ol class="pontos">
+            <li>[Ponto principal 1 da mensagem]</li>
+            <li>[Ponto principal 2 da mensagem]</li>
+            <li>[Ponto principal 3 da mensagem]</li>
+          </ol>
+          <details class="expansivel">
+            <summary>Avisos dados no culto</summary>
+            <ul class="avisos"><li>[Aviso 1]</li><li>[Aviso 2]</li></ul>
+          </details>
+          <button type="button" class="btn btn-sec btn-bloco js-em-breve">Assistir no YouTube</button>
+        </article>
+        <h2 class="h2-menor" style="margin-top:24px">Próximo culto</h2>
+        <ul class="lista-eventos" id="evento-proximo-resumo"></ul>
+      </div>
+      <aside class="nota" data-n="9">
+        <strong>Relembre o culto.</strong> Quem faltou não fica de fora; quem veio revê. Embaixo, o próximo culto já com "Agenda", como no desenho. Quem escreve o resumo e até quando? Sugestão: Mídia, até segunda.
+      </aside>
+    </section>
+
+    <!-- ================= PRIMEIRA VEZ ================= -->
+    <section class="tela" data-tela="primeira-vez" aria-labelledby="t-primeira" hidden>
+      <div class="boas-vindas">
+        <a class="voltar voltar-claro" href="#/inicio">Início</a>
+        <span class="rotulo rotulo-claro">Primeira vez aqui</span>
+        <h1 id="t-primeira" tabindex="-1">Ficamos felizes com a sua presença!</h1>
+        <p>Você não chegou aqui por acaso. Aqui tem lugar para você, do jeito que você está. Sem pressa e sem pressão. <span class="exemplo">exemplo</span></p>
+      </div>
+
+      <section class="secao" aria-labelledby="t-pastor">
+        <div class="card-pastor">
+          <div class="ph ph-foto-redonda" role="img" aria-label="Espaço para foto do Pr. Leandro"><span>[Foto]</span></div>
+          <div>
+            <h2 id="t-pastor" class="h2-menor">Pr. Leandro está disponível para conversar</h2>
+            <p class="suave pequeno">Deixe uma mensagem. Ele ou alguém da equipe responde.</p>
+          </div>
+        </div>
+        <form class="form" id="form-recado" novalidate>
+          <div class="campo">
+            <label for="recado-texto">Sua mensagem para o pastor</label>
+            <textarea id="recado-texto" maxlength="500" placeholder="Ex.: Gostei muito do culto. Queria conversar sobre..." aria-describedby="erro-recado"></textarea>
+            <p class="erro" id="erro-recado" hidden>Escreva sua mensagem antes de enviar.</p>
+          </div>
+          <button type="submit" class="btn btn-bloco">Enviar para o Pr. Leandro</button>
+          <p class="status" id="status-recado" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="secao" aria-labelledby="t-voltarei">
+        <h2 id="t-voltarei" class="h2-menor">Voltarei outro dia</h2>
+        <p class="suave pequeno">Escolha o dia. A gente coloca na sua agenda e alguém da igreja te chama para lembrar.</p>
+        <form class="form" id="form-voltarei" novalidate>
+          <fieldset aria-describedby="erro-voltarei">
+            <legend class="sr">Em qual culto você volta?</legend>
+            <div class="chips-radio coluna" id="opcoes-voltarei"></div>
+            <p class="erro" id="erro-voltarei" hidden>Escolha um dia.</p>
+          </fieldset>
+          <div class="campo">
+            <label for="voltarei-tel">Seu WhatsApp <span class="suave">(para o lembrete)</span></label>
+            <input type="tel" id="voltarei-tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(19) 90000-0000" aria-describedby="erro-tel">
+            <p class="erro" id="erro-tel" hidden>Confira o número com DDD.</p>
+          </div>
+          <button type="submit" class="btn btn-bloco">Confirmar minha volta</button>
+        </form>
+        <div class="card confirmacao" id="ok-voltarei" hidden tabindex="-1">
+          <div class="icone-ok" aria-hidden="true"></div>
+          <h3 id="ok-voltarei-titulo">Combinado!</h3>
+          <p id="ok-voltarei-texto"></p>
+          <button type="button" class="btn btn-bloco" id="voltarei-agenda">Colocar na minha agenda</button>
+          <button type="button" class="link-seta pequeno" id="voltarei-trocar">Trocar o dia</button>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="t-carona">
+        <div class="card">
+          <h2 id="t-carona" class="h2-menor">Precisa de carona?</h2>
+          <p class="pequeno">Conectamos você com membros que moram perto. Só pedimos o bairro.</p>
+          <form class="form" id="form-carona" novalidate>
+            <div class="campo">
+              <label for="carona-bairro">Seu bairro</label>
+              <input type="text" id="carona-bairro" maxlength="60" autocomplete="address-level3" aria-describedby="erro-bairro">
+              <p class="erro" id="erro-bairro" hidden>Escreva o bairro.</p>
+            </div>
+            <div class="campo">
+              <label for="carona-sede">Para qual sede?</label>
+              <select id="carona-sede"><option>Sede Sumaré</option><option>Sede Campinas</option><option>[Outra sede]</option></select>
+            </div>
+            <button type="submit" class="btn btn-sec btn-bloco">Pedir carona</button>
+            <p class="status" id="status-carona" role="status" aria-live="polite"></p>
+          </form>
+          <p class="pequeno suave">Privacidade: seu bairro só aparece para a equipe que organiza as caronas. Seu endereço completo nunca é pedido aqui.</p>
+        </div>
+      </section>
+      <aside class="nota" data-n="10">
+        <strong>Primeira vez aqui.</strong> Objetivo: o visitante não vai embora sem um próximo passo.
+        <ul>
+          <li><strong>Voltarei outro dia:</strong> a data vai para a agenda dele e para a lista da equipe; o Pr. Leandro ou um membro liga ou manda mensagem reconvidando para o dia escolhido.</li>
+          <li><strong>Carona:</strong> pede só o bairro. A equipe cruza com membros que se ofereceram para dar carona. Decidir: quem organiza?</li>
+          <li>Decidir: a mensagem para o pastor vai direto para ele ou para uma equipe de acolhimento?</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= MINISTÉRIOS + FAÇA PARTE ================= -->
+    <section class="tela" data-tela="ministerios" aria-labelledby="t-ministerios" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="rotulo">Faça parte</span>
+        <h1 id="t-ministerios" tabindex="-1">Ministérios</h1>
+        <p class="sub-tela">Tem um lugar para você servir. <span class="exemplo">exemplo</span></p>
+      </div>
+      <div class="secao">
+        <div class="bloqueio" data-so-membro hidden>
+          <span class="cadeado" aria-hidden="true"></span>
+          <div><b>Disponível para membros</b><span>Você pode conhecer os ministérios. Para entrar em um, o primeiro passo é ser membro.</span></div>
+          <button type="button" class="btn btn-p js-quero-membro">Quero ser membro</button>
+        </div>
+        <ul class="lista-ministerios" id="lista-ministerios"></ul>
+      </div>
+      <aside class="nota" data-n="11">
+        <strong>Ministérios + Faça parte (juntos).</strong> "Quero fazer parte" leva para o <strong>grupo da comunidade no WhatsApp</strong> ou para um <strong>formulário curto</strong>.
+        <ul>
+          <li>Perguntas para decidir: quem avalia? quem conversa com a pessoa? quem acolhe nos primeiros dias?</li>
+          <li>Visitante vê a lista, mas o botão fica bloqueado (cadeado).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= DEVOCIONAL ================= -->
+    <section class="tela" data-tela="devocional" aria-labelledby="t-devocional" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="rotulo">Todo dia com Deus</span>
+        <h1 id="t-devocional" tabindex="-1">Devocional</h1>
+      </div>
+      <div class="secao">
+        <article class="card">
+          <span class="tag">Devocional de hoje</span>
+          <h2 class="h2-menor">[Título do devocional do dia]</h2>
+          <p class="suave pequeno">[Versículo] · leitura de 3 min</p>
+          <div class="linhas" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button type="button" class="btn btn-sec btn-bloco js-em-breve">Ler devocional</button>
+        </article>
+        <h2 class="h2-menor" style="margin:24px 0 8px">Salas de devocional <span class="exemplo">exemplo</span></h2>
+        <div class="bloqueio" data-so-membro hidden>
+          <span class="cadeado" aria-hidden="true"></span>
+          <div><b>Disponível para membros</b><span>Você vê as salas e horários. Para entrar, seja membro.</span></div>
+          <button type="button" class="btn btn-p js-quero-membro">Quero ser membro</button>
+        </div>
+        <ul class="lista-salas" id="lista-salas"></ul>
+      </div>
+      <aside class="nota" data-n="12">
+        <strong>Devocional.</strong> Salas + horário + link, como na v1. Quais salas existem de verdade? Os links dos grupos podem ser públicos?
+      </aside>
+    </section>
+
+    <!-- ================= PEDIDO DE ORAÇÃO ================= -->
+    <section class="tela" data-tela="oracao" aria-labelledby="t-oracao" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="rotulo">Estamos com você</span>
+        <h1 id="t-oracao" tabindex="-1">Pedido de oração</h1>
+        <p class="sub-tela">Conte pelo que quer que a gente ore. Pode ser anônimo.</p>
+      </div>
+      <div class="secao">
+        <form class="form card" id="form-oracao" novalidate>
+          <fieldset aria-describedby="erro-tema">
+            <legend>Pelo que vamos orar?</legend>
+            <div class="chips-radio" id="temas-oracao"></div>
+            <p class="erro" id="erro-tema" hidden>Escolha um tema para enviar o pedido.</p>
+          </fieldset>
+          <div class="campo">
+            <label for="pedido-texto">Quer contar mais? <span class="suave">(opcional)</span></label>
+            <textarea id="pedido-texto" maxlength="500" placeholder="Escreva só o que se sentir à vontade."></textarea>
+          </div>
+          <label class="check"><input type="checkbox" id="anonimo" checked> Enviar como pedido anônimo</label>
+          <fieldset>
+            <legend>Para quando?</legend>
+            <div class="chips-radio">
+              <label><input type="radio" name="quando" value="hoje" checked><span>Culto de hoje</span></label>
+              <label><input type="radio" name="quando" value="semana"><span>Durante a semana</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn-bloco">Enviar pedido de oração</button>
+          <p class="suave pequeno">Seu pedido é lido só pela equipe de intercessão. [Aviso de privacidade, a definir]</p>
+        </form>
+        <div class="card confirmacao" id="confirmacao-oracao" hidden tabindex="-1">
+          <div class="icone-ok" aria-hidden="true"></div>
+          <h2 class="h2-menor">Vamos orar por você</h2>
+          <p id="confirmacao-texto">Seu pedido chegou à equipe de intercessão.</p>
+          <p class="suave pequeno">Neste rascunho nada é enviado: o pedido fica só neste aparelho.</p>
+          <button type="button" class="btn btn-sec" id="novo-pedido">Fazer outro pedido</button>
+        </div>
+      </div>
+      <aside class="nota" data-n="13">
+        <strong>Pedido de oração</strong> (igual à v1). Com conta, o nome já é conhecido; por isso "anônimo" continua marcado por padrão. A contagem por tema foi para a <strong>Visão da equipe</strong>.
+        <ul><li>LGPD: pedido de oração pode revelar saúde e fé, que são dados sensíveis. Coletar o mínimo e apagar depois de um prazo.</li></ul>
+      </aside>
+    </section>
+
+    <!-- ================= FALE COM OS PASTORES ================= -->
+    <section class="tela" data-tela="pastores" aria-labelledby="t-pastores" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <h1 id="t-pastores" tabindex="-1">Fale com os pastores</h1>
+        <p class="sub-tela">Conversa direta, sem formulário.</p>
+      </div>
+      <ul class="secao lista-pastores">
+        <li class="card-pastor card">
+          <div class="ph ph-foto-redonda" role="img" aria-label="Espaço para foto do Pr. Leandro"><span>[Foto]</span></div>
+          <div class="pastor-info">
+            <h2 class="h2-menor">Pr. Leandro</h2>
+            <p class="suave pequeno">[Função, ex.: pastor presidente]</p>
+            <a class="btn btn-p js-wa" data-msg="Olá, Pr. Leandro! Vim pelo app da Arena e queria conversar.">Mandar mensagem</a>
+          </div>
+        </li>
+        <li class="card-pastor card">
+          <div class="ph ph-foto-redonda" role="img" aria-label="Espaço para foto"><span>[Foto]</span></div>
+          <div class="pastor-info">
+            <h2 class="h2-menor">[Nome da pastora ou pastor]</h2>
+            <p class="suave pequeno">[Função]</p>
+            <a class="btn btn-p js-wa" data-msg="Olá, pastor(a)! Vim pelo app da Arena e queria conversar.">Mandar mensagem</a>
+          </div>
+        </li>
+      </ul>
+      <p class="secao pequeno suave">Número de WhatsApp fictício (5500000000000), só para teste.</p>
+      <aside class="nota" data-n="14">
+        <strong>Fale com os pastores.</strong> Abre o WhatsApp com a mensagem já escrita. Decidir: número pessoal do pastor ou da secretaria/acolhimento? Horário de atendimento?
+      </aside>
+    </section>
+
+    <!-- ================= CONTATOS ================= -->
+    <section class="tela" data-tela="contatos" aria-labelledby="t-contatos" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <h1 id="t-contatos" tabindex="-1">Contatos e sedes</h1>
+      </div>
+      <div class="secao">
+        <ul class="contatos">
+          <li><a href="#" class="js-wa" data-msg="Olá! Vim pelo link da cadeira."><span class="ph ph-icone" aria-hidden="true">WA</span>WhatsApp</a></li>
+          <li><a href="#" class="js-em-breve"><span class="ph ph-icone" aria-hidden="true">IG</span>Instagram</a></li>
+          <li><a href="#" class="js-em-breve"><span class="ph ph-icone" aria-hidden="true">YT</span>YouTube</a></li>
+          <li><a href="#" class="js-em-breve"><span class="ph ph-icone" aria-hidden="true">SP</span>Spotify</a></li>
+          <li><a href="#" class="js-em-breve"><span class="ph ph-icone" aria-hidden="true">@</span>E-mail</a></li>
+        </ul>
+
+        <h2 class="h2-menor" style="margin:24px 0 8px">Como chegar</h2>
+        <ul class="lista-sedes" id="lista-sedes"></ul>
+
+        <div class="card guardar" style="margin-top:24px">
+          <h2 class="h2-menor">Guarde a Arena no seu celular</h2>
+          <p class="pequeno">Fica como um app na tela inicial. Não precisa escanear a cadeira de novo.</p>
+          <button type="button" class="btn btn-bloco btn-grande" id="guardar-link">Guardar no celular</button>
+          <button type="button" class="btn btn-sec btn-bloco" id="compartilhar-link">Compartilhar com alguém</button>
+        </div>
+      </div>
+      <aside class="nota" data-n="15">
+        <strong>Contatos.</strong> Todas as redes num lugar só e "Como chegar" para cada sede (endereços de exemplo).
+        <ul>
+          <li><strong>Guardar no celular, 1 toque:</strong> no Android o próprio celular mostra "Instalar app". No iPhone a Apple não deixa fazer em 1 toque: mostramos 2 passos curtos.</li>
+          <li><strong>Compartilhar:</strong> abre o WhatsApp/menu do celular com texto pronto.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= MINHAS PASSAGENS ================= -->
+    <section class="tela" data-tela="passagens" aria-labelledby="t-passagens" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="rotulo">Rumo à eternidade</span>
+        <h1 id="t-passagens" tabindex="-1">Minhas passagens</h1>
+        <p class="contador-embarques" id="contador-embarques"></p>
+      </div>
+      <div class="secao">
+        <button type="button" class="btn btn-bloco btn-grande js-checkin">Estou no culto</button>
+        <p class="pequeno suave centro" id="checkin-info"></p>
+        <h2 class="h2-menor" style="margin-top:24px">Selos</h2>
+        <ul class="selos" id="selos"></ul>
+        <h2 class="h2-menor" style="margin-top:24px">Meus bilhetes</h2>
+        <div id="pilha-bilhetes"></div>
+        <button type="button" class="link-seta pequeno" id="simular-passado">Protótipo: simular 3 cultos passados</button>
+      </div>
+      <aside class="nota" data-n="16">
+        <strong>Minhas passagens.</strong> A cada culto, o check-in gera uma "passagem", como um bilhete de viagem rumo à eternidade. A pessoa coleciona bilhetes e conquista selos.
+        <ul>
+          <li>Sem ranking público: cada um vê só o seu.</li>
+          <li>Na versão real, o check-in só vale no horário do culto e com o QR do dia (ou localização), para não dar para marcar de casa.</li>
+          <li>Para a equipe, cada check-in de visitante conta como uma volta.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ================= VISÃO DA EQUIPE ================= -->
+    <section class="tela" data-tela="equipe" aria-labelledby="t-equipe" hidden>
+      <div class="cabeca-tela">
+        <a class="voltar" href="#/inicio">Início</a>
+        <span class="aviso-interno">Não aparece para o público</span>
+        <h1 id="t-equipe" tabindex="-1">Visão da equipe</h1>
+      </div>
+      <div class="secao" id="equipe-portao">
+        <div class="card">
+          <p>Esta tela é só para pastores e equipe (com senha, na versão real).</p>
+          <button type="button" class="btn btn-bloco" id="entrar-equipe">Entrar como equipe (simulado)</button>
+        </div>
+      </div>
+      <div id="equipe-conteudo" hidden>
+        <section class="secao" aria-labelledby="t-eq-visitantes">
+          <h2 id="t-eq-visitantes" class="h2-menor">Visitantes</h2>
+          <ul class="resumo-num" id="eq-resumo-visitantes"></ul>
+          <ul class="lista-equipe" id="eq-visitantes"></ul>
+        </section>
+        <section class="secao" aria-labelledby="t-eq-voltarei">
+          <h2 id="t-eq-voltarei" class="h2-menor">Disseram "Voltarei outro dia"</h2>
+          <ul class="lista-equipe" id="eq-voltarei"></ul>
+        </section>
+        <section class="secao" aria-labelledby="t-eq-eventos">
+          <h2 id="t-eq-eventos" class="h2-menor">Próximos eventos</h2>
+          <table class="tabela" id="eq-eventos">
+            <thead><tr><th scope="col">Evento</th><th scope="col">Vão</th><th scope="col">Vão levar alguém</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="secao" aria-labelledby="t-eq-oracao">
+          <h2 id="t-eq-oracao" class="h2-menor">Pedidos de oração para hoje</h2>
+          <ul class="contadores" id="contadores"></ul>
+          <p class="pequeno suave">Frase sugerida para quem conduz a primeira oração:</p>
+          <p class="frase-pulpito" id="frase-pulpito"></p>
+        </section>
+        <section class="secao" aria-labelledby="t-eq-carona">
+          <h2 id="t-eq-carona" class="h2-menor">Pedidos de carona e recados</h2>
+          <ul class="lista-equipe" id="eq-carona"></ul>
+        </section>
+        <div class="secao">
+          <button type="button" class="link-seta pequeno" id="zerar-teste">Apagar os dados de teste deste aparelho</button>
+        </div>
+      </div>
+      <aside class="nota" data-n="17">
+        <strong>Visão da equipe.</strong> Tudo o que o app junta vira acompanhamento pastoral: quem veio pela primeira vez, quem voltou, quem sumiu, quem prometeu voltar, quantos vão em cada evento e os pedidos de oração por tema.
+        <ul>
+          <li>Na versão real: tela separada, com login da equipe e regras de acesso no servidor.</li>
+          <li>Decidir: quem vê os visitantes? Pastor + acolhimento? Quem faz a ligação?</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<!-- Barra inferior mínima: Início · Menu · Contribuir -->
+<nav class="nav-inferior" id="nav-inferior" aria-label="Navegação principal" hidden>
+  <a href="#/inicio" data-nav="inicio"><i aria-hidden="true"></i>Início</a>
+  <button type="button" class="btn-menu" id="abrir-menu" aria-haspopup="dialog" aria-controls="menu-volante"><span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Menu</button>
+  <a href="#/contribuir" data-nav="contribuir"><i class="redondo" aria-hidden="true"></i>Contribuir</a>
+</nav>
+
+<!-- Menu volante -->
+<dialog class="folha" id="menu-volante" aria-labelledby="t-menu">
+  <div class="folha-topo">
+    <h2 id="t-menu">Menu</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar menu">&times;</button>
+  </div>
+  <ul class="grade-circulos">
+    <li><a href="#/oracao"><span class="circ">PO</span>Pedido de oração</a></li>
+    <li><a href="#/manifesto"><span class="circ">MA</span>Manifesto</a></li>
+    <li><a href="#/noticias"><span class="circ">NO</span>Notícias</a></li>
+    <li><a href="#/resumo"><span class="circ">RP</span>Resumo da palavra</a></li>
+    <li><a href="#/ministerios"><span class="circ">MI</span>Ministérios e Faça parte</a></li>
+    <li><a href="#/contribuir"><span class="circ circ-forte">PIX</span>Contribuir</a></li>
+    <li><a href="#/agenda"><span class="circ">AG</span>Agenda</a></li>
+    <li><a href="#/devocional"><span class="circ">DE</span>Devocional</a></li>
+    <li><a href="#/pastores"><span class="circ">FP</span>Fale com os pastores</a></li>
+    <li><a href="#/passagens"><span class="circ">MP</span>Minhas passagens</a></li>
+    <li><a href="#/primeira-vez"><span class="circ">1ª</span>Primeira vez aqui</a></li>
+    <li><a href="#/contatos"><span class="circ">CO</span>Contatos e sedes</a></li>
+  </ul>
+  <div class="menu-prototipo">
+    <p class="pequeno"><b>Protótipo</b> · você está como <span id="menu-perfil"></span></p>
+    <div class="linha-botoes">
+      <button type="button" class="btn btn-sec btn-p" id="trocar-perfil">Ver como visitante</button>
+      <a class="btn btn-sec btn-p" href="#/equipe">Visão da equipe</a>
+    </div>
+    <button type="button" class="link-seta pequeno" id="sair">Sair da conta</button>
+  </div>
+  <aside class="nota" data-n="M">
+    <strong>Menu volante.</strong> Decisão: uma barra embaixo com só 3 botões grandes e com nome (Início, <strong>Menu</strong>, Contribuir). O Menu abre esta grade de círculos com todos os atalhos do desenho. Para todas as idades: poucos botões fixos, sempre com texto escrito, nada escondido em ícone sem nome.
+  </aside>
+</dialog>
+
+<!-- Vou: Importante lembrar -->
+<dialog class="folha" id="dlg-vou" aria-labelledby="t-vou">
+  <div class="folha-topo">
+    <h2 id="t-vou">Presença confirmada</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <p id="vou-evento" class="pequeno"></p>
+  <p class="label">Importante lembrar</p>
+  <label class="check"><input type="checkbox" id="lembrete-wa" checked> Receber recado do pastor no WhatsApp no dia</label>
+  <label class="check"><input type="checkbox" id="lembrete-notif"> Aviso no celular 2 horas antes</label>
+  <p class="pequeno suave">Prévia do recado que chega no dia:</p>
+  <div class="bolha-wa">
+    <span class="bolha-autor">Pr. Leandro <span class="exemplo">exemplo</span></span>
+    <p id="vou-previa"></p>
+    <span class="bolha-hora">9:00</span>
+  </div>
+  <div class="linha-botoes">
+    <button type="button" class="btn btn-sec btn-p" id="vou-agenda">Colocar na agenda</button>
+    <button type="button" class="btn btn-sec btn-p" id="vou-levar">Levar alguém</button>
+  </div>
+  <button type="button" class="btn btn-bloco js-fechar" id="vou-ok">Pronto</button>
+  <aside class="nota" data-n="V">
+    <strong>Recado do pastor.</strong> Mensagem automática no WhatsApp é o caminho mais simples (serviço de mensagens, custo baixo por mensagem). Ligação automática com a voz do pastor é possível depois, com serviço pago.
+  </aside>
+</dialog>
+
+<!-- Agenda: escolher calendário -->
+<dialog class="folha" id="dlg-agenda" aria-labelledby="t-dlg-agenda">
+  <div class="folha-topo">
+    <h2 id="t-dlg-agenda">Colocar na agenda</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <p id="agenda-evento" class="pequeno"></p>
+  <button type="button" class="btn btn-bloco btn-grande" id="baixar-ics">Agenda do celular</button>
+  <a class="btn btn-sec btn-bloco" id="link-google-agenda" href="#" target="_blank" rel="noopener">Google Agenda</a>
+  <p class="pequeno suave">iPhone e a maioria dos Android abrem direto na agenda. Já vai com aviso 2 horas antes.</p>
+</dialog>
+
+<!-- Quero ser membro -->
+<dialog class="folha" id="dlg-membro" aria-labelledby="t-dlg-membro">
+  <div class="folha-topo">
+    <h2 id="t-dlg-membro">Quero ser membro</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <p>Que alegria! Ser membro é fazer parte da família Arena: servir, participar das salas e caminhar junto.</p>
+  <ol class="passos">
+    <li>Conversa com o pastor ou com o acolhimento</li>
+    <li>[Classe de integração / batismo, a igreja define]</li>
+    <li>Sua conta vira conta de membro</li>
+  </ol>
+  <a class="btn btn-bloco js-wa" data-msg="Olá! Estou usando o app da Arena e quero ser membro. Qual o próximo passo?">Quero dar o primeiro passo</a>
+</dialog>
+
+<!-- Abrir no banco -->
+<dialog class="folha" id="dlg-banco" aria-labelledby="t-dlg-banco">
+  <div class="folha-topo">
+    <h2 id="t-dlg-banco">Código Pix copiado</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <ol class="passos">
+    <li>Abra o app do seu banco</li>
+    <li>Toque em <b>Pix</b> e depois em <b>Pix Copia e Cola</b></li>
+    <li>Cole o código e confira: <b>Igreja de Cristo Arena</b></li>
+  </ol>
+  <p class="pequeno suave">Protótipo: o código é de exemplo, não use para pagar.</p>
+  <button type="button" class="btn btn-bloco js-fechar">Entendi</button>
+</dialog>
+
+<!-- Instalar no iPhone / instruções -->
+<dialog class="folha" id="dlg-instalar" aria-labelledby="t-dlg-instalar">
+  <div class="folha-topo">
+    <h2 id="t-dlg-instalar">Guardar no celular</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <p class="pequeno"><b>iPhone (Safari):</b></p>
+  <ol class="passos"><li>Toque em <b>Compartilhar</b> (quadrado com seta para cima)</li><li>Toque em <b>Adicionar à Tela de Início</b></li></ol>
+  <p class="pequeno"><b>Android (Chrome):</b></p>
+  <ol class="passos"><li>Toque nos <b>três pontinhos</b></li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b></li></ol>
+  <button type="button" class="btn btn-bloco js-fechar">Entendi</button>
+</dialog>
+
+<!-- Embarque confirmado -->
+<dialog class="folha folha-bilhete" id="dlg-bilhete" aria-labelledby="t-dlg-bilhete">
+  <div class="folha-topo">
+    <h2 id="t-dlg-bilhete">Embarque confirmado</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <div id="bilhete-novo"></div>
+  <a class="btn btn-bloco" href="#/passagens" id="ver-passagens">Ver minhas passagens</a>
+</dialog>
+
+<!-- Termos -->
+<dialog class="folha" id="dlg-termos" aria-labelledby="t-dlg-termos">
+  <div class="folha-topo">
+    <h2 id="t-dlg-termos">Termos de uso e privacidade</h2>
+    <button type="button" class="btn-icone js-fechar" aria-label="Fechar">&times;</button>
+  </div>
+  <p class="placeholder-texto">[Texto dos termos de uso e do aviso de privacidade, a igreja escreve com apoio jurídico. Precisa dizer: quais dados guardamos (nome, e-mail, presença nos cultos, bairro para carona), para quê (acompanhamento pastoral), quem vê, por quanto tempo e como pedir para apagar.]</p>
+  <button type="button" class="btn btn-bloco js-fechar">Fechar</button>
+</dialog>
+
+<button type="button" class="btn-notas" id="btn-notas" aria-pressed="false">Mostrar notas</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
