@@ -14,7 +14,8 @@ cfg (tudo opcional, menos voice):
   "fundo": "F3EFE8"                    (moldura) cor do fundo, RRGGBB
   "hook": "...", "hookdur": 3.0        (vertical) texto de abertura no topo, só nos primeiros segundos
   "voice": [[fonte, inicio, fim], ...]  trechos da fala, em ordem
-  "shots": [[t, "A"], [t, ["A", {fr}]], [t, [fonte, inicio, velocidade, {fr}]]]   (padrão: [[0, "A"]])
+  "shots": [[t, "A"], [t, ["A", {fr}]], [t, [fonte, inicio, velocidade, {fr}]], [t, ["img", "fotos/x.jpg", {fr}]]]
+                                       (padrão: [[0, "A"]]; "img" = foto com zoom lento, caminho relativo a $RASCUNHO/b)
   "legenda": "curta" | "frase"        curta = 1 a 3 palavras no meio da tela (padrão); frase = até 6, mais embaixo
   "capy": .62                          altura da legenda (fração da tela); dá para mudar por plano com fr.capy
   "keys": ["palavra"]                  palavras destacadas (dourado + itálico)
@@ -40,6 +41,12 @@ BANCO = {
     "evt":  dict(d="7f4a61e1", fr={"cx": .66, "cy": .30, "z": 1.3}),
     "st":   dict(d="78d56554", fr={"z": 1.5, "cx": .5, "cy": .25, "fpos": .33}),
     "liv":  dict(d="467595b3", fr={"cx": .3, "cy": .3}),
+    # material enviado em dez/2026 (detalhes em $RASCUNHO/b/catalogo.md)
+    "ginga":    dict(fr={"cx": .5, "cy": .22, "fpos": .25}),   # estande Ginga, fala completa sobre network
+    "ginga2":   dict(fr={"cx": .5, "cy": .25}),                # estande Ginga, SEM SOM: só apoio
+    "plateia":  dict(fr={"cx": .5, "cy": .4}),                 # palestra vista do fundo, público de costas: só imagem
+    "estudio":  dict(fr={"cx": .5, "cy": .3}),                 # entrevista na sala, camisa rosada
+    "bastidor": dict(fr={"cx": .6, "cy": .45}),                # bastidor da gravação, sem fala
 }
 
 cfg = json.load(open(sys.argv[1])); ROTEIRO = sys.argv[2] == "--roteiro"
@@ -134,6 +141,19 @@ def clip(i, src, t0, d, speed=1.0, fr=None, push=0.05, zin=True, fade_out=0.0):
                     "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", "-t", f"{d:.3f}", out], check=True)
     return out
 
+def imgclip(i, path, d, fr, push=0.07, zin=True, fade_out=0.0):
+    path = path if os.path.isabs(path) else f"{B}/{path}"
+    cx, cy = fr.get("cx", .5), fr.get("cy", .4); n = max(int(d * 30), 1)
+    zz = f"1+{push}*on/{n}" if zin else f"{1 + push}-{push}*on/{n}"
+    vf = (f"scale={OW * 2}:{OH * 2}:force_original_aspect_ratio=increase:flags=lanczos,"
+          f"crop={OW * 2}:{OH * 2}:(iw-{OW * 2})*{cx}:(ih-{OH * 2})*{cy},setsar=1,"
+          f"zoompan=z='{zz}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={OW}x{OH}:fps=30,{GRADE}")
+    if fade_out: vf += f",fade=t=out:st={d - fade_out:.3f}:d={fade_out}"
+    out = f"{TMP}/{i:03d}.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "30", "-t", f"{d:.3f}", "-i", path, "-vf", vf,
+                    "-frames:v", str(n), "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", out], check=True)
+    return out
+
 shots = cfg.get("shots", [[0, "A"]]); files = []; k = 0
 for i, (s0, spec) in enumerate(shots):
     s1 = shots[i + 1][0] if i + 1 < len(shots) else TOTAL
@@ -145,6 +165,9 @@ for i, (s0, spec) in enumerate(shots):
             o0, o1, src, a = vo_at(t); e = min(s1, o1)
             files.append(clip(k, src, a + t - o0, e - t, 1.0, fr, push=fr.get("push", 0.05), zin=(i % 2 == 0),
                               fade_out=(fo if e >= s1 - 0.02 else 0))); k += 1; t = e
+    elif spec[0] == "img":
+        fr = spec[2] if len(spec) > 2 else {}
+        files.append(imgclip(k, spec[1], s1 - s0, fr, push=fr.get("push", 0.07), zin=(i % 2 == 0), fade_out=fo)); k += 1
     else:
         src, t0, sp = spec[0], spec[1], spec[2]; fr = spec[3] if len(spec) > 3 else {}
         files.append(clip(k, src, t0, s1 - s0, sp, fr, push=fr.get("push", 0.10 if s0 < 3 else 0.06), zin=(i % 2 == 0),

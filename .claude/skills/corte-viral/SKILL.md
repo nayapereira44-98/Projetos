@@ -41,6 +41,8 @@ description: Monta e renderiza um Reel vertical pronto para postar (1080x1920, c
    - `shots`: o que aparece na imagem a partir de cada segundo.
      - `"A"` é o vídeo sincronizado com a fala.
      - `[fonte, início, velocidade, {enquadramento}]` é uma imagem de apoio, que **precisa ter ligação com o que está sendo dito**.
+     - `["img", "fotos/arquivo.jpg", {"cx": 0.5, "cy": 0.4}]` usa uma foto do banco, com zoom lento.
+   - Antes de escolher o material, leia o catálogo do banco em `$RASCUNHO/b/catalogo.md`. Ele diz o que cada vídeo e foto mostra, quais não têm som e os cuidados de cada um.
    - Enquadramento: `cx`, `cy` = centro do rosto; `z` = zoom; `fpos` = altura do rosto; `capy` = altura da legenda naquele plano.
    - Os padrões do banco do Fernando já estão no `corte.py`.
 2. **Roteiro:** `$RASCUNHO/venv/bin/python -I edicao-reels/ferramentas/corte.py cfg.json --roteiro`. Confira as legendas e corrija palavras erradas com `fix`.
