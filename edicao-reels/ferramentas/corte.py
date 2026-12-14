@@ -26,7 +26,9 @@ cfg (tudo opcional, menos voice):
   "loop": true                         termina seco na última palavra para emendar no começo (padrão)
   "tail": 0.3                          segundos depois da última palavra
   "look": "cor" | "pb" | "cine"
-fr: {"cx": .5, "cy": .35, "z": 1.0, "fpos": .3, "push": .05, "capy": .62}
+fr: {"cx": .5, "cy": .35, "z": 1.0, "fpos": .3, "push": .05, "capy": .62,
+     "win": 1.0 (janela: recorte com essa proporção largura/altura sobre o próprio vídeo desfocado; ex. 1.0 quadrado, 0.8 = 4:5;
+             útil para vídeo horizontal ou com legenda antiga gravada embaixo), "wy": 380 (altura da janela na tela)}
 """
 import json, os, subprocess, sys
 
@@ -53,6 +55,7 @@ cfg = json.load(open(sys.argv[1])); ROTEIRO = sys.argv[2] == "--roteiro"
 FMT = cfg.get("formato", "vertical"); MOLD = FMT == "moldura"
 OW, OH = (1080, 1080) if MOLD else (1080, 1920)          # tamanho da imagem do vídeo
 MY = 560                                                  # (moldura) onde o vídeo começa na tela
+WINY = 380                                                # (janela) onde a janela começa na tela
 
 SRC = {}
 def fonte(nome):
@@ -128,10 +131,18 @@ def clip(i, src, t0, d, speed=1.0, fr=None, push=0.05, zin=True, fade_out=0.0):
     s = fonte(src); fr = {**s["fr"], **(fr or {})}
     v = s["v"]; W, H = dims(v); need = d * speed + 0.15
     z = fr.get("z", 1.0); fx, fy = fr.get("cx", .5), fr.get("cy", .35)
-    ch = H / z; cw = ch * OW / OH
-    if cw > W: cw = W; ch = cw * OH / OW
+    ar = fr["win"] if fr.get("win") and not MOLD else OW / OH        # janela: largura/altura do recorte
+    if fr.get("win") is True: ar = 0.8
+    ch = H / z; cw = ch * ar
+    if cw > W: cw = W; ch = cw / ar
     x = min(max(fx * W - cw / 2, 0), W - cw); y = min(max(fy * H - fr.get("fpos", 0.30) * ch, 0), H - ch)
-    vf = f"crop={cw:.0f}:{ch:.0f}:{x:.0f}:{y:.0f},scale={OW}:{OH}:flags=lanczos,setsar=1"
+    if fr.get("win") and not MOLD:
+        wh = int(round(1080 / ar / 2) * 2); wy = fr.get("wy", WINY)
+        vf = (f"crop={cw:.0f}:{ch:.0f}:{x:.0f}:{y:.0f},split[a][b];"
+              f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25[bg];"
+              f"[b]scale=1080:{wh}:flags=lanczos[fg];[bg][fg]overlay=0:{wy},setsar=1")
+    else:
+        vf = f"crop={cw:.0f}:{ch:.0f}:{x:.0f}:{y:.0f},scale={OW}:{OH}:flags=lanczos,setsar=1"
     vf += f",setpts=PTS/{speed},minterpolate=fps=30:mi_mode=blend" if speed != 1.0 else ",fps=30"
     n = max(int(d * 30), 1); zz = f"1+{push}*on/{n}" if zin else f"{1 + push}-{push}*on/{n}"
     vf += f",zoompan=z='{zz}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={OW}x{OH}:fps=30,{GRADE}"
