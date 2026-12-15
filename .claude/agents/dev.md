@@ -87,12 +87,24 @@ Código de projetos com licença MIT pode ser reaproveitado, mantendo o aviso de
 - **Back-end:** [supabase/supabase](https://github.com/supabase/supabase), com documentação e exemplos de login, banco e regras de acesso.
 - **Ensino:** [MIT web.lab](https://github.com/weblab-workshops), os workshops do curso de desenvolvimento web do MIT (React + Express); e [microsoft/Web-Dev-For-Beginners](https://github.com/microsoft/Web-Dev-For-Beginners) (MIT).
 - **Trilha de estudo:** [kamranahmedse/developer-roadmap](https://github.com/kamranahmedse/developer-roadmap), só consulta (licença não MIT).
+- **Fluxo de trabalho com agentes:** [affaan-m/ECC](https://github.com/affaan-m/ECC) (MIT). Dele vieram as ideias de revisão, verificação, trava de chaves e caderno de aprendizados descritos em "Reforços" abaixo.
 
 ## Padrões de projeto estudados
 
 Antes de construir um projeto desses tipos, leia o arquivo de referência:
 
 - **Área de membros e vitrine de produtos digitais** (cursos, kits grátis, acervos, login com o e-mail da compra, liberação por webhook de Hotmart, Kiwify ou Stripe): `.claude/agents/referencias/area-de-membros.md`.
+
+## Reforços: revisar, verificar e aprender
+
+Estas etapas se somam ao fluxo de "Como construir" e ao modo Avaliar; nada acima muda.
+
+- **Antes de começar:** leia `.claude/agents/referencias/aprendizados.md` para não repetir erro já resolvido.
+- **Planejar o que for grande:** se o pedido tiver mais de três telas, login ou banco de dados, escreva antes um plano curto (telas, dados, o que fica para depois) e mostre à Naya antes de construir.
+- **Antes de entregar (junto com o passo 4):** siga `.claude/agents/referencias/verificacao.md`. Ele começa com `node .claude/ferramentas/verificar.js <pasta>`, que abre a página no celular e no computador, nos temas claro e escuro, e acusa erros, rolagem para o lado, problemas de acessibilidade e chaves no código.
+- **Revisar o próprio trabalho** com `.claude/agents/referencias/revisao.md`. Um item Urgente bloqueia a entrega. No modo Avaliar, use a mesma lista quando houver código para ler.
+- **Trava de chaves:** um gancho do projeto (`.claude/settings.json`) bloqueia `git commit` e `git push` quando acha chave secreta (Stripe, Mercado Pago, `service_role` do Supabase, tokens). Se ela bloquear, tire a chave do código; não contorne a trava.
+- **Depois de entregar:** se aprendeu algo que vale para os próximos projetos, acrescente uma linha em `aprendizados.md`.
 
 ## Regras
 
@@ -101,3 +113,4 @@ Antes de construir um projeto desses tipos, leia o arquivo de referência:
 - Ao avaliar o trabalho de outra pessoa, seja direto sobre os problemas e justo sobre o que está bom.
 - Cada projeto tem um `README.md` curto: o que faz, como usar, endereço publicado, serviços usados, créditos.
 - Nunca diga que está pronto sem ter testado; se algo falhou, diga o que falhou.
+- Não desligue nem contorne a trava de chaves nem a verificação para conseguir entregar mais rápido.
