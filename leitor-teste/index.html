@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leitor de Etiquetas (teste)</title>
+<meta name="description" content="Teste: conta os pacotes do Mercado Livre bipando as etiquetas e tenta ler a parada e o endereço pela foto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2D3277">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leitor teste">
+<link rel="canonical" href="https://nayapereira44-98.github.io/Projetos/leitor-teste/">
+<meta property="og:title" content="Leitor de Etiquetas (teste)">
+<meta property="og:description" content="Bipe as etiquetas, conte os pacotes e teste a leitura do endereço.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nayapereira44-98.github.io/Projetos/leitor-teste/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D3277'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23FFE600'%3ELT%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --azul: #2D3277;
+    --amarelo: #FFE600;
+    --bg: #f3f4f8;
+    --card: #ffffff;
+    --txt: #16182f;
+    --muted: #5a5e78;
+    --borda: #d9dbe6;
+    --ok: #0a7d3b;
+    --ok-bg: #e3f6ea;
+    --err: #c4141b;
+    --err-bg: #ffe3e3;
+    --warn-bg: #fff6bf;
+    --warn-txt: #5a4a00;
+    --r: 14px;
+    --esp: 16px;
+    --fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1122; --card: #1b1e38; --txt: #f1f2f8; --muted: #a7abc6; --borda: #2f3358;
+      --ok: #5fe08f; --ok-bg: #12351f; --err: #ff8a8a; --err-bg: #3d1114; --warn-bg: #3a3300; --warn-txt: #ffef80;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1122; --card: #1b1e38; --txt: #f1f2f8; --muted: #a7abc6; --borda: #2f3358;
+    --ok: #5fe08f; --ok-bg: #12351f; --err: #ff8a8a; --err-bg: #3d1114; --warn-bg: #3a3300; --warn-txt: #ffef80;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: hidden; }
+  body { font-family: var(--fonte); background: var(--bg); color: var(--txt); font-size: 17px; line-height: 1.4; -webkit-text-size-adjust: 100%; padding-bottom: env(safe-area-inset-bottom); }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  header { background: var(--azul); color: #fff; padding: calc(10px + env(safe-area-inset-top)) var(--esp) 14px; position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: .02em; }
+  h1 span { color: var(--amarelo); }
+  .contador { display: flex; align-items: baseline; gap: 12px; margin-top: 2px; }
+  #num { font-size: 80px; font-weight: 800; line-height: 1; color: var(--amarelo); font-variant-numeric: tabular-nums; }
+  .rot { font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .bump { animation: bump .25s ease-out; }
+  @keyframes bump { 50% { transform: scale(1.12); } }
+  .tema { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 10px; min-height: 44px; min-width: 44px; padding: 0 10px; font-size: 14px; }
+
+  main { max-width: 640px; margin: 0 auto; padding: var(--esp); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .col-a, .col-b { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  main > *, .col-a > *, .col-b > * { min-width: 0; }
+
+  .aviso { background: var(--warn-bg); color: var(--warn-txt); border: 1px solid #e0c200; border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+  .aviso p { margin: 0; }
+  .aviso .leitor { margin-top: 4px; font-weight: 600; }
+
+  .cam { position: relative; background: #000; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; max-height: 42vh; width: 100%; }
+  .cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mira { position: absolute; inset: 18% 12%; border: 3px solid var(--amarelo); border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.25); pointer-events: none; }
+  .cam.flash-ok .mira { border-color: #3ddc84; }
+  .cam.flash-err .mira { border-color: #ff3b3b; }
+  .cam-off { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; color: #fff; background: #1b1e38; }
+  .cam-off p { margin: 0; font-size: 15px; color: #d6d8ea; }
+  .cam-bts { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 8px; }
+  .cam-bts button { min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 10px; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; font-weight: 600; }
+  .cam-bts button[aria-pressed="true"] { background: var(--amarelo); color: #111; }
+
+  .bt { min-height: 48px; border-radius: 12px; border: 0; padding: 0 18px; font-weight: 700; font-size: 17px; }
+  .bt-am { background: var(--amarelo); color: #1b1b1b; }
+  .bt-az { background: var(--azul); color: #fff; }
+  .bt-lin { background: transparent; color: var(--txt); border: 2px solid var(--borda); }
+  .bt-red { background: var(--err); color: #fff; }
+  :root[data-theme="dark"] .bt-red { color: #2a0000; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bt-red { color: #2a0000; } }
+  :root[data-theme="dark"] .bt-az { background: #4a52b8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bt-az { background: #4a52b8; } }
+
+  .res { border-radius: var(--r); padding: 14px 16px; background: var(--card); border: 2px solid var(--borda); min-height: 64px; }
+  .res b.grande { display: block; font-size: 22px; line-height: 1.2; }
+  .res .det { display: block; margin-top: 4px; font-size: 16px; }
+  .res.ok { background: var(--ok-bg); border-color: var(--ok); }
+  .res.ok b.grande { color: var(--ok); }
+  .res.dup { background: var(--err); border-color: var(--err); color: #fff; }
+  .res.dup b.grande { font-size: 30px; letter-spacing: .02em; }
+  :root[data-theme="dark"] .res.dup { background: #b3121a; border-color: #ff6b6b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .res.dup { background: #b3121a; border-color: #ff6b6b; } }
+  .res.warn { background: var(--warn-bg); border-color: #e0c200; color: var(--warn-txt); }
+  .res.info { color: var(--muted); }
+  .res.pisca { animation: pisca .5s ease-out 2; }
+  @keyframes pisca { 50% { transform: scale(1.03); } }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-all; }
+
+  form.manual { display: flex; gap: 8px; }
+  form.manual input { flex: 1; min-width: 0; min-height: 48px; border-radius: 12px; border: 2px solid var(--borda); background: var(--card); color: var(--txt); padding: 0 12px; font-size: 18px; }
+  label.tit { font-weight: 700; font-size: 15px; display: block; margin-bottom: 6px; }
+
+  .lista-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  h2 { font-size: 18px; margin: 0; }
+  .placar { background: var(--card); border: 2px solid var(--azul); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-weight: 600; font-size: 16px; }
+  :root[data-theme="dark"] .placar { border-color: #6a72d8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .placar { border-color: #6a72d8; } }
+  ol.lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+  .item { background: var(--card); border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; }
+  .item > button.linha1 { width: 100%; min-height: 52px; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 8px; padding: 6px 12px; background: transparent; border: 0; color: var(--txt); text-align: left; }
+  .item .n { font-weight: 800; font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item .cod { font-size: 18px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .item .cod b { font-size: 22px; }
+  .item .cod small { color: var(--muted); font-size: 13px; display: block; }
+  .item .h { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .item .acoes { display: flex; gap: 8px; padding: 0 12px 12px; flex-wrap: wrap; }
+  .item.novo { animation: novo 1.2s ease-out; }
+  @keyframes novo { from { background: var(--ok-bg); } }
+  .leit { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 0 12px 10px; align-items: start; }
+  .mini { width: 72px; height: 72px; border-radius: 8px; border: 1px solid var(--borda); background: #222; padding: 0; color: #ccc; font-size: 12px; overflow: hidden; }
+  .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ltxt { font-size: 15px; overflow-wrap: anywhere; }
+  .st { color: var(--muted); }
+  .ltxt b { font-size: 16px; }
+  .aval { padding: 0 12px 12px; display: grid; gap: 6px; }
+  .aval .lin { display: grid; grid-template-columns: 78px 1fr 1fr; gap: 6px; align-items: center; }
+  .aval .lin span { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .aval button { min-height: 44px; border-radius: 10px; border: 2px solid var(--borda); background: transparent; color: var(--txt); font-weight: 700; font-size: 15px; padding: 0 6px; }
+  .aval button.sim[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .aval button.nao[aria-pressed="true"] { background: var(--err); border-color: var(--err); color: #fff; }
+  :root[data-theme="dark"] .aval button[aria-pressed="true"] { color: #111; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .aval button[aria-pressed="true"] { color: #111; } }
+  .vazio { color: var(--muted); text-align: center; padding: 18px 8px; margin: 0; }
+
+  .envio { display: grid; gap: 8px; }
+  .envio p { margin: 0; font-size: 15px; color: var(--muted); }
+  .envio .partes { display: grid; gap: 8px; }
+
+  .zerar { display: grid; gap: 8px; margin-top: 6px; }
+  .zerar p { margin: 0; font-weight: 600; }
+  .zerar .linha { display: flex; gap: 8px; flex-wrap: wrap; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 16px 24px; }
+
+  dialog#zoom { padding: 0; border: 0; background: #000; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; }
+  dialog#zoom::backdrop { background: rgba(0,0,0,.9); }
+  dialog#zoom img { width: 100%; height: calc(100% - 72px); object-fit: contain; display: block; }
+  dialog#zoom .fz { display: flex; justify-content: center; padding: 10px; }
+
+  @media (min-width: 900px) {
+    main { max-width: 1100px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .cam { max-height: 55vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Leitor de Etiquetas <span>(teste)</span></h1>
+    <button type="button" class="tema" id="btTema" aria-label="Trocar tema claro ou escuro">Tema</button>
+  </div>
+  <div class="contador" aria-live="polite">
+    <span id="num">0</span>
+    <span class="rot" id="rot">pacotes<br>no carro</span>
+  </div>
+</header>
+
+<main>
+  <div class="col-a">
+    <div class="aviso">
+      <p>Teste: a contagem funciona igual ao Contador ML. As fotos ficam só neste celular. Bipe com a etiqueta inteira aparecendo na tela.</p>
+      <p class="leitor" id="leitorSt" aria-live="polite">Preparando leitor de texto… só na primeira vez</p>
+    </div>
+
+    <section class="cam" id="cam" aria-label="Câmera para bipar etiquetas">
+      <video id="video" playsinline muted autoplay aria-hidden="true"></video>
+      <div class="mira" id="mira" hidden></div>
+      <div class="cam-off" id="camOff">
+        <p id="camMsg">Aponte a câmera para o código de barras ou QR da etiqueta.</p>
+        <button type="button" class="bt bt-am" id="btCam">Abrir câmera</button>
+      </div>
+      <div class="cam-bts" id="camBts" hidden>
+        <button type="button" id="btLuz" aria-pressed="false" hidden>Lanterna</button>
+        <button type="button" id="btParar">Pausar câmera</button>
+      </div>
+    </section>
+
+    <div class="res info" id="res" role="status" aria-live="assertive">
+      <b class="grande">Pronto para bipar</b>
+      <span class="det">Cada etiqueta nova soma 1. Se repetir, o app avisa.</span>
+    </div>
+
+    <form class="manual" id="formManual" autocomplete="off">
+      <div style="flex:1;min-width:0">
+        <label class="tit" for="campo">Digitar o número do envio</label>
+        <div style="display:flex;gap:8px">
+          <input id="campo" inputmode="numeric" enterkeyhint="done" placeholder="Ex.: 48638274752" aria-describedby="res">
+          <button type="submit" class="bt bt-az">Contar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-b">
+    <section aria-labelledby="titLista">
+      <div class="lista-cab">
+        <h2 id="titLista">Pacotes bipados</h2>
+        <span class="h" id="resumo"></span>
+      </div>
+      <div class="placar" id="placar" aria-live="polite" hidden></div>
+      <ol class="lista" id="lista"></ol>
+    </section>
+
+    <section class="envio" id="envio" aria-label="Enviar fotos do teste">
+      <button type="button" class="bt bt-az" id="btEnviar">Enviar fotos para a Claude</button>
+      <div id="envioArea"></div>
+    </section>
+
+    <section class="zerar" id="zerar" aria-label="Começar nova carga"></section>
+  </div>
+</main>
+<footer>Os dados e as fotos ficam só neste aparelho. Toque no número de um pacote para tirar da contagem.</footer>
+
+<dialog id="zoom" aria-label="Foto da etiqueta">
+  <img id="zoomImg" alt="Foto da etiqueta capturada no bipe">
+  <div class="fz"><button type="button" class="bt bt-am" id="zoomFechar">Fechar foto</button></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const CHAVE = "lt:v1";
+  const TESSERACT_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+  const ESPERA_RELEITURA = 3000;
+  const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hora = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const seg = ms => (ms / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " s";
+  const ha = t => {
+    const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (s < 60) return "agora há pouco";
+    const m = Math.round(s / 60);
+    if (m < 60) return `há ${m} min`;
+    const h = Math.floor(m / 60), r = m % 60;
+    return `há ${h} h${r ? " " + r + " min" : ""}`;
+  };
+
+  // ---------- Lógica: entender o código bipado ----------
+  function entender(texto) {
+    const t = String(texto || "").trim();
+    if (!t) return { tipo: "vazio", texto: t };
+    if (t[0] === "{") {
+      try {
+        const o = JSON.parse(t);
+        const id = o && (o.id ?? o.shipment_id ?? o.envio);
+        const d = String(id ?? "").replace(/\D/g, "");
+        if (d.length >= 8 && d.length <= 14) return { tipo: "envio", chave: d, envio: d, texto: t };
+      } catch {}
+      const m = t.match(/"id"\s*:\s*"?(\d{8,14})/);
+      if (m) return { tipo: "envio", chave: m[1], envio: m[1], texto: t };
+    }
+    const soDig = t.replace(/[\s.\-\/]/g, "");
+    if (/^\d+$/.test(soDig)) {
+      if (soDig.length === 44) return { tipo: "nota", texto: t };
+      if (soDig.length >= 10 && soDig.length <= 12) return { tipo: "envio", chave: soDig, envio: soDig, texto: t };
+    }
+    if (/(^|\D)\d{44}(\D|$)/.test(t) && !/(^|\D)\d{10,12}(\D|$)/.test(t.replace(/\d{44}/g, ""))) return { tipo: "nota", texto: t };
+    const m = t.match(/(?:^|\D)(\d{10,12})(?!\d)/);
+    if (m) return { tipo: "envio", chave: m[1], envio: m[1], texto: t };
+    return { tipo: "outro", chave: "T:" + t, texto: t };
+  }
+
+  // ---------- Lógica: tirar parada, endereço, CEP, cidade do texto lido (OCR) ----------
+  const dig = s => String(s).replace(/[Oo]/g, "0").replace(/[Il|!]/g, "1").replace(/[Ss]/g, "5").replace(/[Bb]/g, "8");
+  function extrair(txtBruto) {
+    const txt = String(txtBruto || "").replace(/[–—_~=]/g, "-").replace(/\r/g, "");
+    const linhas = txt.split("\n").map(l => l.trim()).filter(Boolean);
+    const r = {};
+    // Parada: "#C-23"
+    let m = txt.match(/#\s*([A-Z])\s*-\s*([0-9OoIl|]{1,3})(?![0-9])/)
+      || txt.match(/ETIQ\w*[\s\S]{0,25}?[#H*]?\s*([A-Z])\s*-\s*([0-9OoIl|]{1,3})(?![0-9])/i)
+      || txt.match(/(?:^|\s)[H*]\s?([A-Z])\s*-\s*([0-9OoIl|]{1,3})(?![0-9])/m);
+    if (m) { const n = parseInt(dig(m[2]), 10); if (n > 0) { r.letra = m[1].toUpperCase(); r.parada = n; } }
+    // CEP
+    m = txt.match(/C[EÉ]P\s*[:;.]?\s*([0-9OoIl]{5})\s*-?\s*([0-9OoIl]{3})(?![0-9])/i);
+    if (m) r.cep = dig(m[1] + m[2]);
+    else { m = txt.match(/(?:^|[^0-9])(1\d{4})-?(\d{3})(?![0-9])/); if (m) r.cep = m[1] + m[2]; }
+    // Endereço
+    let linhaEnd = "", forte = false;
+    for (const l of linhas) {
+      const mm = l.match(/(?:ender|ndere|dere)[a-zçg]{0,4}\s*[:;.]\s*(.+)$/i);
+      if (mm && /\d/.test(mm[1])) { linhaEnd = mm[1]; forte = true; break; }
+    }
+    if (!linhaEnd) {
+      const tipos = /\b(Rua|R\.|Avenida|Av\.?|Alameda|Al\.|Travessa|Tv\.|Estrada|Est\.|Rodovia|Rod\.|Pra[cç]a|P[cç]a\.?|Largo|Viela|Servid[aã]o)\s+\S.*\d/i;
+      const l = linhas.find(x => tipos.test(x) && !/Empresarial|Cajamar|Remetente/i.test(x));
+      if (l) linhaEnd = l.slice(l.search(tipos));
+    }
+    if (linhaEnd) {
+      const mm = linhaEnd.match(/^(.*?[A-Za-zÀ-ÿ.])[\s,]+(?:n[º°o.]?\s*)?(\d{1,5}[A-Z]?)\b\s*[,.-]?\s*(.*)$/);
+      if (mm) { r.rua = mm[1].replace(/[,\s]+$/, "").trim(); r.numero = mm[2]; const bm = (mm[3] || "").match(/^[A-Za-zÀ-ÿ'.]{2,}(?:\s+[A-Za-zÀ-ÿ'.]{2,})*/); if (bm) r.bairro = bm[0].slice(0, 40); }
+      else r.rua = linhaEnd.trim().slice(0, 80);
+      r.endForte = forte;
+    }
+    // Cidade
+    m = txt.match(/(?:Cidade\s*de\s*destino|de\s*destino)\s*[:;.]?\s*([^,\n]+)/i);
+    if (m) r.cidade = m[1].trim().slice(0, 40);
+    // Complemento
+    m = txt.match(/(?:Complemento|mento)\s*[:;.]\s*(.+)/i);
+    if (m) r.complemento = m[1].trim().slice(0, 120);
+    return r;
+  }
+  function juntar(a, b) {
+    const r = Object.assign({}, a);
+    for (const k of ["letra", "parada", "cep", "cidade", "complemento"]) if (r[k] == null && b[k] != null) r[k] = b[k];
+    if (b.rua && (!r.rua || (!r.endForte && b.endForte))) { r.rua = b.rua; r.numero = b.numero; r.bairro = b.bairro; r.endForte = b.endForte; }
+    return r;
+  }
+  window.extrairEtiqueta = extrair;
+
+  // ---------- Dados ----------
+  // item: { k, e, x, t, f (tem foto), s (status), r (lido), ms, rot, tx (texto bruto), av: {p, e} }
+  let itens = [];
+  function carregar() {
+    try { const d = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (d && Array.isArray(d.itens)) itens = d.itens.filter(i => i && i.k); } catch { itens = []; }
+  }
+  let avisouCheio = false;
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify({ itens })); return true; }
+    catch {
+      try { localStorage.setItem(CHAVE, JSON.stringify({ itens: itens.map(i => Object.assign({}, i, { tx: "" })) })); return true; } catch {}
+      if (!avisouCheio) { avisouCheio = true; mostrar("warn", "Não consegui guardar neste aparelho", "A contagem continua, mas pode se perder se fechar a página."); }
+      return false;
+    }
+  }
+  const posDe = k => itens.findIndex(i => i.k === k);
+  const itemDe = k => itens.find(i => i.k === k);
+
+  // ---------- Fotos (IndexedDB) ----------
+  let dbP = null;
+  const fotosMem = new Map(); // reserva se o IndexedDB falhar
+  function abrirDB() {
+    if (!dbP) dbP = new Promise((ok, no) => {
+      try {
+        const r = indexedDB.open("leitor-teste", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("fotos");
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => no(r.error);
+      } catch (e) { no(e); }
+    });
+    return dbP;
+  }
+  async function idb(modo, fn) {
+    const d = await abrirDB();
+    return new Promise((ok, no) => {
+      const tx = d.transaction("fotos", modo), req = fn(tx.objectStore("fotos"));
+      tx.oncomplete = () => ok(req && req.result);
+      tx.onerror = () => no(tx.error); tx.onabort = () => no(tx.error);
+    });
+  }
+  async function guardarFoto(k, v) {
+    try { await idb("readwrite", st => st.put(v, k)); } catch { fotosMem.set(k, v); }
+  }
+  async function lerFoto(k) {
+    if (fotosMem.has(k)) return fotosMem.get(k);
+    try { return await idb("readonly", st => st.get(k)); } catch { return null; }
+  }
+  async function apagarFoto(k) {
+    fotosMem.delete(k); soltarMini(k);
+    try { await idb("readwrite", st => st.delete(k)); } catch {}
+  }
+  async function apagarTodas() {
+    fotosMem.clear(); [...miniUrl.keys()].forEach(soltarMini);
+    try { await idb("readwrite", st => st.clear()); } catch {}
+  }
+  const paraBlob = (cv, q) => new Promise((ok, no) => {
+    try { cv.toBlob(b => b ? ok(b) : no(new Error("sem blob")), "image/jpeg", q); } catch (e) { no(e); }
+  });
+
+  // Captura o quadro (do vídeo ou de uma imagem) e põe na fila de leitura
+  function capturar(fonte, w, h, k) {
+    let cv, mini;
+    try {
+      const sc = Math.min(1, 2560 / Math.max(w, h));
+      cv = document.createElement("canvas"); cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
+      cv.getContext("2d").drawImage(fonte, 0, 0, cv.width, cv.height);
+      const ms = 220 / Math.max(cv.width, cv.height);
+      mini = document.createElement("canvas"); mini.width = Math.round(cv.width * ms); mini.height = Math.round(cv.height * ms);
+      mini.getContext("2d").drawImage(cv, 0, 0, mini.width, mini.height);
+    } catch { const it = itemDe(k); if (it) { it.s = "semfoto"; salvar(); } return; }
+    Promise.all([paraBlob(cv, 0.85), paraBlob(mini, 0.7)])
+      .then(([foto, mb]) => guardarFoto(k, { foto, mini: mb, w: cv.width, h: cv.height }))
+      .then(() => {
+        const it = itemDe(k); if (!it) { apagarFoto(k); return; }
+        it.f = 1; it.s = "fila"; salvar(); enfileirar(k); agendarDesenho();
+      })
+      .catch(() => { const it = itemDe(k); if (it) { it.s = "semfoto"; salvar(); agendarDesenho(); } });
+  }
+
+  // Miniaturas
+  const miniUrl = new Map(), miniPedida = new Set();
+  function soltarMini(k) { const u = miniUrl.get(k); if (u) { try { URL.revokeObjectURL(u); } catch {} } miniUrl.delete(k); miniPedida.delete(k); }
+  function urlMini(k) {
+    if (miniUrl.has(k)) return miniUrl.get(k);
+    if (!miniPedida.has(k)) {
+      miniPedida.add(k);
+      lerFoto(k).then(v => { if (v && v.mini) { miniUrl.set(k, URL.createObjectURL(v.mini)); agendarDesenho(); } });
+    }
+    return "";
+  }
+
+  // ---------- Leitor de texto (Tesseract.js, em segundo plano) ----------
+  let leitorP = null, leitorPronto = false;
+  function leitorStatus(txt) { $("leitorSt").textContent = txt; }
+  function carregarLeitor() {
+    if (leitorP) return leitorP;
+    leitorStatus("Preparando leitor de texto… só na primeira vez");
+    leitorP = new Promise((ok, no) => {
+      if (window.Tesseract) return ok();
+      const s = document.createElement("script");
+      s.src = TESSERACT_URL; s.async = true;
+      s.onload = () => ok(); s.onerror = () => { s.remove(); no(new Error("script")); };
+      document.head.appendChild(s);
+    }).then(() => window.Tesseract.createWorker("por", 1, {
+      logger: m => {
+        if (leitorPronto || !m || typeof m.progress !== "number") return;
+        if (/traineddata|language/i.test(m.status || "")) leitorStatus(`Preparando leitor de texto… ${Math.round(m.progress * 100)}% (só na primeira vez)`);
+      },
+      errorHandler: () => {}
+    })).then(w => {
+      leitorPronto = true;
+      leitorStatus("Leitor de texto pronto. Cada pacote novo é lido sozinho, em segundo plano.");
+      return w;
+    }).catch(e => {
+      leitorP = null;
+      leitorStatus("Leitor de texto não carregou (internet?). A contagem continua e as fotos ficam guardadas para ler depois.");
+      throw e;
+    });
+    return leitorP;
+  }
+
+  // Prepara a imagem: reduz, escala de cinza e contraste
+  async function prepararImagem(blob) {
+    let img;
+    try { img = await createImageBitmap(blob); }
+    catch {
+      img = await new Promise((ok, no) => { const u = URL.createObjectURL(blob), i = new Image(); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 1000); }; i.onerror = no; i.src = u; });
+    }
+    const w0 = img.width || img.naturalWidth, h0 = img.height || img.naturalHeight;
+    const sc = Math.min(1, 2600 / Math.max(w0, h0));
+    const cv = document.createElement("canvas"); cv.width = Math.round(w0 * sc); cv.height = Math.round(h0 * sc);
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    try { img.close?.(); } catch {}
+    try {
+      const d = ctx.getImageData(0, 0, cv.width, cv.height), p = d.data;
+      const hist = new Uint32Array(256);
+      for (let i = 0; i < p.length; i += 4) { const g = (p[i] * 0.299 + p[i + 1] * 0.587 + p[i + 2] * 0.114) | 0; p[i] = g; hist[g]++; }
+      const tot = p.length / 4; let a = 0, lo = 0, hi = 255;
+      for (let i = 0; i < 256; i++) { a += hist[i]; if (a > tot * 0.01) { lo = i; break; } }
+      a = 0; for (let i = 255; i >= 0; i--) { a += hist[i]; if (a > tot * 0.01) { hi = i; break; } }
+      const f = hi > lo ? 255 / (hi - lo) : 1;
+      for (let i = 0; i < p.length; i += 4) { const g = Math.max(0, Math.min(255, (p[i] - lo) * f)) | 0; p[i] = p[i + 1] = p[i + 2] = g; }
+      ctx.putImageData(d, 0, 0);
+    } catch {}
+    return cv;
+  }
+  function girar(cv, graus) {
+    if (!graus) return cv;
+    const a = graus * Math.PI / 180, co = Math.abs(Math.cos(a)), si = Math.abs(Math.sin(a));
+    const o = document.createElement("canvas");
+    o.width = Math.ceil(cv.width * co + cv.height * si); o.height = Math.ceil(cv.width * si + cv.height * co);
+    const c = o.getContext("2d");
+    c.fillStyle = "#fff"; c.fillRect(0, 0, o.width, o.height);
+    c.translate(o.width / 2, o.height / 2); c.rotate(a);
+    c.drawImage(cv, -cv.width / 2, -cv.height / 2);
+    return o;
+  }
+  // Acha a palavra "ETIQUETA", endireita e lê só a linha de baixo (onde fica "#C-23")
+  function lerParadaCurta(t) {
+    const s = String(t || "").toUpperCase().replace(/[–—_~=]/g, "-").replace(/\s+/g, "");
+    const m = s.match(/([A-Z])-?([0-9OIL]{1,3})$/) || s.match(/[#H4]([A-Z])-?([0-9OIL]{1,3})/);
+    if (!m) return null;
+    const n = parseInt(dig(m[2]), 10);
+    return n > 0 ? { letra: m[1], parada: n } : null;
+  }
+  async function paradaPerto(worker, img, data) {
+    const et = ((data && data.words) || []).find(w => /ETIQ|TIQUE|ETIOU/i.test(w.text || ""));
+    if (!et) return null;
+    const bb = et.bbox, ww = Math.max(20, bb.x1 - bb.x0), hh = Math.max(10, bb.y1 - bb.y0);
+    const cx = (bb.x0 + bb.x1) / 2, cy = (bb.y0 + bb.y1) / 2;
+    let achou = null;
+    const lido = [];
+    try {
+      await worker.setParameters({ tessedit_pageseg_mode: "7", tessedit_char_whitelist: "#ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789" });
+      // a linha de baixo pode estar um pouco torta: tenta endireitar alguns graus
+      busca: for (const giro of [0, -6, 6, -11, 11]) for (const hf of [2.4, 1.8]) {
+        const up = 2, rx = -ww * 0.8, ry = hh * 0.45, rw = ww * 1.9, rh = hh * hf;
+        const k = document.createElement("canvas"); k.width = Math.round(rw * up); k.height = Math.round(rh * up);
+        const c = k.getContext("2d");
+        c.fillStyle = "#fff"; c.fillRect(0, 0, k.width, k.height);
+        c.scale(up, up); c.translate(-rx, -ry); c.rotate(giro * Math.PI / 180); c.translate(-cx, -cy);
+        c.drawImage(img, 0, 0);
+        const { data: d } = await worker.recognize(k);
+        lido.push((d && d.text || "").trim());
+        achou = lerParadaCurta(d && d.text);
+        if (achou) break busca;
+      }
+    } catch {}
+    try { await worker.setParameters({ tessedit_pageseg_mode: "3", tessedit_char_whitelist: "" }); } catch {}
+    return achou ? Object.assign(achou, { txt: lido.join(" | ") }) : null;
+  }
+
+  const fila = [];
+  let lendo = false;
+  function enfileirar(k) { if (!fila.includes(k)) fila.push(k); processar(); }
+  async function processar() {
+    if (lendo || !fila.length) return;
+    lendo = true;
+    let worker;
+    try { worker = await carregarLeitor(); }
+    catch {
+      fila.splice(0).forEach(k => { const it = itemDe(k); if (it && (it.s === "fila" || it.s === "lendo")) it.s = "depois"; });
+      salvar(); agendarDesenho(); lendo = false; return;
+    }
+    while (fila.length) {
+      const k = fila.shift(), it = itemDe(k);
+      if (!it) continue;
+      it.s = "lendo"; agendarDesenho();
+      const t0 = performance.now();
+      try {
+        const v = await lerFoto(k);
+        if (!v || !v.foto) { it.s = "semfoto"; it.f = 0; salvar(); continue; }
+        const base = await prepararImagem(v.foto);
+        let r = {}, rotOk = null;
+        const textos = [];
+        // 1) Etiqueta grande: lê nas 4 posições (de pé, de cabeça para baixo, de lado)
+        for (const g of [0, 180, 90, 270]) {
+          const img = girar(base, g);
+          const { data } = await worker.recognize(img);
+          const txt = (data && data.text) || "";
+          textos.push(`[${g}°]\n${txt}`);
+          const e = extrair(txt);
+          if ((e.parada != null || e.cep || e.rua) && rotOk == null) rotOk = g;
+          r = juntar(r, e);
+          if (r.parada == null) {
+            const pz = await paradaPerto(worker, img, data);
+            if (pz) { textos.push(`[parada ${g}°] ${pz.txt}`); r = juntar(r, pz); }
+          }
+          if (r.parada != null && r.cep && r.rua) break;
+        }
+        // 2) Etiqueta pequena torta: procura a palavra ETIQUETA em ângulos intermediários
+        if (r.parada == null) {
+          await worker.setParameters({ tessedit_pageseg_mode: "11" });
+          for (const g of [15, -15, 195, 165, 105, 75, 285, 255]) {
+            if (performance.now() - t0 > 30000) break;
+            const img = girar(base, g);
+            const { data } = await worker.recognize(img);
+            const pz = await paradaPerto(worker, img, data);
+            if (pz) { textos.push(`[parada ${g}°] ${pz.txt}`); r = juntar(r, pz); break; }
+            await worker.setParameters({ tessedit_pageseg_mode: "11" });
+          }
+          await worker.setParameters({ tessedit_pageseg_mode: "3" });
+        }
+        if (!itemDe(k)) continue; // tirado da contagem enquanto lia
+        it.r = r; it.rot = rotOk; it.tx = textos.join("\n").slice(0, 6000);
+        it.ms = Math.round(performance.now() - t0);
+        it.s = (r.parada != null || r.cep || r.rua) ? "ok" : "nada";
+      } catch {
+        it.ms = Math.round(performance.now() - t0); it.s = "erro";
+      }
+      salvar(); agendarDesenho();
+    }
+    lendo = false;
+  }
+  function reenfileirar() {
+    itens.forEach(it => { if (it.f && ["fila", "lendo", "depois"].includes(it.s)) enfileirar(it.k); });
+  }
+  window.addEventListener("online", reenfileirar);
+
+  // ---------- Som ----------
+  let ac = null;
+  function prepararSom() {
+    if (ac) { try { ac.resume?.(); } catch {} return; }
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); } catch { ac = null; }
+  }
+  function tom(tipo) {
+    try {
+      if (!ac) return;
+      const seq = tipo === "ok" ? [[1046, 0.09]] : tipo === "warn" ? [[523, 0.15], [523, 0.15]] : [[260, 0.18], [190, 0.18], [150, 0.28]];
+      let t = ac.currentTime;
+      seq.forEach(([f, d]) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = tipo === "err" ? "square" : "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.02); t += d + 0.05;
+      });
+    } catch {}
+  }
+  document.addEventListener("pointerdown", prepararSom, { passive: true });
+
+  // ---------- Tela ----------
+  function finalDestacado(e) {
+    if (!e) return "";
+    return `${esc(e.slice(0, -5))}<b>${esc(e.slice(-5))}</b>`;
+  }
+  function mostrar(cls, titulo, det, pisca) {
+    const r = $("res");
+    r.className = "res " + cls + (pisca ? " pisca" : "");
+    r.innerHTML = `<b class="grande">${titulo}</b>${det ? `<span class="det">${det}</span>` : ""}`;
+  }
+  function piscarCam(tipo) {
+    const c = $("cam"); c.classList.remove("flash-ok", "flash-err"); void c.offsetWidth;
+    c.classList.add(tipo === "err" ? "flash-err" : "flash-ok");
+    clearTimeout(piscarCam.t); piscarCam.t = setTimeout(() => c.classList.remove("flash-ok", "flash-err"), 900);
+  }
+  const abrev = s => String(s).replace(/^Avenida\b/i, "Av.").replace(/^Travessa\b/i, "Tv.").replace(/^Alameda\b/i, "Al.");
+  const fmtCep = c => c && c.length === 8 ? c.slice(0, 5) + "-" + c.slice(5) : c;
+  const nomeParada = r => `${r.letra ? r.letra + "-" : ""}${r.parada}`;
+  function textoLeitura(it) {
+    const r = it.r || {}, partes = [];
+    partes.push(r.parada != null ? `<b>Parada ${esc(nomeParada(r))}</b>` : `<span class="st">sem parada</span>`);
+    if (r.rua) partes.push(esc(abrev(r.rua) + (r.numero ? ", " + r.numero : "")));
+    if (r.cep) partes.push("CEP " + esc(fmtCep(r.cep)));
+    if (r.cidade) partes.push(esc(r.cidade));
+    if (it.ms != null) partes.push(seg(it.ms));
+    return partes.join(" · ") + (r.complemento ? `<br><small class="st">Compl.: ${esc(r.complemento)}</small>` : "");
+  }
+  function blocoLeitura(it) {
+    if (!it.f && it.s !== "fila") return `<div class="leit" style="grid-template-columns:1fr"><span class="ltxt st">Sem foto (digitado ou não deu para fotografar).</span></div>`;
+    const u = it.f ? urlMini(it.k) : "";
+    const mini = `<button type="button" class="mini" data-zoom="${esc(it.k)}" aria-label="Ampliar foto do pacote"${it.f ? "" : " disabled"}>${u ? `<img src="${u}" alt="" width="72" height="72">` : "foto"}</button>`;
+    let txt;
+    switch (it.s) {
+      case "fila": txt = `<span class="st">na fila para ler…</span>`; break;
+      case "lendo": txt = `<span class="st">lendo…</span>`; break;
+      case "depois": txt = `<span class="st">lendo depois (sem leitor ou sem internet)</span>`; break;
+      case "nada": txt = `<span class="st">Não achei parada nem endereço${it.ms != null ? " · " + seg(it.ms) : ""}</span>`; break;
+      case "erro": txt = `<span class="st">Deu erro ao ler esta foto.</span>`; break;
+      case "ok": txt = textoLeitura(it); break;
+      default: txt = `<span class="st">foto guardada</span>`;
+    }
+    return `<div class="leit">${mini}<span class="ltxt">${txt}</span></div>`;
+  }
+  function blocoAval(it) {
+    if (it.s !== "ok" && it.s !== "nada") return "";
+    const av = it.av || {};
+    const lin = (campo, nome) => `<div class="lin"><span>${nome}</span>
+      <button type="button" class="sim" data-av="${esc(it.k)}" data-campo="${campo}" data-val="1" aria-pressed="${av[campo] === true}">✓ Leu certo</button>
+      <button type="button" class="nao" data-av="${esc(it.k)}" data-campo="${campo}" data-val="0" aria-pressed="${av[campo] === false}">✗ Errou</button></div>`;
+    return `<div class="aval">${lin("p", "Parada")}${lin("e", "Endereço")}</div>`;
+  }
+  function placar() {
+    const n = itens.length, comFoto = itens.filter(i => i.f).length;
+    const lidos = itens.filter(i => i.s === "ok").length;
+    const feitos = itens.filter(i => i.s === "ok" || i.s === "nada");
+    const avP = itens.filter(i => i.av && typeof i.av.p === "boolean"), avE = itens.filter(i => i.av && typeof i.av.e === "boolean");
+    const okP = avP.filter(i => i.av.p).length, okE = avE.filter(i => i.av.e).length;
+    const media = feitos.length ? feitos.reduce((s, i) => s + (i.ms || 0), 0) / feitos.length : 0;
+    const el = $("placar");
+    el.hidden = !n;
+    el.textContent = `Lidos ${lidos} de ${comFoto} com foto · parada certa em ${okP} de ${avP.length} avaliados · endereço certo em ${okE} de ${avE.length} · média ${feitos.length ? seg(media) : "–"}`;
+  }
+  let desenhoAgendado = false;
+  function agendarDesenho() { if (desenhoAgendado) return; desenhoAgendado = true; requestAnimationFrame(() => { desenhoAgendado = false; desenhar(); }); }
+  let aberto = null, novoK = null, confirmando = false;
+  function desenhar() {
+    const n = itens.length;
+    const num = $("num");
+    if (num.textContent !== String(n)) { num.textContent = n; num.classList.remove("bump"); void num.offsetWidth; num.classList.add("bump"); }
+    $("rot").innerHTML = n === 1 ? "pacote<br>no carro" : "pacotes<br>no carro";
+    $("resumo").textContent = n ? `${n} no total` : "";
+    placar();
+    const ol = $("lista");
+    if (!n) ol.innerHTML = `<li class="vazio">Nenhum pacote ainda. Bipe a primeira etiqueta.</li>`;
+    else ol.innerHTML = itens.map((it, i) => ({ it, i })).reverse().map(({ it, i }) => `
+      <li class="item${it.k === novoK ? " novo" : ""}">
+        <button type="button" class="linha1" data-abrir="${esc(it.k)}" aria-expanded="${aberto === it.k}">
+          <span class="n">${i + 1}º</span>
+          <span class="cod">${it.e ? `<span class="mono" style="word-break:normal">${finalDestacado(it.e)}</span>` : `<span class="mono">${esc(it.x.slice(0, 60))}</span><small>código não reconhecido</small>`}</span>
+          <span class="h">${hora(it.t)}</span>
+        </button>
+        ${aberto === it.k ? `<div class="acoes"><button type="button" class="bt bt-red" data-tirar="${esc(it.k)}">Tirar da contagem</button><button type="button" class="bt bt-lin" data-fechar="1">Cancelar</button></div>` : ""}
+        ${blocoLeitura(it)}
+        ${blocoAval(it)}
+      </li>`).join("");
+    novoK = null;
+    const z = $("zerar");
+    z.innerHTML = confirmando
+      ? `<p>Zerar os ${n} pacote${n === 1 ? "" : "s"} e apagar as fotos deste teste?</p><div class="linha"><button type="button" class="bt bt-red" data-zerar="sim">Sim, zerar tudo</button><button type="button" class="bt bt-lin" data-zerar="nao">Não, voltar</button></div>`
+      : `<button type="button" class="bt bt-lin" data-zerar="pedir"${n ? "" : " disabled"}>Nova carga (zerar)</button>`;
+  }
+
+  // ---------- Bipar ----------
+  const ultimaLeitura = {};
+  function onCode(texto, origem) {
+    origem = origem || "camera";
+    const r = entender(texto);
+    if (r.tipo === "vazio") return { resultado: "vazio" };
+    const agora = Date.now();
+    const id = r.chave || "NF:" + r.texto;
+    if (origem === "camera") {
+      const antes = ultimaLeitura[id];
+      ultimaLeitura[id] = agora;
+      if (antes && agora - antes < ESPERA_RELEITURA) return { resultado: "ignorado" };
+    }
+    if (r.tipo === "nota") {
+      tom("warn"); buzz([80, 60, 80]); piscarCam("err");
+      mostrar("warn", "Esse é o código da nota fiscal.", "Bipe o QR ou o código de barras do <b>Envio</b>. Não foi contado.", true);
+      return { resultado: "nota" };
+    }
+    const p = posDe(r.chave);
+    if (p >= 0) {
+      const it = itens[p];
+      tom("err"); buzz([250, 100, 250, 100, 250]); piscarCam("err");
+      const lido = it.r && it.r.parada != null ? ` · Parada ${esc(nomeParada(it.r))}` : "";
+      mostrar("dup", "JÁ ESCANEADO", `${it.e ? `Envio <span class="mono">${finalDestacado(it.e)}</span>${lido}<br>` : `<span class="mono">${esc(it.x.slice(0, 80))}</span><br>`}Bipado como nº ${p + 1}, às ${hora(it.t)} (${ha(it.t)}). <b>Não somou.</b>`, true);
+      return { resultado: "duplicado", n: p + 1 };
+    }
+    const it = { k: r.chave, e: r.envio || "", x: r.texto.slice(0, 300), t: agora, f: 0, s: origem === "manual" ? "semfoto" : "fila" };
+    itens.push(it);
+    salvar();
+    novoK = r.chave; aberto = null;
+    tom("ok"); buzz(70); piscarCam("ok");
+    if (r.tipo === "envio") mostrar("ok", `+1 · Pacote nº ${itens.length}`, `Envio <span class="mono">${finalDestacado(r.envio)}</span>`);
+    else mostrar("ok", `+1 · Pacote nº ${itens.length}`, `Código lido (não é do padrão do ML): <span class="mono">${esc(r.texto.slice(0, 120))}</span>`);
+    desenhar();
+    if (origem === "camera") {
+      const v = $("video");
+      if (v.videoWidth) capturar(v, v.videoWidth, v.videoHeight, r.chave);
+      else { it.s = "semfoto"; salvar(); }
+    }
+    return { resultado: "contado", n: itens.length, chave: r.chave };
+  }
+  window.onCode = onCode;
+  window.entenderCodigo = entender;
+
+  // Teste sem câmera: mesmo caminho (conta, guarda foto, lê) usando uma imagem
+  let nTeste = 0;
+  window.testImage = (url, codigo) => new Promise((ok, no) => {
+    const img = new Image();
+    img.onload = () => {
+      const res = onCode(codigo || String(90000000000 + (++nTeste)), "teste");
+      if (res.resultado === "contado") capturar(img, img.naturalWidth, img.naturalHeight, res.chave);
+      ok(res);
+    };
+    img.onerror = () => no(new Error("imagem não abriu"));
+    img.src = url;
+  });
+  window.ltItens = () => JSON.parse(JSON.stringify(itens));
+  // Teste: procura a parada numa imagem girada em "graus"
+  window.ltTesteParada = async (url, graus, psm) => {
+    const w = await carregarLeitor();
+    const blob = await (await fetch(url)).blob();
+    const img = girar(await prepararImagem(blob), graus);
+    await w.setParameters({ tessedit_pageseg_mode: String(psm || 11) });
+    const { data } = await w.recognize(img);
+    const et = (data.words || []).filter(x => /ETIQ|TIQUE|ETIOU/i.test(x.text)).map(x => ({ t: x.text, bl: x.baseline, bb: x.bbox }));
+    const pz = await paradaPerto(w, img, data);
+    return { et, pz };
+  };
+
+  $("formManual").addEventListener("submit", ev => {
+    ev.preventDefault();
+    prepararSom();
+    const c = $("campo"), v = c.value.trim();
+    if (!v) { mostrar("warn", "Digite o número do envio", "Ele fica embaixo do código de barras, depois de “Envio:”."); c.focus(); return; }
+    const r = onCode(v, "manual");
+    if (r.resultado === "contado") c.value = "";
+  });
+
+  // ---------- Ampliar foto ----------
+  let zoomUrl = null;
+  async function ampliar(k) {
+    const v = await lerFoto(k); if (!v || !v.foto) return;
+    if (zoomUrl) URL.revokeObjectURL(zoomUrl);
+    zoomUrl = URL.createObjectURL(v.foto);
+    $("zoomImg").src = zoomUrl;
+    const d = $("zoom");
+    try { d.showModal(); } catch { d.setAttribute("open", ""); }
+  }
+  function fecharZoom() {
+    const d = $("zoom");
+    try { d.close(); } catch { d.removeAttribute("open"); }
+    $("zoomImg").removeAttribute("src");
+    if (zoomUrl) { URL.revokeObjectURL(zoomUrl); zoomUrl = null; }
+  }
+  $("zoomFechar").addEventListener("click", fecharZoom);
+  $("zoom").addEventListener("click", ev => { if (ev.target === $("zoom") || ev.target === $("zoomImg")) fecharZoom(); });
+
+  // ---------- Enviar fotos (compartilhar) ----------
+  let pacotesEnvio = [], linksEnvio = [];
+  function limparEnvio() { linksEnvio.forEach(u => URL.revokeObjectURL(u)); linksEnvio = []; pacotesEnvio = []; $("envioArea").innerHTML = ""; }
+  async function prepararEnvio() {
+    limparEnvio();
+    const area = $("envioArea");
+    if (!itens.length) { area.innerHTML = `<p>Ainda não tem pacote bipado.</p>`; return; }
+    area.innerHTML = `<p>Juntando as fotos…</p>`;
+    const fotos = [], dados = [];
+    for (let i = 0; i < itens.length; i++) {
+      const it = itens[i], nome = `pacote-${String(i + 1).padStart(3, "0")}-${(it.e || "codigo").slice(-11)}.jpg`;
+      let temFoto = false;
+      if (it.f) { const v = await lerFoto(it.k); if (v && v.foto) { fotos.push(new File([v.foto], nome, { type: "image/jpeg" })); temFoto = true; } }
+      dados.push({ n: i + 1, envio: it.e, codigo: it.x, hora: new Date(it.t).toISOString(), foto: temFoto ? nome : null, status: it.s, leitura: it.r || null, rotacao: it.rot ?? null, tempo_ms: it.ms ?? null, avaliacao: it.av || null, texto_lido: it.tx || "" });
+    }
+    const json = { app: "leitor-teste", gerado: new Date().toISOString(), aparelho: navigator.userAgent, total: itens.length, pacotes: dados };
+    const arqJson = new File([JSON.stringify(json, null, 2)], `leitura-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`, { type: "application/json" });
+    const partes = [];
+    for (let i = 0; i < Math.max(1, fotos.length); i += 10) partes.push(fotos.slice(i, i + 10));
+    partes[0] = [arqJson, ...partes[0]];
+    pacotesEnvio = partes;
+    let podeShare = false;
+    try { podeShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: partes[0] })); } catch {}
+    if (podeShare) {
+      area.innerHTML = `<p>${fotos.length} foto${fotos.length === 1 ? "" : "s"} + o arquivo da leitura. Toque em cada parte e escolha o WhatsApp ou “Salvar em Arquivos”.</p>
+        <div class="partes">${partes.map((p, i) => `<button type="button" class="bt bt-am" data-parte="${i}">Enviar parte ${i + 1} de ${partes.length} (${p.length} arquivo${p.length === 1 ? "" : "s"})</button>`).join("")}</div>`;
+    } else {
+      const todos = partes.flat();
+      area.innerHTML = `<p>Este navegador não compartilha arquivos. Toque em cada um para baixar:</p><div class="partes">${todos.map(f => { const u = URL.createObjectURL(f); linksEnvio.push(u); return `<a class="bt bt-lin" style="display:flex;align-items:center;text-decoration:none;overflow-wrap:anywhere" href="${u}" download="${esc(f.name)}">Baixar ${esc(f.name)}</a>`; }).join("")}</div>`;
+    }
+  }
+  async function enviarParte(i, bt) {
+    const files = pacotesEnvio[i]; if (!files) return;
+    try {
+      await navigator.share({ files, title: "Fotos do teste de etiquetas", text: `Teste do leitor: parte ${i + 1} de ${pacotesEnvio.length}` });
+      bt.textContent = `Parte ${i + 1} enviada`; bt.className = "bt bt-lin";
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      bt.insertAdjacentHTML("afterend", `<p>Não deu para compartilhar esta parte. Toque de novo.</p>`);
+    }
+  }
+  $("btEnviar").addEventListener("click", prepararEnvio);
+
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    const d = b.dataset;
+    if (d.parte !== undefined) { enviarParte(+d.parte, b); return; }
+    if (d.zoom !== undefined) { ampliar(d.zoom); return; }
+    if (d.av !== undefined) {
+      const it = itemDe(d.av); if (!it) return;
+      it.av = it.av || {};
+      const val = d.val === "1";
+      if (it.av[d.campo] === val) delete it.av[d.campo]; else it.av[d.campo] = val;
+      salvar(); desenhar(); return;
+    }
+    if (d.abrir !== undefined) { aberto = aberto === d.abrir ? null : d.abrir; confirmando = false; desenhar(); return; }
+    if (d.fechar) { aberto = null; desenhar(); return; }
+    if (d.tirar !== undefined) {
+      const p = posDe(d.tirar);
+      if (p >= 0) {
+        const it = itens.splice(p, 1)[0];
+        salvar(); aberto = null; delete ultimaLeitura[it.k]; apagarFoto(it.k);
+        const fi = fila.indexOf(it.k); if (fi >= 0) fila.splice(fi, 1);
+        mostrar("info", "Tirado da contagem", `${it.e ? `Envio <span class="mono">${finalDestacado(it.e)}</span>` : esc(it.x.slice(0, 80))}. Agora são ${itens.length}.`);
+        desenhar();
+      }
+      return;
+    }
+    if (d.zerar === "pedir") { confirmando = true; aberto = null; desenhar(); $("zerar").querySelector("[data-zerar=nao]")?.focus(); return; }
+    if (d.zerar === "nao") { confirmando = false; desenhar(); return; }
+    if (d.zerar === "sim") {
+      itens = []; confirmando = false; aberto = null; fila.length = 0;
+      Object.keys(ultimaLeitura).forEach(k => delete ultimaLeitura[k]);
+      salvar(); apagarTodas(); limparEnvio();
+      mostrar("info", "Nova carga começada", "Contador zerado e fotos apagadas. Pode bipar.");
+      desenhar(); return;
+    }
+  });
+
+  // ---------- Tema ----------
+  const raiz = document.documentElement;
+  try { const t = localStorage.getItem(CHAVE + ".tema"); if (t) raiz.dataset.theme = t; } catch {}
+  $("btTema").addEventListener("click", () => {
+    const escuroAgora = raiz.dataset.theme ? raiz.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    raiz.dataset.theme = escuroAgora ? "light" : "dark";
+    try { localStorage.setItem(CHAVE + ".tema", raiz.dataset.theme); } catch {}
+  });
+
+  // ---------- Câmera ----------
+  let cam = null;
+  function dicas() {
+    const F = ZXing.BarcodeFormat, h = new Map();
+    h.set(ZXing.DecodeHintType.TRY_HARDER, true);
+    h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.CODE_128, F.CODE_39, F.CODE_93, F.ITF, F.EAN_13, F.QR_CODE, F.DATA_MATRIX]);
+    return h;
+  }
+  function camMsg(txt, botao) {
+    $("camOff").hidden = false; $("mira").hidden = true; $("camBts").hidden = true;
+    $("camMsg").innerHTML = txt;
+    $("btCam").textContent = botao || "Abrir câmera";
+  }
+  async function abrirCam() {
+    prepararSom();
+    if (!window.ZXing) return camMsg("O leitor não carregou. Confira a internet e recarregue a página. Enquanto isso, digite o número abaixo.", "Tentar de novo");
+    if (!navigator.mediaDevices?.getUserMedia) return camMsg("Este navegador não abre a câmera aqui. Use o Safari (iPhone) ou o Chrome (Android), ou digite o número abaixo.", "Tentar de novo");
+    fecharCam();
+    cam = { stream: null, parar: false, rot: 0, f: false };
+    $("camMsg").textContent = "Abrindo a câmera…";
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    } catch (err) {
+      const negou = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+      if (!negou) { try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }); } catch {} }
+      if (!stream) {
+        cam = null;
+        return camMsg(negou
+          ? "<b>A câmera foi bloqueada.</b><br>iPhone: Ajustes &gt; Safari &gt; Câmera &gt; Permitir (ou toque em “aA” na barra do endereço &gt; Ajustes do site &gt; Câmera).<br>Android: toque no cadeado ao lado do endereço &gt; Permissões &gt; Câmera.<br>Enquanto isso, digite o número abaixo."
+          : "Não consegui abrir a câmera. Feche outros apps que usam a câmera e tente de novo, ou digite o número abaixo.", "Tentar de novo");
+      }
+    }
+    if (!cam || cam.parar) { stream.getTracks().forEach(t => t.stop()); return; }
+    cam.stream = stream;
+    const v = $("video");
+    v.srcObject = stream; v.setAttribute("playsinline", ""); v.muted = true;
+    try { await v.play(); } catch {}
+    $("camOff").hidden = true; $("mira").hidden = false; $("camBts").hidden = false;
+    const trilha = stream.getVideoTracks()[0];
+    cam.trilha = trilha;
+    try {
+      const cap = trilha.getCapabilities?.() || {};
+      if (Array.isArray(cap.focusMode) && cap.focusMode.includes("continuous")) trilha.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(() => {});
+      $("btLuz").hidden = !cap.torch;
+    } catch { $("btLuz").hidden = true; }
+    $("btLuz").setAttribute("aria-pressed", "false");
+    loop();
+  }
+  function fecharCam() {
+    if (cam) { cam.parar = true; cam.stream?.getTracks().forEach(t => t.stop()); }
+    cam = null; $("video").srcObject = null;
+  }
+  function loop() {
+    if (!cam || cam.parar) return;
+    const v = $("video");
+    if (v.readyState >= 2 && v.videoWidth) {
+      const vw = v.videoWidth, vh = v.videoHeight;
+      const full = (cam.f = !cam.f);
+      const sx = full ? 0 : vw * 0.12, sy = full ? 0 : vh * 0.18, sw = full ? vw : vw * 0.76, sh = full ? vh : vh * 0.64;
+      const sc = Math.min(1, 1000 / Math.max(sw, sh)), dw = Math.round(sw * sc), dh = Math.round(sh * sc);
+      const cv = cam.cv || (cam.cv = document.createElement("canvas")), ctx = cv.getContext("2d", { willReadFrequently: true });
+      const rot = (cam.rot = (cam.rot + (full ? 1 : 0)) % 2);
+      cv.width = rot ? dh : dw; cv.height = rot ? dw : dh;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      if (rot) { ctx.translate(dh, 0); ctx.rotate(Math.PI / 2); }
+      ctx.drawImage(v, sx, sy, sw, sh, 0, 0, dw, dh);
+      try {
+        const r = (cam.leitor || (cam.leitor = new ZXing.MultiFormatReader())).decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv))), cam.h || (cam.h = dicas()));
+        onCode(r.getText(), "camera");
+      } catch {}
+    }
+    setTimeout(() => requestAnimationFrame(loop), 60);
+  }
+  $("btCam").addEventListener("click", abrirCam);
+  $("btParar").addEventListener("click", () => { fecharCam(); camMsg("Câmera pausada.", "Abrir câmera"); });
+  $("btLuz").addEventListener("click", async () => {
+    const b = $("btLuz"), liga = b.getAttribute("aria-pressed") !== "true";
+    try { await cam?.trilha?.applyConstraints({ advanced: [{ torch: liga }] }); b.setAttribute("aria-pressed", String(liga)); }
+    catch { b.hidden = true; }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && cam) { fecharCam(); camMsg("Câmera pausada porque você saiu da tela.", "Abrir câmera"); }
+  });
+
+  // ---------- Início ----------
+  carregar();
+  itens.forEach(it => { if (it.s === "lendo") it.s = "fila"; });
+  desenhar();
+  if (itens.length) mostrar("info", `Contagem guardada: ${itens.length} pacote${itens.length === 1 ? "" : "s"}`, `Último às ${hora(itens[itens.length - 1].t)}. Continue bipando ou toque em “Nova carga”.`);
+  // Baixa o leitor de texto sem travar a câmera
+  setTimeout(() => { carregarLeitor().then(reenfileirar, () => {}); }, 300);
+  try {
+    navigator.permissions?.query({ name: "camera" }).then(p => { if (p.state === "granted") abrirCam(); }).catch(() => {});
+  } catch {}
+})();
+</script>
+</body>
+</html>
