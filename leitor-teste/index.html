@@ -243,6 +243,7 @@
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/zxing-wasm@2.1.0/dist/iife/reader/index.js" async></script>
 <script>
 (() => {
   "use strict";
@@ -909,7 +910,7 @@
   }
   async function abrirCam() {
     prepararSom();
-    if (!window.ZXing) return camMsg("O leitor não carregou. Confira a internet e recarregue a página. Enquanto isso, digite o número abaixo.", "Tentar de novo");
+    if (!window.ZXing && !("BarcodeDetector" in window)) return camMsg("O leitor não carregou. Confira a internet e recarregue a página. Enquanto isso, digite o número abaixo.", "Tentar de novo");
     if (!navigator.mediaDevices?.getUserMedia) return camMsg("Este navegador não abre a câmera aqui. Use o Safari (iPhone) ou o Chrome (Android), ou digite o número abaixo.", "Tentar de novo");
     fecharCam();
     cam = { stream: null, parar: false, rot: 0, f: false };
@@ -947,26 +948,64 @@
     if (cam) { cam.parar = true; cam.stream?.getTracks().forEach(t => t.stop()); }
     cam = null; $("video").srcObject = null;
   }
-  function loop() {
+  // Leitor nativo do celular (Android/Chrome), mais rápido e firme que o ZXing.
+  let nativo = null;
+  (async () => {
+    try {
+      if (!("BarcodeDetector" in window)) return;
+      const tem = await BarcodeDetector.getSupportedFormats();
+      const quer = ["qr_code", "code_128", "code_39", "code_93", "itf", "ean_13", "data_matrix"].filter(f => tem.includes(f));
+      if (quer.includes("qr_code") || quer.includes("code_128")) nativo = new BarcodeDetector({ formats: quer });
+    } catch {}
+  })();
+  // Modos do ZXing, em rodízio: inteiro, centro em tamanho real, girados 90°.
+  const MODOS = [[0, 0, 1, 1, 0, 1000], [0.15, 0.2, 0.7, 0.6, 0, 1400], [0, 0, 1, 1, 1, 1000], [0.15, 0.2, 0.7, 0.6, 1, 1400]];
+  function zx(v, m) {
+    const vw = v.videoWidth, vh = v.videoHeight;
+    const sx = vw * m[0], sy = vh * m[1], sw = vw * m[2], sh = vh * m[3], rot = m[4];
+    const sc = Math.min(1, m[5] / Math.max(sw, sh)), dw = Math.round(sw * sc), dh = Math.round(sh * sc);
+    const cv = cam.cv || (cam.cv = document.createElement("canvas")), ctx = cv.getContext("2d", { willReadFrequently: true });
+    cv.width = rot ? dh : dw; cv.height = rot ? dw : dh;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (rot) { ctx.translate(dh, 0); ctx.rotate(Math.PI / 2); }
+    ctx.drawImage(v, sx, sy, sw, sh, 0, 0, dw, dh);
+    try {
+      return (cam.leitor || (cam.leitor = new ZXing.MultiFormatReader())).decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv))), cam.h || (cam.h = dicas())).getText();
+    } catch { return null; }
+  }
+  // Leitor forte (zxing-cpp), lê etiqueta amassada e mais longe. Funciona no iPhone e no Android.
+  const OPC_WASM = { tryHarder: true, maxNumberOfSymbols: 4, formats: ["QRCode", "Code128", "Code39", "Code93", "ITF", "EAN-13", "DataMatrix"] };
+  const RECORTES = [[0, 0, 1, 1], [0.15, 0.2, 0.7, 0.6]];
+  async function forte(v) {
+    const vw = v.videoWidth, vh = v.videoHeight;
+    cam.k = ((cam.k || 0) + 1) % RECORTES.length;
+    const m = RECORTES[cam.k], sx = vw * m[0], sy = vh * m[1], sw = Math.round(vw * m[2]), sh = Math.round(vh * m[3]);
+    const cv = cam.cv2 || (cam.cv2 = document.createElement("canvas")), ctx = cv.getContext("2d", { willReadFrequently: true });
+    cv.width = sw; cv.height = sh;
+    ctx.drawImage(v, sx, sy, sw, sh, 0, 0, sw, sh);
+    const r = await ZXingWASM.readBarcodes(ctx.getImageData(0, 0, sw, sh), OPC_WASM);
+    const lidos = r.filter(x => x.isValid && x.text).map(x => x.text);
+    // A nota fiscal (44 números) só vale se for a única coisa à vista.
+    return lidos.find(t => !/^\d{44}$/.test(t.trim())) || lidos[0] || null;
+  }
+  async function loop() {
     if (!cam || cam.parar) return;
     const v = $("video");
     if (v.readyState >= 2 && v.videoWidth) {
-      const vw = v.videoWidth, vh = v.videoHeight;
-      const full = (cam.f = !cam.f);
-      const sx = full ? 0 : vw * 0.12, sy = full ? 0 : vh * 0.18, sw = full ? vw : vw * 0.76, sh = full ? vh : vh * 0.64;
-      const sc = Math.min(1, 1000 / Math.max(sw, sh)), dw = Math.round(sw * sc), dh = Math.round(sh * sc);
-      const cv = cam.cv || (cam.cv = document.createElement("canvas")), ctx = cv.getContext("2d", { willReadFrequently: true });
-      const rot = (cam.rot = (cam.rot + (full ? 1 : 0)) % 2);
-      cv.width = rot ? dh : dw; cv.height = rot ? dw : dh;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      if (rot) { ctx.translate(dh, 0); ctx.rotate(Math.PI / 2); }
-      ctx.drawImage(v, sx, sy, sw, sh, 0, 0, dw, dh);
-      try {
-        const r = (cam.leitor || (cam.leitor = new ZXing.MultiFormatReader())).decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv))), cam.h || (cam.h = dicas()));
-        onCode(r.getText(), "camera");
-      } catch {}
+      let txt = null;
+      if (nativo && !cam.semNativo) {
+        try { const r = await nativo.detect(v); if (r && r.length) txt = r[0].rawValue; }
+        catch { cam.semNativo = true; }
+      }
+      if (!txt && cam && !cam.parar && window.ZXingWASM && !cam.semWasm) {
+        try { txt = await forte(v); } catch { cam.semWasm = true; }
+      } else if (!txt && cam && !cam.parar && window.ZXing) {
+        cam.m = ((cam.m || 0) + 1) % MODOS.length;
+        txt = zx(v, MODOS[cam.m]);
+      }
+      if (txt && cam && !cam.parar) onCode(txt, "camera");
     }
-    setTimeout(() => requestAnimationFrame(loop), 60);
+    setTimeout(() => requestAnimationFrame(loop), 40);
   }
   $("btCam").addEventListener("click", abrirCam);
   $("btParar").addEventListener("click", () => { fecharCam(); camMsg("Câmera pausada.", "Abrir câmera"); });
