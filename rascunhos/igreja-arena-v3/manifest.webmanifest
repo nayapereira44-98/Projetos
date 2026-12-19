@@ -1,0 +1,18 @@
+{
+  "name": "Igreja de Cristo Arena",
+  "short_name": "Arena",
+  "description": "Link da cadeira da Igreja de Cristo Arena: agenda, contribuição, manifesto, passagens e mais.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#231f20",
+  "theme_color": "#231f20",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
