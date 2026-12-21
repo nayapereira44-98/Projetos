@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora das corridas</title>
+<meta name="claude:search" content="Calculadora de divisão de dinheiro por porcentagem: digita quanto entrou das corridas de entrega e ela mostra quanto transferir para cada conta bancária, com dízimo primeiro, gasolina, manutenção do carro, MEI, contas da casa, mercado e reserva. Verde-escuro e creme, feita para celular.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<meta name="theme-color" content="#123d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Corridas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f0e8,#0b1611);--card:light-dark(#fffdf8,#14231c);--soft:light-dark(#ebe7dc,#1c2e25);
+--ink:light-dark(#12271e,#eef2ea);--mute:light-dark(#66736b,#9db1a5);--line:light-dark(#e4dfd2,#24382e);
+--acc:light-dark(#123d2e,#e9b23c);--accink:light-dark(#fff,#3a2a05);--gold:#e9b23c;--goldink:#3a2a05;
+--red:light-dark(#c2412a,#ff7a5c);--ok:light-dark(#2f7d55,#7fd3a0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,p{margin:0}
+h1{font-size:24px;font-weight:800;line-height:1.2}
+h2{font-size:18px;font-weight:800}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 60px}
+.hero{background:linear-gradient(150deg,#1d5a43,#123d2e);color:#eef2ea;border-radius:24px;padding:20px;margin-top:12px;box-shadow:0 10px 30px -14px #0b2a1f}
+.k{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.hero .k{opacity:.8}
+.amt{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid #ffffff66;padding-bottom:4px;margin-top:6px}
+.amt span{font-size:24px;font-weight:800;opacity:.7}
+.amt input{border:0;background:transparent;color:#fff;font:800 42px Manrope,sans-serif;width:100%;min-height:60px;padding:0}
+.amt input:focus{outline:0}
+.amt input::-webkit-inner-spin-button,.amt input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.amt input{-moz-appearance:textfield}
+.dest .sub{font-size:13px;color:var(--mute);margin-top:8px}
+.amt input::placeholder{color:#ffffff55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 14px;border-radius:99px;border:0;background:#ffffff1a;color:#eef2ea;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--goldink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mute{color:var(--mute);font-size:14px}
+.dest{border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.dest.origem{background:var(--soft);border-color:transparent}
+.dest .top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.logo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.dest b.v{font-size:22px;font-weight:800;white-space:nowrap}
+.dest .nm{font-weight:800}
+.dest ul{list-style:none;margin:10px 0 0;padding:0;font-size:14px;color:var(--mute)}
+.dest li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.dest li span:last-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+button{font:inherit}
+.copy{min-height:40px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:13px;cursor:pointer;margin-top:10px;width:100%}
+.copy.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:14px;gap:2px}
+.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:10px;height:10px;border-radius:50%}
+.btn{min-height:50px;width:100%;border:0;border-radius:14px;background:var(--acc);color:var(--accink);font-weight:800;cursor:pointer;margin-top:14px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th{text-align:start;font-size:12px;color:var(--mute);font-weight:700;padding:6px 4px}
+td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+td input,td select,.f input{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;min-height:42px;width:100%}
+td.pct{width:76px}
+td.x{width:40px}
+.del{width:40px;height:40px;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
+.tot{font-weight:800;margin-top:10px}
+.tot.bad{color:var(--red)}
+.tot.good{color:var(--ok)}
+details summary{cursor:pointer;font-weight:800;font-size:17px;min-height:44px;display:flex;align-items:center;list-style:none}
+details summary::after{content:'›';margin-left:auto;transform:rotate(90deg);font-size:22px}
+details[open] summary::after{transform:rotate(-90deg)}
+.hist li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hist{list-style:none;margin:8px 0 0;padding:0}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.sum div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.sum small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.sum b{font-size:17px}
+.f{margin-top:10px}
+.f label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.note{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tabs button{min-height:48px;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--accink)}
+.view[hidden]{display:none}
+.mes{font-size:15px;font-weight:800;margin:20px 0 6px;text-transform:none}
+.ent{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden}
+.ent summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:12px 14px;min-height:64px}
+.ent summary::-webkit-details-marker{display:none}
+.ent summary::after{content:'›';font-size:22px;color:var(--mute);transform:rotate(90deg)}
+.ent[open] summary::after{transform:rotate(-90deg)}
+.dia{background:var(--soft);border-radius:14px;text-align:center;padding:4px 0;line-height:1.1}
+.dia b{display:block;font-size:20px}.dia small{font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase}
+.ent summary .mute{font-size:13px;font-weight:600;line-height:1.3}
+.ent .val{font-weight:800;font-size:17px;white-space:nowrap}
+.ent .corpo{padding:0 14px 14px}
+.ent .dest{margin-top:8px;padding:10px 12px}
+.ent .dest .top{grid-template-columns:32px minmax(0,1fr) auto}
+.ent .logo{width:32px;height:32px;font-size:12px}
+.ent .dest b.v{font-size:16px}
+.mtot{display:grid;gap:6px;margin-top:10px}
+.mtot div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.mtot .logo{width:24px;height:24px;font-size:10px}
+input[type=date]{font:inherit;font-size:16px;color:#fff;background:#ffffff14;border:1.5px solid #ffffff33;border-radius:12px;padding:8px 10px;min-height:46px;width:100%;color-scheme:dark}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Entrou dinheiro das corridas</h1>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tCalc" aria-selected="true">Calcular</button>
+    <button type="button" role="tab" id="tHist" aria-selected="false">Histórico</button>
+  </div>
+  <div class="view" id="vCalc">
+  <p class="mute">Digite o valor e transfira para cada conta na hora.</p>
+
+  <div class="hero">
+    <div class="k">Quanto caiu</div>
+    <div class="amt"><span>R$</span><input id="valor" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" aria-label="Valor que caiu"></div>
+    <div class="k" style="margin-top:14px">De onde veio</div>
+    <div class="chips" id="fonte"></div>
+    <div class="k" style="margin-top:14px">Caiu em qual conta</div>
+    <div class="chips" id="origem"></div>
+    <div class="k" style="margin-top:14px"><label for="dataQ" style="font:inherit">Dia que caiu</label></div>
+    <input id="dataQ" type="date" style="margin-top:8px">
+  </div>
+
+  <div class="card" id="res">
+    <div class="sh"><h2>Para onde vai</h2><span class="mute" id="resTot"></span></div>
+    <div class="bar" id="bar"></div>
+    <div class="leg" id="leg"></div>
+    <div id="dests"></div>
+    <button class="btn" id="registrar" type="button">Pronto, transferi tudo</button>
+  </div>
+
+  </div>
+  <div class="view" id="vHist" hidden>
+    <div class="sum" id="resumo"></div>
+    <div id="hist"></div>
+  </div>
+  <div class="view" id="vCfg">
+
+  <div class="card">
+    <details id="cfg">
+      <summary>Ajustar porcentagens e contas</summary>
+      <p class="mute">A soma precisa dar 100%. O dízimo sai sempre primeiro, sobre o valor inteiro.</p>
+      <table>
+        <thead><tr><th>Para quê</th><th>%</th><th>Conta</th><th></th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+      <div class="tot" id="soma"></div>
+      <button class="btn ghost" id="addLinha" type="button">+ Nova divisão</button>
+      <h2 style="margin-top:20px">Contas</h2>
+      <div id="contas"></div>
+      <button class="btn ghost" id="addConta" type="button">+ Nova conta</button>
+      <button class="btn ghost" id="reset" type="button" style="color:var(--red)">Voltar para a divisão sugerida</button>
+    </details>
+  </div>
+
+  </div>
+  <div class="note" id="nota"><b>Como a divisão foi feita.</b> De cada R$ 100: R$ 10 de dízimo, R$ 53 de custos do trabalho (gasolina, manutenção do carro e MEI) e R$ 37 de mão de obra de vocês, que paga a casa, o mercado, os celulares, a faculdade e a reserva.</div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const ymdL = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const num = v => Number(String(v).replace(',','.')) || 0;
+const PADRAO = {
+  contas:[
+    {id:'mp', nome:'MercadoPago | Trabalho', cor:'#2d7fd3', sigla:'MP'},
+    {id:'cora', nome:'Cora | Dia a Dia', cor:'#fe3e6d', sigla:'C'},
+    {id:'nu', nome:'Nubank | Guardado', cor:'#8a05be', sigla:'nu'},
+    {id:'uber', nome:'Uber Conta | Guardado', cor:'#111111', sigla:'U'},
+    {id:'cart', nome:'Minha Carteira', cor:'#6b6b6b', sigla:'$'}],
+  linhas:[
+    {nome:'Dízimo', pct:10, conta:'cora', cor:'#e9b23c'},
+    {nome:'Gasolina', pct:45, conta:'mp', cor:'#86b598'},
+    {nome:'Manutenção do carro', pct:5, conta:'nu', cor:'#5c8f78'},
+    {nome:'MEI (os dois)', pct:3, conta:'cora', cor:'#a5c9b2'},
+    {nome:'Casa (água, luz, internet)', pct:12.5, conta:'cora', cor:'#2a6a52'},
+    {nome:'Mercado', pct:15, conta:'cora', cor:'#b9d6b0'},
+    {nome:'Celulares e faculdade', pct:7.5, conta:'cora', cor:'#a59f92'},
+    {nome:'Reserva', pct:2, conta:'nu', cor:'#f0cf8a'}],
+  fontes:['Mercado Livre','Amazon','Uber','Outro'],
+  hist:[]
+};
+const CORES = ['#e9b23c','#86b598','#2a6a52','#b9d6b0','#a59f92','#f0cf8a','#e7a693','#8fc2ad','#cdb8f0'];
+let st, abertos = new Set(), apagarTs = null;
+try { st = JSON.parse(localStorage.getItem('calc-corridas')||'null'); } catch(e){}
+if (!st || !st.linhas) st = structuredClone(PADRAO);
+if (!st.v2){ st.linhas.forEach(l=>{ if(/d[ií]zimo/i.test(l.nome) && l.conta==='uber') l.conta='cora'; }); if(!st.fontes.includes('Uber')) st.fontes.splice(st.fontes.indexOf('Outro')<0?st.fontes.length:st.fontes.indexOf('Outro'),0,'Uber'); st.v2 = true; }
+let fonte = st.fonte || 'Mercado Livre', origem = st.origem || 'mp';
+const salvar = () => { try { localStorage.setItem('calc-corridas', JSON.stringify({...st, fonte, origem})); } catch(e){} };
+const conta = id => st.contas.find(c=>c.id===id) || {nome:'(conta apagada)', cor:'#999', sigla:'?'};
+
+function render(){
+  const v = num($('valor').value);
+  $('fonte').innerHTML = st.fontes.map(f=>`<button type="button" class="chip" data-f="${esc(f)}" aria-pressed="${f===fonte}">${esc(f)}</button>`).join('');
+  $('origem').innerHTML = st.contas.map(c=>`<button type="button" class="chip" data-o="${c.id}" aria-pressed="${c.id===origem}">${esc(c.nome)}</button>`).join('');
+  const soma = st.linhas.reduce((a,l)=>a+num(l.pct),0);
+  $('bar').innerHTML = st.linhas.map(l=>`<i style="flex:${num(l.pct)};background:${l.cor}"></i>`).join('');
+  $('leg').innerHTML = st.linhas.map(l=>`<span><i style="background:${l.cor}"></i>${esc(l.nome)} ${num(l.pct).toLocaleString('pt-BR')}%</span>`).join('');
+  // agrupar por conta
+  const grupos = {};
+  st.linhas.forEach(l=>{ (grupos[l.conta] ||= []).push({...l, val: v*num(l.pct)/100}); });
+  const ordem = Object.keys(grupos).sort((a,b)=>(a===origem)-(b===origem));
+  $('resTot').textContent = v ? brl(v) : '';
+  $('dests').innerHTML = ordem.map(id=>{ const c = conta(id), its = grupos[id], tot = its.reduce((a,x)=>a+x.val,0), fica = id===origem;
+    return `<div class="dest${fica?' origem':''}"><div class="top"><span class="logo" style="background:${c.cor}">${esc(c.sigla)}</span><div class="nm">${esc(c.nome)}</div><b class="v">${brl(tot)}</b></div><div class="sub">${fica?'Fica onde caiu, não precisa transferir':'Transferir para esta conta'}</div>
+      <ul>${its.map(x=>`<li><span>${esc(x.nome)} (${num(x.pct).toLocaleString('pt-BR')}%)</span><span>${brl(x.val)}</span></li>`).join('')}</ul>
+      ${!fica && v ? `<button type="button" class="copy" data-copy="${tot.toFixed(2)}">Copiar valor para o Pix</button>` : ''}</div>`; }).join('')
+    + (Math.abs(soma-100)>0.01 ? `<p class="tot bad">As porcentagens somam ${soma.toLocaleString('pt-BR')}%. Ajustem para dar 100%.</p>` : '');
+  $('registrar').disabled = !v; $('registrar').style.opacity = v ? 1 : .5;
+
+  // histórico
+  if (!$('dataQ').value) $('dataQ').value = ymdL(new Date());
+  const hoje = new Date(), semIni = new Date(hoje); semIni.setHours(0,0,0,0); semIni.setDate(semIni.getDate() - ((semIni.getDay()-3+7)%7));
+  const mes = ymdL(hoje).slice(0,7), semK = ymdL(semIni);
+  const daSemana = st.hist.filter(h=>h.data >= semK), doMes = st.hist.filter(h=>h.data.startsWith(mes));
+  const s = arr => arr.reduce((a,h)=>a+h.valor,0);
+  const divDe = h => h.div || st.linhas.map(l=>({nome:l.nome, pct:num(l.pct), conta:l.conta, contaNome:conta(l.conta).nome, val:h.valor*num(l.pct)/100}));
+  const dizimo = arr => arr.reduce((a,h)=>a+divDe(h).filter(x=>/d[ií]zimo/i.test(x.nome)).reduce((b,x)=>b+x.val,0),0);
+  $('resumo').innerHTML = `<div><small>Desde quarta</small><b>${brl(s(daSemana))}</b></div><div><small>Neste mês</small><b>${brl(s(doMes))}</b></div>`
+    + st.fontes.map(f=>[f, s(doMes.filter(h=>h.fonte===f))]).filter(x=>x[1]).map(([f,v])=>`<div><small>${esc(f)} no mês</small><b>${brl(v)}</b></div>`).join('')
+    + `<div><small>Dízimo do mês</small><b>${brl(dizimo(doMes))}</b></div>`;
+  const ord = st.hist.map((h,i)=>({...h,i})).sort((a,b)=>b.data.localeCompare(a.data) || b.ts-a.ts);
+  const meses = [...new Set(ord.map(h=>h.data.slice(0,7)))];
+  const nomeMes = ym => { const [y,m]=ym.split('-').map(Number); const t=new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}); return t[0].toUpperCase()+t.slice(1); };
+  const porConta = arr => { const g={}; arr.forEach(h=>divDe(h).forEach(x=>{ g[x.conta] ||= {nome:x.contaNome||conta(x.conta).nome, val:0}; g[x.conta].val += x.val; })); return g; };
+  $('hist').innerHTML = meses.map(ym=>{ const hs = ord.filter(h=>h.data.startsWith(ym)), pc = porConta(hs);
+    return `<div class="card"><div class="sh"><h2>${nomeMes(ym)}</h2><b>${brl(s(hs))}</b></div><div class="mute">Total que foi para cada conta</div>
+      <div class="mtot">${Object.entries(pc).map(([id,x])=>{ const c=conta(id); return `<div><span class="logo" style="background:${c.cor}">${esc(c.sigla)}</span><span>${esc(x.nome)}</span><b>${brl(x.val)}</b></div>`; }).join('')}</div></div>`
+    + hs.map(h=>{ const [y,m,d] = h.data.split('-').map(Number), dt = new Date(y,m-1,d);
+      const g = {}; divDe(h).forEach(x=>{ (g[x.conta] ||= {nome:x.contaNome||conta(x.conta).nome, its:[]}).its.push(x); });
+      return `<details class="ent" data-ts="${h.ts}" ${abertos.has(h.ts)?'open':''}><summary><span class="dia"><b>${d}</b><small>${dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small></span><span><b>${esc(h.fonte)}</b><br><span class="mute">caiu em ${esc(conta(h.origem).nome)}${h.hora?' · '+h.hora:''}</span></span><span class="val">${brl(h.valor)}</span></summary>
+        <div class="corpo">${Object.entries(g).map(([id,x])=>{ const c=conta(id), tot=x.its.reduce((a,i)=>a+i.val,0);
+          return `<div class="dest${id===h.origem?' origem':''}"><div class="top"><span class="logo" style="background:${c.cor}">${esc(c.sigla)}</span><div class="nm">${esc(x.nome)}</div><b class="v">${brl(tot)}</b></div><ul>${x.its.map(i=>`<li><span>${esc(i.nome)} (${num(i.pct).toLocaleString('pt-BR')}%)</span><span>${brl(i.val)}</span></li>`).join('')}</ul></div>`; }).join('')}
+        <button type="button" class="copy" data-hdel="${h.ts}" style="color:var(--red);border-color:var(--red)">${apagarTs===h.ts?'Toque de novo para apagar':'Apagar este registro'}</button></div></details>`; }).join(''); }).join('')
+    || '<div class="card mute">Nada registrado ainda. Na aba Calcular, depois de transferir, toque em "Pronto, transferi tudo".</div>';
+
+  // config
+  if (!$('cfg').contains(document.activeElement)){
+    $('linhas').innerHTML = st.linhas.map((l,i)=>`<tr><td><input value="${esc(l.nome)}" data-l="${i}" data-k="nome" aria-label="Nome da divisão"></td><td class="pct"><input type="number" inputmode="decimal" step="0.5" value="${num(l.pct)}" data-l="${i}" data-k="pct" aria-label="Porcentagem de ${esc(l.nome)}"></td><td><select data-l="${i}" data-k="conta" aria-label="Conta de ${esc(l.nome)}">${st.contas.map(c=>`<option value="${c.id}" ${c.id===l.conta?'selected':''}>${esc(c.nome)}</option>`).join('')}</select></td><td class="x"><button type="button" class="del" data-ldel="${i}" aria-label="Apagar ${esc(l.nome)}">×</button></td></tr>`).join('');
+    $('contas').innerHTML = st.contas.map((c,i)=>`<div class="f" style="display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;align-items:center"><input value="${esc(c.nome)}" data-c="${i}" aria-label="Nome da conta"><button type="button" class="del" data-cdel="${i}" aria-label="Apagar ${esc(c.nome)}">×</button></div>`).join('');
+  }
+  $('soma').className = 'tot ' + (Math.abs(soma-100)>0.01 ? 'bad' : 'good');
+  $('soma').textContent = `Soma: ${soma.toLocaleString('pt-BR')}%` + (Math.abs(soma-100)>0.01 ? (soma>100 ? ` (passou ${(soma-100).toLocaleString('pt-BR')}%)` : ` (faltam ${(100-soma).toLocaleString('pt-BR')}%)`) : ' ✓');
+}
+
+$('valor').addEventListener('input', render);
+$('fonte').addEventListener('click', e=>{ const b=e.target.closest('[data-f]'); if(b){ fonte=b.dataset.f; salvar(); render(); } });
+$('origem').addEventListener('click', e=>{ const b=e.target.closest('[data-o]'); if(b){ origem=b.dataset.o; salvar(); render(); } });
+$('dests').addEventListener('click', async e=>{ const b=e.target.closest('[data-copy]'); if(!b) return;
+  const t = b.dataset.copy.replace('.',',');
+  try { await navigator.clipboard.writeText(t); b.textContent='Copiado: '+t; b.classList.add('ok'); } catch(err){ b.textContent='Valor: '+t; } });
+$('registrar').addEventListener('click', ()=>{ const v = num($('valor').value); if(!v) return;
+  const d = new Date(), hora = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const div = st.linhas.map(l=>({nome:l.nome, pct:num(l.pct), conta:l.conta, contaNome:conta(l.conta).nome, val:Math.round(v*num(l.pct))/100}));
+  st.hist.unshift({valor:v, fonte, origem, data:$('dataQ').value||ymdL(d), hora, ts:d.getTime(), div}); st.hist = st.hist.slice(0,1000);
+  $('valor').value=''; $('dataQ').value=ymdL(d); salvar(); render(); aba('hist'); });
+function aba(t){ const h = t==='hist'; $('vCalc').hidden = h; $('vCfg').hidden = h; $('nota').hidden = h; $('vHist').hidden = !h;
+  $('tCalc').setAttribute('aria-selected', !h); $('tHist').setAttribute('aria-selected', h); scrollTo(0,0); }
+$('tCalc').addEventListener('click', ()=>aba('calc'));
+$('tHist').addEventListener('click', ()=>aba('hist'));
+$('hist').addEventListener('click', e=>{ const b=e.target.closest('[data-hdel]'); if(!b) return; const ts = +b.dataset.hdel;
+  if (apagarTs !== ts){ apagarTs = ts; render(); return; } apagarTs = null; st.hist = st.hist.filter(h=>h.ts!==ts); abertos.delete(ts); salvar(); render(); });
+$('hist').addEventListener('toggle', e=>{ const d = e.target; if(!d.dataset?.ts) return; const ts = +d.dataset.ts; if(d.open) abertos.add(ts); else abertos.delete(ts); }, true);
+$('linhas').addEventListener('input', e=>{ const t=e.target; if(t.dataset.l==null) return; const l = st.linhas[+t.dataset.l]; l[t.dataset.k] = t.dataset.k==='pct' ? num(t.value) : t.value; salvar(); render(); });
+$('linhas').addEventListener('change', e=>{ const t=e.target; if(t.dataset.k==='conta'){ st.linhas[+t.dataset.l].conta=t.value; salvar(); render(); } });
+$('linhas').addEventListener('click', e=>{ const b=e.target.closest('[data-ldel]'); if(!b) return; st.linhas.splice(+b.dataset.ldel,1); salvar(); document.activeElement.blur(); render(); });
+$('addLinha').addEventListener('click', ()=>{ st.linhas.push({nome:'Nova divisão', pct:0, conta:st.contas[0]?.id, cor:CORES[st.linhas.length%CORES.length]}); salvar(); $('addLinha').blur(); render(); });
+$('contas').addEventListener('input', e=>{ const t=e.target; if(t.dataset.c==null) return; const c = st.contas[+t.dataset.c]; c.nome=t.value; c.sigla=(t.value.trim()[0]||'?').toUpperCase(); salvar(); render(); });
+$('contas').addEventListener('click', e=>{ const b=e.target.closest('[data-cdel]'); if(!b) return; const c = st.contas[+b.dataset.cdel];
+  if (st.linhas.some(l=>l.conta===c.id)) { alert('Antes de apagar, mude as divisões que vão para '+c.nome+'.'); return; }
+  st.contas.splice(+b.dataset.cdel,1); if(origem===c.id) origem=st.contas[0]?.id; salvar(); document.activeElement.blur(); render(); });
+$('addConta').addEventListener('click', ()=>{ const id='c'+Date.now().toString(36); st.contas.push({id, nome:'Nova conta', cor:CORES[st.contas.length%CORES.length], sigla:'N'}); salvar(); $('addConta').blur(); render(); });
+$('reset').addEventListener('click', e=>{ const b=e.currentTarget; if(!b.dataset.ok){ b.dataset.ok=1; b.textContent='Toque de novo para voltar à sugerida'; return; }
+  const hist = st.hist; st = structuredClone(PADRAO); st.hist = hist; delete b.dataset.ok; b.textContent='Voltar para a divisão sugerida'; b.blur(); salvar(); render(); });
+document.addEventListener('focusout', ()=>setTimeout(()=>{ if(!$('cfg').contains(document.activeElement)) render(); }, 0));
+render();
+}
+</script>
+</body>
+</html>
