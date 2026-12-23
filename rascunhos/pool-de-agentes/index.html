@@ -27,14 +27,14 @@
 <link rel="preload" as="image" href="img/topo-1930.webp" type="image/webp" media="(min-width:700px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Manrope:wght@300..700&display=swap">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   --letra:"Manrope","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
   --base:#FFFFFF; --tinta:#0D1B2A; --texto:#46566A; --clara:#7089A6; --linha:#DCE5EE; --suave:#EEF5FB;
-  --botao:#0D1B2A; --botao-hover:#24405E; --botao-tinta:#FFFFFF;
+  --giz:#2C5880; --botao:#0D1B2A; --botao-hover:#24405E; --botao-tinta:#FFFFFF;
   --ceu-a:#1A68A8; --ceu-b:#1F77B6; --ceu-c:#8FD0EC; --nuvem:.85; --foto:none;
   --topo-botao:#0D1B2A; --topo-botao-hover:#1D3550; --topo-tinta:#FFFFFF;
 }
@@ -42,7 +42,7 @@
   
   color-scheme:dark;
   --base:#071425; --tinta:#EEF5FC; --texto:#B2C3D6; --clara:#7C9CC0; --linha:#21364F; --suave:#0E2138;
-  --botao:#EEF5FC; --botao-hover:#C9DFF4; --botao-tinta:#071425;
+  --giz:#EAF4FB; --botao:#EEF5FC; --botao-hover:#C9DFF4; --botao-tinta:#071425;
   --ceu-a:#071425; --ceu-b:#0E2C50; --ceu-c:#2A6496; --nuvem:.22; --foto:brightness(.8);
   --topo-botao:#EEF5FC; --topo-botao-hover:#C9DFF4; --topo-tinta:#071425;
   
@@ -50,7 +50,7 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --base:#071425; --tinta:#EEF5FC; --texto:#B2C3D6; --clara:#7C9CC0; --linha:#21364F; --suave:#0E2138;
-  --botao:#EEF5FC; --botao-hover:#C9DFF4; --botao-tinta:#071425;
+  --giz:#EAF4FB; --botao:#EEF5FC; --botao-hover:#C9DFF4; --botao-tinta:#071425;
   --ceu-a:#071425; --ceu-b:#0E2C50; --ceu-c:#2A6496; --nuvem:.22; --foto:brightness(.8);
   --topo-botao:#EEF5FC; --topo-botao-hover:#C9DFF4; --topo-tinta:#071425;
 }
@@ -128,6 +128,150 @@ h1 span{display:block}
 .pilula{display:inline-block;width:2.5em;height:.86em;border-radius:999px;overflow:hidden;vertical-align:-.1em;margin:0 .06em}
 .pilula img{width:100%;height:100%;object-fit:cover}
 
+/* giz: so nas anotacoes curtas */
+.giz{font:400 1.75rem/1.05 "Covered By Your Grace","Segoe Print","Comic Sans MS",cursive;letter-spacing:.02em;color:var(--giz);filter:url(#po-de-giz)}
+.giz svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* demonstracao: o template do Notion em acao */
+.demo{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:#07303C;container-type:inline-size}
+.demo>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.palco{--parado-cel:-45em;position:relative;height:850px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.palco .giz{position:absolute;color:#F6FAF6;overflow:hidden;padding:4px 6px;filter:none}
+.palco .giz>span{display:block;filter:url(#po-de-giz)}
+.n-giz1,.n-giz2{left:18px;top:14px}
+.palco .n-giz1{visibility:hidden}
+.demo.viva .n-giz1{visibility:visible}
+.n-giz3{left:44px;top:796px}
+.linha-giz{display:flex!important;align-items:center;gap:8px;white-space:nowrap}
+.n-giz1 svg,.n-giz2 svg{width:30px;height:32px}.n-giz3 svg{width:38px;height:34px}
+.n-giz2 .so-largo svg{width:66px;height:42px;margin-top:4px}.n-giz3 .so-largo svg{width:62px;height:34px}
+.so-largo{display:none}
+
+/* o Notion por dentro: claro sempre, medidas em em para acompanhar o tamanho da janela */
+.nt{position:absolute;color:#37352F;background:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;text-align:left;overflow:hidden}
+.nt p,.nt b{letter-spacing:0;text-wrap:wrap}
+.nt b{font-weight:600}
+.corte{position:absolute;left:14px;right:0;top:62px;height:292px;overflow:hidden;border-radius:12px 0 0 12px}
+.pc{position:absolute;left:0;top:0;font-size:13.5px;width:40em;height:100%;border-radius:.75em}
+.nt-lado{display:none}
+.nt-corpo{position:absolute;inset:0}
+.nt-barra{position:absolute;inset:0 0 auto;height:2.75em;background:#fff;z-index:2;border-bottom:1px solid #F1F1EF}
+.luzes{position:absolute;left:1em;top:1em;display:flex;gap:.45em;z-index:3}
+.luzes i{width:.75em;height:.75em;border-radius:50%;background:#FF5F57}.luzes i+i{background:#FEBC2E}.luzes i+i+i{background:#28C840}
+.trilha{position:absolute;left:5.2em;top:0;height:2.75em;display:flex;align-items:center;white-space:nowrap}
+.trilha>span{font-size:.875em}
+.trilha .barra-t{color:#A3A19D;margin:0 .45em}
+.ver{position:absolute;inset:2.75em 0 0;overflow:hidden}
+.rola{position:absolute;left:0;right:0;top:0;padding:2em 2.2em 8em}
+.rola,.cursor,.toque,.pc,.vista,.palco .giz,.palco .giz>span{will-change:transform}
+.vista{position:absolute;inset:0;background:#fff}
+.nt-icone{font-size:4em;line-height:1.1;display:block}
+.nt-titulo{font-size:2.35em;font-weight:700;line-height:1.2;margin:.15em 0 .3em;letter-spacing:-.01em!important}
+.nt-p{font-size:.95em;margin:.25em 0}
+.nt-h{font-size:1.45em;font-weight:600;line-height:1.3;margin:1.05em 0 .3em}
+.chamada{display:flex;gap:.7em;background:#E7F3F8;border-radius:.6em;padding:.95em 1em;margin:.8em 0;font-size:.95em}
+.passos-n{font-size:.95em;counter-reset:p}
+.passos-n span{display:block;padding:.16em 0 .16em 1.6em;position:relative;counter-increment:p}
+.passos-n span::before{content:counter(p) ".";position:absolute;left:.1em}
+.abas{display:flex;gap:.3em;border-bottom:1px solid #E9E9E7;margin:.5em 0 .3em;height:2.3em;align-items:center}
+.abas span{position:relative;font-size:.875em;padding:.25em .6em;color:#787774;white-space:nowrap}
+.abas i{position:absolute;inset:0;font-style:normal;font-weight:500;padding:inherit;color:#37352F;opacity:0}
+.abas i::after{content:"";position:absolute;left:.4em;right:.4em;bottom:-.36em;height:2px;background:#37352F}
+.abas .ativa i{opacity:1}
+.base{position:relative}
+.galeria{position:absolute;inset:0;background:#fff;opacity:0;padding-top:.8em}
+.cartao{width:15em;border-radius:.7em;box-shadow:0 0 0 1px rgba(15,15,15,.1),0 2px 5px rgba(15,15,15,.07);padding:1em;background:#fff}
+.cartao p{font-size:.95em;font-weight:500;margin-bottom:.5em}
+.cartao small{display:block;font-size:.8em;margin-top:.6em;color:#5F5E5B}
+.grupo-n{display:flex;align-items:center;gap:.6em;height:2.6em;margin-top:.55em}
+.grupo-n::before{content:"";border:.3em solid transparent;border-top:.42em solid #37352F;margin:.2em .1em 0 .2em}
+.grupo-n small{font-size:.85em;color:#91918E}
+.tag{display:inline-block;border-radius:.25em;padding:.08em .45em;font-size:.875em;line-height:1.45;white-space:nowrap}
+.t-negocio{background:#D3E5EF;color:#183347}.t-marketing{background:#FADEC9;color:#49290E}.t-carreira{background:#E8DEEE;color:#412454}.t-escola{background:#FDECC8;color:#402C1B}
+.lin{position:relative;display:grid;grid-template-columns:14.2em 1fr 4.6em;height:2.3em;align-items:center;border-bottom:1px solid #E9E9E7}
+.lin>span{font-size:.875em;padding:0 .55em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lin.cab{color:#787774;border-top:1px solid #E9E9E7;height:2.1em}
+.lin .nome{font-weight:500}
+.lin .nome::first-letter{letter-spacing:.3em}
+.cx{display:inline-block;position:relative;width:1.05em;height:1.05em;border:1.5px solid #6B6A66;border-radius:.15em;vertical-align:-.15em}
+.cx i{position:absolute;inset:-1.5px;border-radius:inherit;background:#2383E2;opacity:0}
+.cx i::after{content:"";position:absolute;left:34%;top:12%;width:26%;height:52%;border:solid #fff;border-width:0 .14em .14em 0;transform:rotate(42deg)}
+.realce{position:absolute;left:0;right:0;top:0;height:2.3em;background:rgba(55,53,47,.06);opacity:0}
+.props{padding:.2em 0 .9em;border-bottom:1px solid #E9E9E7}
+.props>div{display:grid;grid-template-columns:9.5em 1fr;min-height:2.15em;align-items:center;font-size:.92em}
+.props>div>span:first-child{color:#787774}
+.codigo{position:relative;background:#F7F6F3;border-radius:.5em;padding:2.3em 1.4em 1.4em;font:.86em/1.6 "SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;white-space:pre-wrap}
+.bt-copia{position:absolute;right:.7em;top:.6em;height:1.9em;width:6.4em;border-radius:.4em;background:#fff;box-shadow:0 0 0 1px rgba(15,15,15,.1),0 1px 3px rgba(15,15,15,.1);font:500 .95em/1.9em Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;text-align:center}
+.bt-copia i{position:absolute;inset:0;font-style:normal;background:#37352F;color:#fff;border-radius:inherit;opacity:0}
+.cita{border-left:3px solid #37352F;padding:.1em 0 .1em .95em;margin:.4em 0;font-size:.95em}
+.veu{position:absolute;inset:0;background:#fff;opacity:0;z-index:4}
+.cursor{position:absolute;left:0;top:0;width:1.35em;height:1.7em;z-index:6;opacity:0}
+.cursor svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.onda{position:absolute;left:0;top:0;width:2.6em;height:2.6em;margin:-1.3em 0 0 -1.3em;border-radius:50%;background:rgba(35,131,226,.28);opacity:0;z-index:5}
+
+.cel{position:absolute;left:50%;margin-left:-132px;top:326px;width:264px;height:462px;padding:7px;border-radius:38px;background:#111417;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px rgba(0,16,24,.5)}
+.cel .nt{inset:7px;border-radius:31px;font-size:13.4px}
+.cel .ilha{position:absolute;left:50%;top:.55em;width:5.2em;height:1.35em;margin-left:-2.6em;border-radius:1em;background:#111417;z-index:5}
+.cel .nt-barra{height:4.6em;padding:2.1em 1em 0;border:0;display:flex;align-items:center;gap:.6em;font-size:1em}
+.cel .nt-barra b{font-size:.9em;font-weight:500}
+.cel .nt-barra svg{width:.7em;height:1.1em}
+.cel .nt-barra em{margin-left:auto;font-style:normal;letter-spacing:.08em}
+.cel .ver{top:4.6em}
+.cel .rola{padding:.6em 1.15em 9em}
+.cel .nt-icone{font-size:3.2em}.cel .nt-titulo{font-size:1.75em}
+.cel .lin{width:29em;grid-template-columns:14.2em 1fr}
+.cel .lin>span:nth-child(3){display:none}
+.cel .base{overflow:hidden}
+.cel .props>div{grid-template-columns:7.6em 1fr}
+.cel .props>div:nth-child(2){align-items:start;padding-top:.3em}
+.toque{position:absolute;left:0;top:0;width:2.5em;height:2.5em;margin:-1.25em 0 0 -1.25em;border-radius:50%;background:rgba(55,53,47,.26);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(55,53,47,.18);opacity:0;z-index:6}
+
+/* quadro parado (sem movimento ou sem script): ficha no computador, tabela no celular */
+.pc .v-casa,.cel .v-ficha{opacity:0}
+.pc .v-ficha .rola{transform:translateY(-2.3em)}
+.cel .v-casa .rola{transform:translateY(var(--parado-cel))}
+.pc .trilha.t-casa{opacity:0}
+.demo.viva .bt-copia{opacity:0}
+.demo.viva .cel .bt-copia{opacity:1}
+
+.demo-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:18px}
+.demo-pe p{font-size:1rem;line-height:1.5;max-width:40rem}
+.pausa{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 20px;border:1.5px solid var(--clara);border-radius:999px;background:none;color:var(--tinta);font:500 1rem/1.2 var(--letra);cursor:pointer}
+.pausa:hover{background:var(--suave)}
+.pausa svg{width:14px;height:14px;fill:currentColor}
+.pausa[data-parada] .p1,.pausa:not([data-parada]) .p2{display:none}
+
+@container (min-width:560px){
+  .palco{height:74cqw}
+  .so-largo{display:block}.so-estreito{display:none!important}
+  .corte{left:3.4cqw;right:auto;top:10cqw;width:80cqw;height:54cqw;border-radius:1.5cqw;box-shadow:0 2.4cqw 6cqw rgba(0,16,24,.45)}
+  .pc{font-size:1.86cqw;width:43em}
+  .pc .rola{padding-right:10.4em}
+  .cel{left:auto;margin:0;right:3.4cqw;top:auto;bottom:4cqw;width:31cqw;height:54cqw;padding:.9cqw;border-radius:4.6cqw}
+  .cel .nt{inset:.9cqw;border-radius:3.8cqw;font-size:1.58cqw}
+  .palco .n-giz1{visibility:visible;left:6cqw;top:2.4cqw}
+  .n-giz2{left:auto;right:1.6cqw;top:1.6cqw}
+  .n-giz3{left:24cqw;top:auto;bottom:2.2cqw}
+}
+@container (min-width:900px){
+  .palco{height:68.5cqw}
+  .corte{left:4.4cqw;top:8.6cqw;width:78cqw;height:51cqw;border-radius:1.05cqw}
+  .pc{font-size:1.418cqw;width:55em}
+  .nt-lado{display:block;position:absolute;inset:0 auto 0 0;width:12.4em;background:#F7F7F5;box-shadow:inset -1px 0 #EDEDEB;padding:3em .6em 0}
+  .nt-lado span{display:block;font-size:.85em;padding:.32em .7em;border-radius:.4em;color:#5F5E5B;white-space:nowrap}
+  .nt-lado .sel{background:rgba(55,53,47,.07);color:#37352F;font-weight:500;margin-top:1.1em}
+  .nt-lado .filho{padding-left:2em}
+  .nt-corpo{left:12.4em}
+  .trilha{left:1.1em}
+  .pc .rola{padding:2.4em 7.6em 9em 3.6em}
+  .cel{right:4cqw;bottom:4cqw;width:22.4cqw;height:43cqw;padding:.62cqw;border-radius:3.3cqw}
+  .cel .nt{inset:.62cqw;border-radius:2.7cqw;font-size:1.13cqw}
+  .palco .giz{font-size:2.1rem}
+  .n-giz1{left:7cqw;top:1.7cqw}
+  .n-giz2{right:1.4cqw;top:3cqw}
+  .n-giz3{left:41cqw;bottom:1.6cqw}
+}
+
 /* o que ja vem pensado */
 .pensado-grade{display:grid;gap:36px}
 .pensado .foto-r{aspect-ratio:4/3}
@@ -194,16 +338,34 @@ h1 span{display:block}
 .escada .n{display:block;font-weight:300;font-size:4.5rem;line-height:1;letter-spacing:-.05em;color:var(--clara);margin-bottom:14px}
 .escada p{margin-top:8px;max-width:22rem}
 
-/* ficha */
-.ficha{background:var(--suave);border-radius:32px;padding:30px 22px}
-.ficha-topo{padding-bottom:22px}
-.ficha-topo h3{font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem)}
-.ficha dl{display:grid;gap:26px}
-.ficha dt{font-weight:500;color:var(--tinta);margin-bottom:4px}
-.ficha .instr dd{background:var(--base);border-radius:20px;padding:20px;margin-top:10px}
-.ficha .instr dd p+p{margin-top:12px}
-.selo-copia{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-weight:500;color:var(--tinta);text-underline-offset:5px}
+/* ficha com cara de pagina do Notion */
+.ficha{--n-fundo:#FFFFFF;--n-tinta:#37352F;--n-suave:#6F6E69;--n-linha:#E9E9E7;--n-codigo:#F7F6F3;--n-tag:#FDECC8;--n-tag-t:#402C1B;
+  position:relative;max-width:860px;margin:0 auto;padding:36px 22px 40px;border:1px solid var(--n-linha);border-radius:16px;background:var(--n-fundo);color:var(--n-tinta);box-shadow:0 20px 60px rgba(13,40,70,.08);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:1rem;line-height:1.6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ficha{--n-fundo:#191919;--n-tinta:#D4D4D4;--n-suave:#9B9B9B;--n-linha:#2F2F2F;--n-codigo:#262626;--n-tag:#89632A;--n-tag-t:#FFFFFF}}
+:root[data-theme="dark"] .ficha{--n-fundo:#191919;--n-tinta:#D4D4D4;--n-suave:#9B9B9B;--n-linha:#2F2F2F;--n-codigo:#262626;--n-tag:#89632A;--n-tag-t:#FFFFFF}
+.ficha-icone{font-size:4rem;line-height:1.1}
+.ficha h3{margin:10px 0 18px;font-size:clamp(1.9rem,1.6rem + 1.2vw,2.5rem);font-weight:700;letter-spacing:-.015em;line-height:1.2;color:inherit}
+.ficha dt{margin:30px 0 6px;font-weight:600;font-size:1.375rem;line-height:1.3;color:inherit}
+.ficha .prop{display:grid;grid-template-columns:8.2rem 1fr;gap:12px;padding:6px 0}
+.ficha .prop dt{margin:0;font-weight:400;font-size:1rem;line-height:1.6;color:var(--n-suave)}
+@media (max-width:359px){.ficha .prop{grid-template-columns:1fr;gap:0}}
+.ficha .fim-props{padding-bottom:20px;border-bottom:1px solid var(--n-linha)}
+.ficha .tag{background:var(--n-tag);color:var(--n-tag-t);font-size:.9375rem;padding:2px 8px}
+.ficha .instr dd{padding:22px 20px;border-radius:8px;background:var(--n-codigo);font:.9375rem/1.65 "SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+.ficha .instr dd p{text-wrap:wrap}
+.ficha .instr dd p+p{margin-top:14px}
+.ficha .cita-r{border-left:3px solid currentColor;padding:2px 0 2px 16px}
+.selo-copia{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font:500 1rem/1.4 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:inherit;text-underline-offset:5px}
 .selo-copia svg{width:20px;height:20px}
+.n-giz4{display:flex;align-items:flex-end;justify-content:flex-end;gap:10px;max-width:860px;margin:-14px auto 10px;padding-right:18px}
+.n-giz4 svg{width:34px;height:36px;margin-bottom:-10px}
+.n-giz5{grid-column:2;display:flex;align-items:flex-start;gap:8px;margin-top:8px}
+.passe li .n-giz5 svg{width:30px;height:30px;margin:0;color:inherit}
+@media (min-width:900px){
+  .ficha{padding:56px 88px 64px}
+  .giz{font-size:2rem}
+}
 
 /* oferta */
 .passe{display:grid;gap:32px;max-width:960px;margin:0 auto}
@@ -283,11 +445,6 @@ h1 span{display:block}
   .escada li:nth-child(2){margin-top:56px}
   .escada li:nth-child(3){margin-top:112px}
   .escada .n{font-size:6rem}
-  .ficha{padding:52px 56px}
-  .ficha dl{grid-template-columns:1fr 1.25fr;gap:30px 64px;grid-template-rows:auto auto auto auto 1fr}
-  .ficha dl>div{grid-column:1}
-  .ficha dl>.instr{grid-column:2;grid-row:1/6}
-  .ficha .instr dd{padding:28px}
   .passe{grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
   .preco-lado{padding:44px 40px}
 }
@@ -295,6 +452,7 @@ h1 span{display:block}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="po-de-giz" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="po"/><feColorMatrix in="po" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.55" result="furos"/><feDisplacementMap in="SourceGraphic" in2="po" scale="1.6" result="traco"/><feComposite in="traco" in2="furos" operator="in"/></filter></svg>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
 <div class="heroi" id="inicio">
@@ -328,6 +486,66 @@ h1 span{display:block}
     <h2 id="t-pensar">Agente de IA tem <span class="pilula"><img src="img/pilula.webp" width="400" height="166" alt="" loading="lazy" decoding="async"></span> aos&nbsp;montes. <span class="clara">Falta quem organize.</span></h2>
     <p>Numa busca rápida você acha centenas. O que a busca não traz é alguém que parou para pensar em qual serve para quê, o que ele precisa saber antes de responder e o que você deve conferir depois. É isso que você leva daqui.</p>
   </div></div>
+</section>
+
+<section class="bloco" style="padding-top:0" id="template" aria-labelledby="t-template">
+  <div class="caixa">
+    <div class="abre larga"><h2 id="t-template">É isto que você abre. <span class="clara">Uma biblioteca no Notion.</span></h2><p>Você duplica na sua conta gratuita e usa no computador e no celular.</p></div>
+    <p class="so-leitor">Demonstração em imagem do template no Notion, no computador e no celular: a pessoa rola a página Pool de Agentes até a tabela de agentes, abre a ficha do Professor Particular, copia a instrução com um clique, marca como favorito e encontra o agente na aba Meus favoritos.</p>
+    <div class="demo" id="demo">
+      <picture><source media="(max-width:599px)" srcset="img/agua-funda-800.webp" width="800" height="1900"><img src="img/agua-funda-1600.webp" width="1600" height="1120" alt="" loading="lazy" decoding="async"></picture>
+      <div class="palco" aria-hidden="true" inert>
+        <div class="corte"><div class="nt pc">
+          <div class="luzes"><i></i><i></i><i></i></div>
+          <div class="nt-lado"><span>Buscar</span><span>Página inicial</span><span class="sel">🏊 Pool de Agentes</span><span class="filho">Agentes</span></div>
+          <div class="nt-corpo">
+            <div class="nt-barra"><div class="trilha t-casa"><span>🏊 Pool de Agentes</span></div><div class="trilha t-ficha"><span class="voltar">🏊 Pool de Agentes</span><span><span class="barra-t">/</span>Agentes<span class="barra-t">/</span>🎓 Professor Particular</span></div></div>
+            <div class="ver"><div class="vista v-casa"><div class="rola"><span class="nt-icone">🏊</span><p class="nt-titulo">Pool de Agentes</p><p class="nt-p">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
+<div class="chamada"><span>👋</span><p><b>Primeira vez aqui?</b> Duplique esta página na sua conta do Notion, abra um agente, copie a instrução e cole numa conversa nova do ChatGPT, do Claude ou do Gemini.</p></div>
+<p class="nt-h">Como usar em 4 passos</p><p class="passos-n"><span><b>Escolha</b> o agente pela tarefa que você tem agora.</span><span><b>Copie</b> a instrução inteira da ficha.</span><span><b>Cole</b> numa conversa nova da sua IA e envie.</span><span><b>Responda</b> às perguntas que ela fizer.</span></p>
+<p class="nt-h t-base">Os agentes</p><div class="abas"><span class="a-todos ativa">🏊 Todos<i>🏊 Todos</i></span><span class="a-fav">⭐ Meus favoritos<i>⭐ Meus favoritos</i></span></div>
+<div class="base"><div class="realce"></div><div class="grupo-n"><span class="tag t-negocio">Negócio</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">💰 Precificador</span><span>Calcula o preço que cobre custos e deixa lucro</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📄 Propostas que Fecham</span><span>Transforma uma conversa com o cliente em proposta clara</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">💬 Atendente de WhatsApp</span><span>Escreve respostas prontas para as perguntas de sempre</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🤝 Cobrança Gentil</span><span>Cobra quem atrasou sem perder o cliente</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗂️ Semana do Negócio</span><span>Escolhe as prioridades e monta sua semana</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-marketing">Marketing e conteúdo</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">🔎 Raio-x do Cliente Ideal</span><span>Descobre quem compra de você e por quê</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📅 Calendário de Conteúdo</span><span>Planeja o mês de posts com objetivo</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎬 Roteirista de Vídeos Curtos</span><span>Cria roteiros de Reels e TikTok prontos para gravar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✍️ Legendas com a Sua Voz</span><span>Aprende seu jeito de escrever e mantém o tom</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🛒 Página de Vendas</span><span>Escreve a página que explica e vende sua oferta</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-carreira">Carreira</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">📋 Currículo sob Medida</span><span>Adapta seu currículo à vaga, sem inventar nada</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎤 Treino de Entrevista</span><span>Simula a entrevista e avalia suas respostas</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🔗 LinkedIn em Dia</span><span>Reescreve seu perfil para ser encontrado</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">⚖️ Negociador de Salário</span><span>Prepara você para pedir aumento ou discutir proposta</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧭 Mudança de Carreira</span><span>Monta um plano de transição com passos pequenos</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-escola">Escola e faculdade</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin prof"><span class="nome">🎓 Professor Particular</span><span>Explica até você entender de verdade</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧠 Resumo que Fixa</span><span>Transforma a matéria em perguntas e revisão</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📚 Orientador de TCC</span><span>Organiza tema, problema e capítulos</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✏️ Corretor de Redação do Enem</span><span>Avalia pelas 5 competências e mostra como melhorar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗣️ Seminário sem Medo</span><span>Estrutura a apresentação e treina a fala</span><span><i class="cx"></i></span></div><div class="galeria"><div class="cartao"><p>🎓 Professor Particular</p><span class="tag t-escola">Escola e faculdade</span><small>Explica até você entender de verdade</small></div></div></div></div></div><div class="vista v-ficha"><div class="rola"><span class="nt-icone">🎓</span><p class="nt-titulo">Professor Particular</p>
+<div class="props"><div><span>Área</span><span><span class="tag t-escola">Escola e faculdade</span></span></div><div><span>Para que serve</span><span>Explica até você entender de verdade</span></div><div><span>Favorito</span><span><i class="cx"><i></i></i></span></div></div>
+<p class="nt-h">Quando usar</p><p class="nt-p">Quando a matéria não entrou e você precisa de outra explicação.</p>
+<p class="nt-h">O que ter em mãos</p><p class="nt-p">O assunto, a sua série ou nível e o ponto em que você trava.</p>
+<p class="nt-h">Instrução para copiar</p><div class="codigo">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
+
+Antes de explicar, pergunte, uma pergunta por vez:
+1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?
+2. Em que série ou nível estou?
+3. O que já sei e onde travo?<span class="bt-copia">Copiar<i>Copiado</i></span></div>
+<p class="nt-h">Exemplo de primeiro pedido</p><p class="cita">Quero entender frações para a prova. Estou no 6º ano.</p></div></div></div>
+          </div>
+          <div class="veu"></div><div class="onda"></div>
+          <div class="cursor"><svg viewBox="0 0 22 28"><path d="M2 1.500v20.300l5-4.700 3.300 7.700 3.900-1.700-3.300-7.500h6.900z" fill="#000" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"/></svg></div>
+        </div></div>
+        <div class="cel"><div class="nt">
+          <span class="ilha"></span>
+          <div class="nt-barra"><svg viewBox="0 0 7 11" fill="none" stroke="#37352F" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.500 5.500 6 10"/></svg><b>🏊 Pool de Agentes</b><em>•••</em></div>
+          <div class="ver"><div class="vista v-casa"><div class="rola"><span class="nt-icone">🏊</span><p class="nt-titulo">Pool de Agentes</p><p class="nt-p">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
+<div class="chamada"><span>👋</span><p><b>Primeira vez aqui?</b> Duplique esta página na sua conta do Notion, abra um agente, copie a instrução e cole numa conversa nova do ChatGPT, do Claude ou do Gemini.</p></div>
+<p class="nt-h">Como usar em 4 passos</p><p class="passos-n"><span><b>Escolha</b> o agente pela tarefa que você tem agora.</span><span><b>Copie</b> a instrução inteira da ficha.</span><span><b>Cole</b> numa conversa nova da sua IA e envie.</span><span><b>Responda</b> às perguntas que ela fizer.</span></p>
+<p class="nt-h t-base">Os agentes</p><div class="abas"><span class="a-todos ativa">🏊 Todos<i>🏊 Todos</i></span><span class="a-fav">⭐ Meus favoritos<i>⭐ Meus favoritos</i></span></div>
+<div class="base"><div class="realce"></div><div class="grupo-n"><span class="tag t-negocio">Negócio</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">💰 Precificador</span><span>Calcula o preço que cobre custos e deixa lucro</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📄 Propostas que Fecham</span><span>Transforma uma conversa com o cliente em proposta clara</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">💬 Atendente de WhatsApp</span><span>Escreve respostas prontas para as perguntas de sempre</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🤝 Cobrança Gentil</span><span>Cobra quem atrasou sem perder o cliente</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗂️ Semana do Negócio</span><span>Escolhe as prioridades e monta sua semana</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-marketing">Marketing e conteúdo</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">🔎 Raio-x do Cliente Ideal</span><span>Descobre quem compra de você e por quê</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📅 Calendário de Conteúdo</span><span>Planeja o mês de posts com objetivo</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎬 Roteirista de Vídeos Curtos</span><span>Cria roteiros de Reels e TikTok prontos para gravar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✍️ Legendas com a Sua Voz</span><span>Aprende seu jeito de escrever e mantém o tom</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🛒 Página de Vendas</span><span>Escreve a página que explica e vende sua oferta</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-carreira">Carreira</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">📋 Currículo sob Medida</span><span>Adapta seu currículo à vaga, sem inventar nada</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎤 Treino de Entrevista</span><span>Simula a entrevista e avalia suas respostas</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🔗 LinkedIn em Dia</span><span>Reescreve seu perfil para ser encontrado</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">⚖️ Negociador de Salário</span><span>Prepara você para pedir aumento ou discutir proposta</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧭 Mudança de Carreira</span><span>Monta um plano de transição com passos pequenos</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-escola">Escola e faculdade</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin prof"><span class="nome">🎓 Professor Particular</span><span>Explica até você entender de verdade</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧠 Resumo que Fixa</span><span>Transforma a matéria em perguntas e revisão</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📚 Orientador de TCC</span><span>Organiza tema, problema e capítulos</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✏️ Corretor de Redação do Enem</span><span>Avalia pelas 5 competências e mostra como melhorar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗣️ Seminário sem Medo</span><span>Estrutura a apresentação e treina a fala</span><span><i class="cx"></i></span></div></div></div></div><div class="vista v-ficha"><div class="rola"><span class="nt-icone">🎓</span><p class="nt-titulo">Professor Particular</p>
+<div class="props"><div><span>Área</span><span><span class="tag t-escola">Escola e faculdade</span></span></div><div><span>Para que serve</span><span>Explica até você entender de verdade</span></div><div><span>Favorito</span><span><i class="cx"><i></i></i></span></div></div>
+<p class="nt-h">Quando usar</p><p class="nt-p">Quando a matéria não entrou e você precisa de outra explicação.</p>
+<p class="nt-h">O que ter em mãos</p><p class="nt-p">O assunto, a sua série ou nível e o ponto em que você trava.</p>
+<p class="nt-h">Instrução para copiar</p><div class="codigo">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
+
+Antes de explicar, pergunte, uma pergunta por vez:
+1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?
+2. Em que série ou nível estou?
+3. O que já sei e onde travo?<span class="bt-copia">Copiar<i>Copiado</i></span></div>
+<p class="nt-h">Exemplo de primeiro pedido</p><p class="cita">Quero entender frações para a prova. Estou no 6º ano.</p></div></div></div>
+          <div class="veu"></div><div class="toque"></div>
+        </div></div>
+        <div class="giz n-giz1"><span class="linha-giz">escolha pela tarefa <svg viewBox="0 0 30 32"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></span></div>
+        <div class="giz n-giz2"><span><span class="linha-giz so-estreito">um clique e copiou <svg viewBox="0 0 30 32"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></span><span class="so-largo">um clique<br>e copiou <svg viewBox="0 0 62 40"><path d="M58 4C50 24 32 31 6 27M16 17 5 27l12 9"/></svg></span></span></div>
+        <div class="giz n-giz3"><span class="linha-giz">no celular também <span class="so-estreito"><svg viewBox="0 0 38 34"><path d="M4 30C20 30 29 22 28 5M19 13 28 4l8 10"/></svg></span><span class="so-largo"><svg viewBox="0 0 62 34"><path d="M3 22C18 8 36 6 56 13M46 4l11 9-12 9"/></svg></span></span></div>
+      </div>
+    </div>
+    <div class="demo-pe"><p>Demonstração com o conteúdo do template. A tela do Notion pode mudar um pouco conforme o aparelho.</p><button class="pausa" type="button" id="pausa" hidden><svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="p2" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg><span>Pausar demonstração</span></button></div>
+  </div>
 </section>
 
 <section class="bloco pensado" style="padding-top:0" aria-labelledby="t-pensado">
@@ -479,14 +697,17 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
 <section class="bloco" style="padding-top:0" id="ficha" aria-labelledby="t-ficha">
   <div class="caixa">
     <div class="abre"><h2 id="t-ficha">Cada agente vem com o caminho pronto.</h2><p>Todo agente tem uma ficha como esta, com seis partes.</p></div>
+    <p class="giz n-giz4">todas as 30 são assim <svg aria-hidden="true" viewBox="0 0 30 32"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></p>
     <div class="ficha">
-      <div class="ficha-topo"><h3>Professor Particular</h3><p>Escola e faculdade</p></div>
+      <div class="ficha-icone" aria-hidden="true">🎓</div>
+      <h3>Professor Particular</h3>
       <dl>
-        <div><dt>Para que serve</dt><dd>Explicar um assunto até você entender de verdade.</dd></div>
+        <div class="prop"><dt>Área</dt><dd><span class="tag">Escola e faculdade</span></dd></div>
+        <div class="prop fim-props"><dt>Para que serve</dt><dd>Explicar um assunto até você entender de verdade.</dd></div>
         <div><dt>Quando usar</dt><dd>Quando a matéria não entrou e você precisa de outra explicação.</dd></div>
         <div><dt>O que ter em mãos</dt><dd>O assunto, a sua série ou nível e o ponto em que você trava.</dd></div>
         <div class="instr"><dt>Instrução pronta para copiar</dt><dd><p>Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.</p><p>Antes de explicar, pergunte, uma pergunta por vez:<br>1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?<br>2. Em que série ou nível estou?<br>3. O que já sei e onde travo?</p><a class="selo-copia" href="#teste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg>Ver a instrução completa</a></dd></div>
-        <div><dt>Exemplo de primeiro pedido</dt><dd>“Quero entender frações para a prova. Estou no 6º ano.”</dd></div>
+        <div><dt>Exemplo de primeiro pedido</dt><dd class="cita-r">“Quero entender frações para a prova. Estou no 6º ano.”</dd></div>
         <div><dt>Dica e cuidado</dt><dd>A IA pode errar. Confira no livro ou com o professor.</dd></div>
       </dl>
     </div>
@@ -501,7 +722,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30 agentes em 6 áreas</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ficha completa de cada um</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Guia de primeiros passos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Biblioteca no Notion para duplicar na sua conta gratuita</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Biblioteca no Notion para duplicar na sua conta gratuita <span class="giz n-giz5"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>é sua, pode editar</span></li>
       </ul>
       <div class="preco-lado">
         <p class="preco" data-preco>R$ 37</p>
@@ -661,6 +882,228 @@ const CONFIG = {
       $("#plano-b").scrollIntoView({ block: "start" });
     }
   });
+
+  // Demonstração do template: um relógio só move o computador e o celular.
+  // Sem script ou com movimento reduzido, fica o quadro parado que está no HTML.
+  const demo = $("#demo");
+  if (demo && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const CICLO = 18;
+    const dentro = (raiz, s) => raiz.querySelector(s);
+    const limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const macio = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+    // valor no tempo t, dada a lista [segundo, valor]
+    const quadro = (lista, t) => {
+      if (t <= lista[0][0]) return lista[0][1];
+      for (let i = 1; i < lista.length; i++) {
+        const [a, va] = lista[i - 1];
+        const [b, vb] = lista[i];
+        if (t < b) return va + (vb - va) * macio((t - a) / (b - a));
+      }
+      return lista[lista.length - 1][1];
+    };
+    const liga = (t, a, b, dura = 0.22) => macio(limita((t - a) / dura)) * (1 - macio(limita((t - b) / dura)));
+    // caminho do ponteiro, com leve curva
+    const caminho = (lista, t) => {
+      let i = lista.findIndex((p) => p[0] > t);
+      if (i === 0) return lista[0][1];
+      if (i < 0) return lista[lista.length - 1][1];
+      const [a, de] = lista[i - 1];
+      const [b, para] = lista[i];
+      const f = macio((t - a) / (b - a));
+      const arco = Math.sin(f * Math.PI) * 0.09 * (i % 2 ? 1 : -1);
+      const dx = para.x - de.x;
+      const dy = para.y - de.y;
+      return { x: de.x + dx * f - dy * arco, y: de.y + dy * f + dx * arco };
+    };
+    const memoria = new Map();
+    const pinta = (el, transform, opacity) => {
+      const chave = `${transform}|${opacity}`;
+      if (memoria.get(el) === chave) return;
+      memoria.set(el, chave);
+      if (transform !== null) el.style.transform = transform;
+      if (opacity !== undefined) el.style.opacity = opacity;
+    };
+    const move = (x, y) => `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+    const caixaDe = (el, raiz) => {
+      let x = 0, y = 0, n = el;
+      while (n && n !== raiz) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    const partes = (raiz) => ({
+      raiz,
+      casa: dentro(raiz, ".v-casa"), ficha: dentro(raiz, ".v-ficha"),
+      rolaCasa: dentro(raiz, ".v-casa .rola"), rolaFicha: dentro(raiz, ".v-ficha .rola"),
+      ver: dentro(raiz, ".ver"), bases: dentro(raiz, ".t-base"), codigo: dentro(raiz, ".codigo"),
+      copia: dentro(raiz, ".bt-copia"), copiado: dentro(raiz, ".bt-copia i"),
+      prof: dentro(raiz, ".prof"), realce: dentro(raiz, ".realce"), veu: dentro(raiz, ".veu"),
+      linhas: [...raiz.querySelectorAll(".lin:not(.cab)")]
+    });
+    const pc = { ...partes(dentro(demo, ".pc")), cursor: dentro(demo, ".cursor"), onda: dentro(demo, ".onda"), corte: dentro(demo, ".corte") };
+    const cel = { ...partes(dentro(demo, ".cel .nt")), toque: dentro(demo, ".toque") };
+    const extra = {
+      trilhaCasa: dentro(pc.raiz, ".t-casa"), trilhaFicha: dentro(pc.raiz, ".t-ficha"), voltar: dentro(pc.raiz, ".voltar"),
+      abaTodos: dentro(pc.raiz, ".a-todos i"), abaFav: dentro(pc.raiz, ".a-fav i"), aba: dentro(pc.raiz, ".a-fav"),
+      galeria: dentro(pc.raiz, ".galeria"), cartao: dentro(pc.raiz, ".cartao"),
+      caixa: dentro(pc.raiz, ".props .cx"), marca: dentro(pc.raiz, ".props .cx i"),
+      gizes: [".n-giz1", ".n-giz2", ".n-giz3"].map((s) => dentro(demo, s))
+    };
+    let m = null;
+    const medir = () => {
+      const em = parseFloat(getComputedStyle(pc.raiz).fontSize);
+      const ver = caixaDe(pc.ver, pc.raiz);
+      const na = (el, rola, dx = 0.5, dy = 0.5) => {
+        const c = caixaDe(el, pc.raiz);
+        return { x: c.x + c.w * dx, y: c.y + c.h * dy - rola };
+      };
+      const maxCasa = pc.rolaCasa.offsetHeight - ver.h;
+      const s1 = limita(caixaDe(pc.bases, pc.raiz).y - ver.y - em, 0, maxCasa);
+      const prof = caixaDe(pc.prof, pc.raiz);
+      const s2 = limita(prof.y - ver.y - ver.h * 0.5, 0, maxCasa);
+      const cod = caixaDe(pc.codigo, pc.raiz);
+      const f1 = limita(cod.y - ver.y - Math.min(ver.h * 0.3, 7 * em), 0, pc.rolaFicha.offsetHeight - ver.h);
+      const cx = caixaDe(extra.caixa, pc.raiz);
+      const f2 = limita(cx.y - ver.y - ver.h * 0.55, 0, f1);
+      const estreito = pc.corte.clientWidth < pc.raiz.offsetWidth - 4;
+      const x0 = ver.x + (estreito ? 15 : 25) * em;
+      const linha2 = pc.linhas[2];
+      const linha4 = pc.linhas[estreito ? 1 : 4];
+      m = {
+        em, s1, s2, f1, f2, folga: pc.raiz.offsetWidth - pc.corte.clientWidth, visto: pc.corte.clientWidth, estreito,
+        linhas: pc.linhas.map((l) => caixaDe(l, pc.rolaCasa).y), alto: pc.linhas[0].offsetHeight, topo: ver.y,
+        cursor: [
+          [0.9, { x: x0, y: ver.y + ver.h * 0.72 }],
+          [2.7, { x: x0, y: ver.y + ver.h * 0.72 }],
+          [3.5, na(linha2, s1, estreito ? 0.22 : 0.3)],
+          [4.2, na(linha4, s1, estreito ? 0.3 : 0.36)],
+          [5.7, na(linha4, s1, estreito ? 0.3 : 0.36)],
+          [6.5, na(pc.prof, s2, estreito ? 0.2 : 0.17, 0.55)],
+          [7.3, na(pc.prof, s2, estreito ? 0.2 : 0.17, 0.55)],
+          [8.2, na(pc.codigo, f1, 0.55, 0.45)],
+          [8.5, na(pc.codigo, f1, 0.55, 0.45)],
+          [9.2, na(pc.copia, f1, 0.5, 0.55)],
+          [10.3, na(pc.copia, f1, 0.5, 0.55)],
+          [11.4, na(extra.caixa, f2, 0.5, 0.55)],
+          [12.1, na(extra.caixa, f2, 0.5, 0.55)],
+          [12.9, na(extra.voltar, 0, 0.5, 0.6)],
+          [13.4, na(extra.voltar, 0, 0.5, 0.6)],
+          [14.2, na(extra.aba, s1, 0.5, 0.55)],
+          [14.8, na(extra.aba, s1, 0.5, 0.55)],
+          [15.6, na(extra.cartao, s1, 0.62, 0.6)]
+        ],
+        cliques: [6.7, 9.4, 11.6, 13.1, 14.4]
+      };
+      // celular
+      const vc = caixaDe(cel.ver, cel.raiz);
+      const nc = (el, rola, dx, dy) => { const c = caixaDe(el, cel.raiz); return { x: c.x + c.w * dx, y: c.y + c.h * dy - rola }; };
+      const maxC = cel.rolaCasa.offsetHeight - vc.h;
+      const c1 = limita(caixaDe(cel.bases, cel.raiz).y - vc.y - 8, 0, maxC);
+      const c2 = limita(caixaDe(cel.prof, cel.raiz).y - vc.y - vc.h * 0.45, 0, maxC);
+      const k = limita(caixaDe(cel.codigo, cel.raiz).y - vc.y - vc.h * 0.2, 0, cel.rolaFicha.offsetHeight - vc.h);
+      m.c = {
+        w: vc.w, h: vc.h, y: vc.y,
+        casa: [[1.6, 0], [3, c1], [4, c1], [5.2, (c1 + c2) / 2], [5.9, (c1 + c2) / 2], [7.2, c2]],
+        ficha: [[9.6, 0], [11, k]],
+        dedos: [[1.6, 2.2], [4, 4.6], [5.9, 6.5], [9.6, 10.2]],
+        toques: [[8.1, nc(cel.prof, c2, 0.24, 0.55)], [12.2, nc(cel.copia, k, 0.5, 0.55)]]
+      };
+    };
+    const desenha = (t) => {
+      // fim do ciclo: some num véu branco e recomeça
+      const veu = Math.max(macio(limita((t - 17) / 0.5)), 1 - macio(limita(t / 0.5)));
+      // computador
+      const naFicha = liga(t, 6.8, 13.2, 0.28);
+      const rolagem = quadro([[1, 0], [2.6, m.s1], [4.3, m.s1], [5.7, m.s2], [13, m.s2], [13.02, m.s1]], t);
+      const favoritos = macio(limita((t - 14.5) / 0.25));
+      pinta(pc.casa, null, 1);
+      pinta(pc.rolaCasa, move(0, -rolagem));
+      pinta(pc.ficha, move(0, (1 - naFicha) * m.em * 0.8), naFicha);
+      pinta(pc.rolaFicha, move(0, -quadro([[7.3, 0], [8.3, m.f1], [10.3, m.f1], [11.1, m.f2]], t)));
+      pinta(extra.trilhaFicha, null, naFicha);
+      pinta(extra.trilhaCasa, null, 1 - naFicha);
+      pinta(extra.galeria, null, favoritos);
+      pinta(extra.abaFav, null, favoritos);
+      pinta(extra.abaTodos, null, 1 - favoritos);
+      const p = caminho(m.cursor, t);
+      const camera = m.folga > 4 ? -m.folga * macio(limita((p.x - m.visto * 0.6) / (m.folga * 0.95))) : 0;
+      pinta(pc.raiz, move(camera, 0));
+      const aperto = m.cliques.reduce((s, c) => s + liga(t, c - 0.1, c + 0.02, 0.1), 0);
+      pinta(pc.cursor, `${move(p.x, p.y)} scale(${(1 - aperto * 0.14).toFixed(3)})`, 1 - veu);
+      const clique = m.cliques.find((c) => t >= c && t < c + 0.5);
+      const fc = clique ? (t - clique) / 0.5 : 0;
+      pinta(pc.onda, clique ? `${move(p.x, p.y)} scale(${(0.3 + fc * 0.8).toFixed(3)})` : null, clique ? (1 - fc).toFixed(3) : 0);
+      // realce da linha sob o cursor
+      let linha = -1;
+      if (naFicha < 0.5 && t > 2.7 && t < 13) {
+        const y = p.y - m.topo + rolagem;
+        linha = m.linhas.findIndex((l) => y >= l && y < l + m.alto);
+      }
+      pinta(pc.realce, linha >= 0 ? move(0, m.linhas[linha] - m.baseY) : null, linha >= 0 ? 1 : 0);
+      pinta(pc.copia, null, liga(t, 7.9, 10.6));
+      pinta(pc.copiado, null, liga(t, 9.45, 12, 0.12));
+      pinta(extra.marca, null, macio(limita((t - 11.62) / 0.14)));
+      pinta(pc.veu, null, veu);
+      // celular
+      const c = m.c;
+      const naFichaC = liga(t, 8.25, 15.6, 0.36);
+      pinta(cel.casa, null, 1);
+      pinta(cel.rolaCasa, move(0, -quadro(c.casa, t)));
+      pinta(cel.ficha, move((1 - naFichaC) * c.w, 0), 1);
+      pinta(cel.rolaFicha, move(0, -quadro(c.ficha, t)));
+      pinta(cel.copiado, null, liga(t, 12.3, 14.6, 0.12));
+      pinta(cel.veu, null, veu);
+      let dedo = { x: c.w * 0.7, y: c.y + c.h * 0.7 };
+      let forte = 0;
+      c.dedos.forEach(([a, b]) => {
+        if (t < a - 0.25 || t > b + 0.3) return;
+        dedo = { x: c.w * 0.68, y: c.y + c.h * (0.76 - 0.42 * macio(limita((t - a) / (b - a)))) };
+        forte = liga(t, a - 0.25, b, 0.2);
+      });
+      let tam = 1;
+      c.toques.forEach(([a, alvo]) => {
+        if (t < a - 0.4 || t > a + 0.5) return;
+        dedo = alvo;
+        forte = liga(t, a - 0.4, a + 0.2, 0.25);
+        tam = 1.15 - 0.3 * liga(t, a - 0.1, a + 0.1, 0.1);
+      });
+      pinta(cel.toque, `${move(dedo.x, dedo.y)} scale(${tam.toFixed(3)})`, forte.toFixed(3));
+      // giz: cada anotação é escrita na sua hora
+      const horas = m.estreito ? [[3, 8.6], [9.35, 17]] : [[3, 17], [9.35, 17]];
+      extra.gizes.forEach((g, i) => {
+        const [a, b] = horas[i] || [8.3, 17];
+        const f = quadro([[a, 0], [a + 0.8, 1]], t);
+        pinta(g, `translate3d(${((f - 1) * 100).toFixed(2)}%,0,0)`, f > 0 ? 1 - macio(limita((t - b) / 0.35)) : 0);
+        pinta(g.firstElementChild, `translate3d(${((1 - f) * 100).toFixed(2)}%,0,0)`);
+      });
+    };
+    let tempo = 0.5, visivel = false, parada = false, pedido = 0, ultimo = 0;
+    const anda = (agora) => {
+      if (ultimo) tempo = (tempo + Math.min(0.1, (agora - ultimo) / 1000)) % CICLO;
+      ultimo = agora;
+      desenha(tempo);
+      pedido = requestAnimationFrame(anda);
+    };
+    const ajusta = () => {
+      const rodar = visivel && !parada;
+      if (rodar && !pedido) { ultimo = 0; pedido = requestAnimationFrame(anda); }
+      if (!rodar && pedido) { cancelAnimationFrame(pedido); pedido = 0; }
+    };
+    const refaz = () => { medir(); m.baseY = caixaDe(pc.realce.parentElement, pc.rolaCasa).y; desenha(tempo); };
+    demo.classList.add("viva");
+    refaz();
+    new ResizeObserver(refaz).observe(demo);
+    if (document.fonts) document.fonts.ready.then(refaz);
+    new IntersectionObserver(([i]) => { visivel = i.isIntersecting; ajusta(); }, { threshold: 0.15 }).observe(demo);
+    const pausa = $("#pausa");
+    pausa.hidden = false;
+    pausa.addEventListener("click", () => {
+      parada = !parada;
+      pausa.toggleAttribute("data-parada", parada);
+      pausa.lastElementChild.textContent = parada ? "Continuar demonstração" : "Pausar demonstração";
+      ajusta();
+    });
+    // para conferir um instante da cena: demo.irPara(9.5)
+    demo.irPara = (t) => { parada = true; ajusta(); tempo = t; desenha(t); };
+  }
 
   // O pulo: a foto cai, a linha d'água ondula, gotas saltam e bolhas sobem.
   // Roda uma vez ao abrir e de novo a cada toque na água. Depois, tudo para.
