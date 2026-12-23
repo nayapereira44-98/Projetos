@@ -9,14 +9,15 @@ Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/pool
 - No topo, a foto cai na água, a linha d'água ondula e as gotas somem em cerca de 1,5 segundo. Tocar na água solta mais respingos. Quem pede menos movimento no aparelho vê tudo parado.
 - A seção "É isto que você abre." mostra o template do Notion em uso, no computador e no celular, em um ciclo de 18 segundos. Não é vídeo: a tela foi recriada dentro da página, com o conteúdo do template. Só anda quando aparece na tela, tem botão de pausa e, para quem pede menos movimento, vira um quadro parado.
 - Dois vídeos sem som: a água atrás da demonstração e o mergulho no fechamento. Só carregam perto da tela, param fora dela e têm botão de pausa. Com economia de dados, movimento reduzido ou falha, fica a foto.
-- Os seis arcos escolhem a área e mostram os 5 agentes dela. O botão "Todos" mostra os 30.
+- Os seis arcos escolhem a área e mostram os 5 agentes dela. O botão "Ver os 30" mostra todos.
+- A instrução do Professor Particular e a ficha de exemplo ficam recolhidas atrás de um toque. Se o aparelho não deixar copiar, a página abre a instrução e já seleciona o texto.
 - Tem versão clara e escura, conforme o aparelho.
 
 ## Como configurar
 
 Abra o `index.html` e procure por `CONFIGURAÇÃO`. Escreva entre as aspas:
 
-- `PRECO`: preço de lançamento, mostrado em toda a página (hoje, R$ 67).
+- `PRECO`: preço de lançamento, mostrado em toda a página (hoje, R$ 67). Vazio: o preço some de todos os lugares.
 - `PRECO_DEPOIS`: preço que vale depois do lançamento (R$ 97). Vazio: a frase "Preço de lançamento..." some. Quando o lançamento acabar, coloque o preço novo em `PRECO` e esvazie este.
 - `LINK_PAGAMENTO`: endereço da página de pagamento na Cakto. Enquanto estiver vazio, a oferta avisa "As vendas abrem em breve."
 - `EMAIL_SUPORTE`: e-mail para dúvidas e reembolso.
