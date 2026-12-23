@@ -1,8 +1,8 @@
-# Pool de Agentes: página de venda
+# Piscina de Agentes: página de venda
 
 Página que apresenta e vende a biblioteca no Notion com 30 agentes de IA em português, em 6 áreas. Traz um agente grátis para testar. A ideia central: o que se vende é a escolha e a organização, não os agentes soltos.
 
-Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/pool-de-agentes/
+Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 
 ## Como a página se comporta
 
