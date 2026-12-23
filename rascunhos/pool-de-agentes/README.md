@@ -21,15 +21,16 @@ Abra o `index.html` e procure por `CONFIGURAÇÃO`. Escreva entre as aspas:
 - `PRECO_DEPOIS`: preço que vale depois do lançamento (R$ 97). Vazio: a frase "Preço de lançamento..." some. Quando o lançamento acabar, coloque o preço novo em `PRECO` e esvazie este.
 - `LINK_PAGAMENTO`: endereço da página de pagamento na Cakto. Enquanto estiver vazio, a oferta avisa "As vendas abrem em breve."
 - `EMAIL_SUPORTE`: e-mail para dúvidas e reembolso.
-- `LINK_PRIVACIDADE` e `LINK_TERMOS`: política de privacidade e termos de uso.
+- `LINK_PRIVACIDADE` e `LINK_TERMOS`: política de privacidade e termos de uso (`privacidade.html` e `termos.html`, com o visual em `texto.css`).
 
 E-mail, política e termos só aparecem no rodapé quando preenchidos.
 
 ## Antes de vender
 
 1. Preencher a configuração e fazer uma compra de teste na Cakto, conferindo se o e-mail com o acesso chega.
-2. Apagar a linha com `noindex` no começo do arquivo, para o Google encontrar a página.
-3. Não colocar aqui o texto dos agentes pagos: este repositório é público. Só o Professor Particular é aberto.
+2. Trocar `[e-mail de atendimento a definir]` em `privacidade.html` e `termos.html`.
+3. Apagar a linha com `noindex` no começo dos três arquivos `.html`, para o Google encontrar a página.
+4. Não colocar aqui o texto dos agentes pagos: este repositório é público. Só o Professor Particular é aberto.
 
 ## Serviços e créditos
 
