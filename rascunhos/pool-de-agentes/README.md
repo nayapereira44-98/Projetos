@@ -1,8 +1,14 @@
 # Pool de Agentes: página de venda
 
-Página que apresenta e vende a biblioteca no Notion com 30 agentes de IA em português, em 6 áreas. Traz um agente grátis para testar.
+Página que apresenta e vende a biblioteca no Notion com 30 agentes de IA em português, em 6 áreas. Traz um agente grátis para testar. A ideia central: o que se vende é a escolha e a organização, não os agentes soltos.
 
 Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/
+
+## Como a página se comporta
+
+- No topo, a foto cai na água, a linha d'água ondula e as gotas somem em cerca de 1,5 segundo. Tocar na água solta mais respingos. Quem pede menos movimento no aparelho vê tudo parado.
+- Os seis arcos escolhem a área e mostram os 5 agentes dela. O botão "Todos" mostra os 30.
+- Tem versão clara e escura, conforme o aparelho.
 
 ## Como configurar
 
@@ -24,5 +30,17 @@ E-mail, política e termos só aparecem no rodapé quando preenchidos.
 ## Serviços e créditos
 
 - Sem servidor, sem cadastro e sem coleta de dados pela página. Custo de publicação: zero (GitHub Pages).
-- Fontes Bagel Fat One e Atkinson Hyperlegible, do Google Fonts (licença aberta OFL).
-- Desenhos feitos para esta página.
+- Fonte Manrope, do Google Fonts (licença aberta OFL).
+
+### Fotos (pasta `img/`)
+
+Todas foram só cortadas, reduzidas e ajustadas na cor geral. No topo para computador, a água das laterais foi alongada e desfocada para preencher telas largas; a pessoa não foi alterada. As nuvens foram recortadas do céu da foto.
+
+| Arquivo | O que é | Origem | Licença |
+|---|---|---|---|
+| `topo-*`, `compartilhar.jpg` | Pessoa caindo na piscina | [PxHere 1331001](https://pxhere.com/en/photo/1331001) | CC0 |
+| `pilula` | Água azul | [PxHere 1130496](https://pxhere.com/en/photo/1130496) | CC0 |
+| `nuvens`, `arco-marketing` | Céu | [PxHere 1248502](https://pxhere.com/en/photo/1248502) | CC0 |
+| `profundidade`, `piscina-*`, `pes-*`, `nadando-*`, demais `arco-*` | Piscina, pés, nado, borda, água e boia | [Burst, da Shopify](https://www.shopify.com/stock-photos) | Licença Burst: uso comercial livre, sem crédito obrigatório |
+
+Se o título do topo mudar, a imagem `compartilhar.jpg` (a que aparece no WhatsApp) precisa ser refeita.

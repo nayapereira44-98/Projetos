@@ -3,262 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pool de Agentes: 30 agentes de IA prontos para copiar e usar</title>
-<meta name="claude:search" content="Página de venda do Pool de Agentes, uma biblioteca no Notion com 30 agentes de IA em português para negócio, marketing, carreira, estudos, concurso e vida pessoal. Mostra a lista completa por área, um agente grátis para testar, o que vem em cada ficha, o preço e as dúvidas mais comuns.">
-<meta name="description" content="30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal. Funciona no ChatGPT, no Claude e no Gemini.">
+<title>Pool de Agentes: 30 agentes de IA reunidos e organizados</title>
+<meta name="claude:search" content="Página de venda do Pool de Agentes, uma biblioteca no Notion com 30 agentes de IA em português para negócio, marketing, carreira, estudos, concurso e vida pessoal. Explica o trabalho de escolha e organização por trás dos agentes, mostra a lista por área, um agente grátis para testar, o que vem em cada ficha, o preço e as dúvidas mais comuns.">
+<meta name="description" content="30 agentes de IA reunidos, organizados e explicados num lugar só, para o negócio, os estudos, o concurso e a vida pessoal. Funciona no ChatGPT, no Claude e no Gemini.">
 <!-- Rascunho: esta linha esconde a página do Google. Tirar quando for publicar de verdade. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Pool de Agentes">
-<meta property="og:title" content="Pool de Agentes: 30 agentes de IA prontos para copiar e usar">
-<meta property="og:description" content="Escolha o agente pela tarefa, copie a instrução e cole na sua IA. Para o negócio, os estudos, o concurso e a vida pessoal.">
+<meta property="og:title" content="Pode pular. A parte difícil já foi pensada.">
+<meta property="og:description" content="30 agentes de IA reunidos, organizados e explicados num lugar só, para o negócio, os estudos, o concurso e a vida pessoal.">
 <meta property="og:url" content="https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/">
-<meta name="theme-color" content="#FFC928" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B2028" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231FB4C0'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23E8461C' stroke-width='6' stroke-dasharray='6.68 6.68'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pessoa acabando de cair na piscina, cercada de bolhas, com o título Pode pular. A parte difícil já foi pensada.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A68A8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1C33" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F77B6'/%3E%3Cpath d='M5 14q5.5-5 11 0t11 0M5 21q5.5-5 11 0t11 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/topo-800.webp" type="image/webp" media="(max-width:699px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/topo-1930.webp" type="image/webp" media="(min-width:700px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
-  --titulo:"Bagel Fat One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
-  --corpo:"Atkinson Hyperlegible",Verdana,sans-serif;
+  --letra:"Manrope","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
-  --deck:#FFC928; --deck-tinta:#062F3D; --deck-titulo:#062F3D; --furo:#FFC928;
-  --fundo:#07394A; --fundo-tinta:#E9FAF4; --fundo-linha:#1F5B6C; --sol:#FFC928;
-  --boia:#FF7350; --boia-tinta:#062F3D; --teste-botao:#062F3D; --teste-hover:#0B4A5F; --teste-tinta:#FFFFFF;
-  --azulejo:#F3FAF0; --rejunte:#D9EADF; --tinta:#062F3D;
-  --papel:#FFFFFF; --papel-linha:#C5DAD5; --papel-suave:#E4F5EF;
-  --botao:#C5330D; --botao-hover:#A62908; --botao-tinta:#FFFFFF;
-  --p1:#8FE3DC; --p1-tinta:#062F3D; --p2:#38BFC9; --p2-tinta:#062F3D; --p3:#0A6076; --p3-tinta:#FFFFFF;
-  --agua-a:#4FD6D6; --agua-b:#1BAFBF; --agua-c:#0A88A3; --luz:.42; --luz2:.2; --lampada:0;
-  --borda-a:#0B5C78; --borda-b:#F3FAF0; --letra:#FFFFFF; --letra-contorno:#07526A; --bloco:#F3FAF0;
+  --base:#FFFFFF; --tinta:#0D1B2A; --texto:#46566A; --clara:#7089A6; --linha:#DCE5EE; --suave:#EEF5FB;
+  --botao:#0D1B2A; --botao-hover:#24405E; --botao-tinta:#FFFFFF;
+  --ceu-a:#1A68A8; --ceu-b:#1F77B6; --ceu-c:#8FD0EC; --nuvem:.85; --foto:none;
+  --topo-botao:#0D1B2A; --topo-botao-hover:#1D3550; --topo-tinta:#FFFFFF;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  
   color-scheme:dark;
-  --deck:#0B2028; --deck-tinta:#F1F3E4; --deck-titulo:#FFD042; --furo:#315C68;
-  --fundo:#051720; --fundo-tinta:#E3F3EE; --fundo-linha:#1C4452; --sol:#FFD042;
-  --boia:#54200F; --boia-tinta:#FFE9DF; --teste-botao:#FFD042; --teste-hover:#FFE08A; --teste-tinta:#1F0B04;
-  --azulejo:#0F2A34; --rejunte:#17363F; --tinta:#EAF5F0;
-  --papel:#163A46; --papel-linha:#315C68; --papel-suave:#0D2932;
-  --botao:#FF7E5C; --botao-hover:#FF9A7E; --botao-tinta:#1F0B04;
-  --p1:#1B7480; --p1-tinta:#FFFFFF; --p2:#11576A; --p2-tinta:#FFFFFF; --p3:#0A3A49; --p3-tinta:#FFFFFF;
-  --agua-a:#17A0A8; --agua-b:#0B6E84; --agua-c:#073F57; --luz:.2; --luz2:.13; --lampada:.75;
-  --borda-a:#0C4258; --borda-b:#8FB9B6; --letra:#FFFFFF; --letra-contorno:#063A4C; --bloco:#8FE3DC;
+  --base:#071425; --tinta:#EEF5FC; --texto:#B2C3D6; --clara:#7C9CC0; --linha:#21364F; --suave:#0E2138;
+  --botao:#EEF5FC; --botao-hover:#C9DFF4; --botao-tinta:#071425;
+  --ceu-a:#071425; --ceu-b:#0E2C50; --ceu-c:#2A6496; --nuvem:.22; --foto:brightness(.8);
+  --topo-botao:#EEF5FC; --topo-botao-hover:#C9DFF4; --topo-tinta:#071425;
+  
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --deck:#0B2028; --deck-tinta:#F1F3E4; --deck-titulo:#FFD042; --furo:#315C68;
-  --fundo:#051720; --fundo-tinta:#E3F3EE; --fundo-linha:#1C4452; --sol:#FFD042;
-  --boia:#54200F; --boia-tinta:#FFE9DF; --teste-botao:#FFD042; --teste-hover:#FFE08A; --teste-tinta:#1F0B04;
-  --azulejo:#0F2A34; --rejunte:#17363F; --tinta:#EAF5F0;
-  --papel:#163A46; --papel-linha:#315C68; --papel-suave:#0D2932;
-  --botao:#FF7E5C; --botao-hover:#FF9A7E; --botao-tinta:#1F0B04;
-  --p1:#1B7480; --p1-tinta:#FFFFFF; --p2:#11576A; --p2-tinta:#FFFFFF; --p3:#0A3A49; --p3-tinta:#FFFFFF;
-  --agua-a:#17A0A8; --agua-b:#0B6E84; --agua-c:#073F57; --luz:.2; --luz2:.13; --lampada:.75;
-  --borda-a:#0C4258; --borda-b:#8FB9B6; --letra:#FFFFFF; --letra-contorno:#063A4C; --bloco:#8FE3DC;
+  --base:#071425; --tinta:#EEF5FC; --texto:#B2C3D6; --clara:#7C9CC0; --linha:#21364F; --suave:#0E2138;
+  --botao:#EEF5FC; --botao-hover:#C9DFF4; --botao-tinta:#071425;
+  --ceu-a:#071425; --ceu-b:#0E2C50; --ceu-c:#2A6496; --nuvem:.22; --foto:brightness(.8);
+  --topo-botao:#EEF5FC; --topo-botao-hover:#C9DFF4; --topo-tinta:#071425;
 }
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--deck);color:var(--tinta);font:400 1.0625rem/1.55 var(--corpo)}
+body{margin:0;background:var(--base);color:var(--texto);font:400 1.0625rem/1.65 var(--letra)}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--titulo);font-weight:400;text-wrap:balance;line-height:1.05}
-h2{font-size:clamp(2rem,1.45rem + 2.5vw,3.25rem)}
+img{display:block;max-width:100%}
+h1,h2,h3,.grande{font-weight:300;color:var(--tinta);text-wrap:balance;letter-spacing:-.035em;word-spacing:.04em;line-height:1.12}
+h2{font-size:clamp(2.25rem,1.55rem + 3vw,3.75rem)}
+h2 .clara{display:block;color:var(--clara)}
+h3{font-size:1.5rem;letter-spacing:-.025em;line-height:1.25}
 p{text-wrap:pretty}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--foco,var(--tinta));outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--foco,var(--tinta));outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pular{position:absolute;left:16px;top:-80px;z-index:9;background:var(--papel);color:var(--tinta);padding:12px 16px;border-radius:8px}
+.pular{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;color:#0D1B2A;padding:12px 16px;border-radius:12px}
 .pular:focus{top:8px}
-.caixa{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
-.bloco{padding:64px 0}
-.abre{max-width:38rem;margin-bottom:32px}
-.abre p{margin-top:18px;font-size:1.125rem}
+.caixa{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.bloco{padding:88px 0}
+.abre{max-width:46rem;margin:0 auto 44px;text-align:center}
+.abre.larga{max-width:62rem}
+.abre p{margin:20px auto 0;max-width:38rem;font-size:1.125rem}
+.foto-r{border-radius:28px;overflow:hidden}
+.foto-r img{width:100%;height:100%;object-fit:cover}
 
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:2px solid transparent;border-radius:999px;
-  background:var(--botao);color:var(--botao-tinta);font:700 1.0625rem/1.2 var(--corpo);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .15s,transform .15s}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:999px;
+  background:var(--botao);color:var(--botao-tinta);font:500 1.0625rem/1.2 var(--letra);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s}
 .botao:hover{background:var(--botao-hover)}
-.botao:active{transform:translateY(2px)}
-.botao.vazado{background:transparent;border-color:currentColor;color:inherit}
-.botao.vazado:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
-.botao.pequeno{min-height:44px;padding:8px 18px;font-size:1rem}
+.botao:focus-visible{border-radius:999px}
+.botao.pequeno{min-height:44px;padding:8px 20px;font-size:1rem}
 
-/* topo e abertura */
-.deck{background:var(--deck);color:var(--deck-tinta);--foco:var(--deck-tinta)}
-.topo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px;padding-top:12px}
-.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:400 1.25rem/1 var(--titulo);text-decoration:none}
-.marca svg{width:30px;height:30px;flex:none}
-.topo nav{grid-column:1/-1;display:flex;gap:24px}
-.topo nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
-.topo nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.abertura{padding:16px 0 0}
-.abertura .texto{padding:0 16px}
-h1{font-size:clamp(2.55rem,1.7rem + 3.6vw,4.4rem);line-height:.98;color:var(--deck-titulo)}
-.abertura .sub{margin-top:16px;font-size:1.125rem;max-width:33rem}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.nota{margin-top:14px;font-size:1rem}
-.piscina{margin:28px 0 0 16px;padding-bottom:36px}
-.piscina svg{display:block;width:100%;height:auto}
-.raia-link{cursor:pointer}
-.raia-link .alvo{fill:transparent}
-.raia-link:hover .alvo{fill:rgba(255,255,255,.16)}
-.raia-link:focus-visible{outline:none}
-.raia-link:focus-visible .alvo{stroke:var(--sol);stroke-width:6}
-.raia-nome{font:400 39px/1 var(--titulo);fill:var(--letra);stroke:var(--letra-contorno);stroke-width:7;paint-order:stroke;stroke-linejoin:round}
-.raia-num{font:400 27px/1 var(--titulo);fill:var(--fundo)}
-.ag-a{stop-color:var(--agua-a)}.ag-b{stop-color:var(--agua-b)}.ag-c{stop-color:var(--agua-c)}
-.onda{opacity:var(--luz)}
-.onda.b{opacity:var(--luz2)}
+/* topo: ceu, linha d'agua e o pulo */
+.heroi{position:relative;isolation:isolate;overflow:hidden;color:#fff;--foco:#fff;--alt:102vw}
+.ceu{position:absolute;inset:0 0 auto;height:calc(100% - var(--alt) + 40px);z-index:-3;background:linear-gradient(var(--ceu-a),var(--ceu-b) 62%,var(--ceu-b) calc(100% - 88px),var(--ceu-c))}
+.nuvens{position:absolute;inset:auto 0 0;height:72px;opacity:var(--nuvem)}
+.nuvens::before,.nuvens::after{content:"";position:absolute;bottom:0;right:50%;height:100%;aspect-ratio:1000/320;background:url(img/nuvens.webp) center/100% 100% no-repeat}
+.nuvens::after{right:auto;left:50%;transform:scaleX(-1)}
+.heroi .botao{background:var(--topo-botao);color:var(--topo-tinta)}
+.heroi .botao:hover{background:var(--topo-botao-hover)}
+.heroi .botao.vidro{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.heroi .botao.vidro:hover{background:rgba(255,255,255,.24)}
+.barra{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding-top:14px}
+.marca{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;font-size:1.1875rem;font-weight:500;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.barra nav{display:flex;gap:4px 28px}
+.barra nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.barra nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.abre-menu{display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer}
+.abre-menu svg{width:26px;height:26px}
+.heroi .texto{position:relative;z-index:2;text-align:center;padding-top:26px;padding-bottom:44px}
+h1{color:#fff;font-size:clamp(2.7rem,1.75rem + 3.7vw,4.9rem);line-height:1.08;letter-spacing:-.04em;word-spacing:.05em}
+h1 span{display:block}
+.sub{max-width:36rem;margin:18px auto 0;font-size:1.0625rem;line-height:1.5}
+.acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.nota{margin-top:14px;font-size:.9375rem;line-height:1.45}
+.agua{position:relative;height:var(--alt);--onda:polygon(0.00% 16.1px,2.08% 17.4px,4.17% 18.1px,6.25% 18.2px,8.33% 17.7px,10.42% 17.0px,12.50% 16.3px,14.58% 15.7px,16.67% 15.4px,18.75% 15.5px,20.83% 15.8px,22.92% 16.3px,25.00% 16.7px,27.08% 16.7px,29.17% 16.2px,31.25% 15.2px,33.33% 13.7px,35.42% 11.9px,37.50% 10.2px,39.58% 8.7px,41.67% 7.7px,43.75% 7.5px,45.83% 8.1px,47.92% 9.3px,50.00% 11.0px,52.08% 12.9px,54.17% 14.7px,56.25% 16.1px,58.33% 16.9px,60.42% 17.2px,62.50% 17.0px,64.58% 16.6px,66.67% 16.0px,68.75% 15.6px,70.83% 15.5px,72.92% 15.7px,75.00% 16.3px,77.08% 16.9px,79.17% 17.5px,81.25% 17.7px,83.33% 17.4px,85.42% 16.6px,87.50% 15.1px,89.58% 13.3px,91.67% 11.3px,93.75% 9.5px,95.83% 8.2px,97.92% 7.6px,100.00% 7.7px,100% 100%,0 100%)}
+.agua>*{position:absolute;inset:0;clip-path:var(--onda)}
+.agua .fio{top:-3px;background:linear-gradient(90deg,#CDEBFA,#fff 35%,#fff 65%,#CDEBFA);height:80px;opacity:.9}
+.agua .chao{background:var(--base)}
+.agua .dentro{background:linear-gradient(#D5EDF7,#5DB9DC 12%,#1E86B4 55%,#3FB3CC);
+  -webkit-mask:linear-gradient(#000 62%,transparent 97%);mask:linear-gradient(#000 62%,transparent 97%);filter:var(--foto)}
+.dentro img{width:100%;height:100%;margin-top:6px;max-width:none;object-fit:cover;object-position:50% 0}
+#gotas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
-  .onda{animation:mare 16s ease-in-out infinite alternate}
-  .onda.b{animation:mare2 23s ease-in-out infinite alternate}
-  .boiando{animation:boiar 7s ease-in-out infinite alternate}
-  .nadando{animation:nadar 14s ease-in-out infinite alternate}
+  .js .dentro img.espera{opacity:0}
+  .dentro img.caiu{animation:cair 1.25s cubic-bezier(.2,1.25,.38,1) both}
+  @keyframes cair{from{transform:translateY(-24%) scale(1.05);opacity:.35}35%{opacity:1}to{transform:none;opacity:1}}
 }
-.parada *{animation-play-state:paused!important}
-@keyframes mare{to{transform:translate(-46px,-28px)}}
-@keyframes mare2{to{transform:translate(52px,-34px)}}
-@keyframes boiar{from{transform:translate(-5px,2px) rotate(-8deg)}to{transform:translate(8px,-3px) rotate(14deg)}}
-@keyframes nadar{from{transform:translateX(-14px)}to{transform:translateX(22px)}}
 
-/* areas */
-.fundo{background:var(--fundo);color:var(--fundo-tinta);--foco:var(--sol)}
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-html:not(.js) .filtros,html:not(.js) .contagem{display:none}
-.filtros button{min-height:44px;padding:8px 16px;border:2px solid #5E9BAA;border-radius:999px;background:transparent;color:inherit;font:700 1rem/1.2 var(--corpo);cursor:pointer}
-.filtros button:hover{border-color:var(--fundo-tinta)}
-.filtros button[aria-pressed="true"]{background:var(--sol);border-color:var(--sol);color:#062F3D}
-.contagem{margin-bottom:28px}
-.area{scroll-margin-top:16px;padding:30px 0 34px;position:relative}
-.area::before{content:"";position:absolute;inset:0 0 auto;height:8px;border-radius:4px;
-  background:repeating-linear-gradient(90deg,#F2562F 0 13px,transparent 13px 16px,#F2562F 16px 29px,transparent 29px 32px,#F3FAF0 32px 45px,transparent 45px 48px,#F3FAF0 48px 61px,transparent 61px 64px)}
-.area h3{display:flex;align-items:center;gap:12px;font-size:1.75rem;margin-bottom:10px}
-.area h3 span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--sol);color:#062F3D;font-size:1.4rem}
-.area li{padding:11px 0;border-top:1px solid var(--fundo-linha)}
+/* pilula no meio da frase */
+.pensar{padding-top:56px}
+.pilula{display:inline-block;width:2.5em;height:.86em;border-radius:999px;overflow:hidden;vertical-align:-.1em;margin:0 .06em}
+.pilula img{width:100%;height:100%;object-fit:cover}
+
+/* o que ja vem pensado */
+.pensado-grade{display:grid;gap:36px}
+.pensado .foto-r{aspect-ratio:4/3}
+.pensado .foto-r img{object-position:50% 60%}
+.pensado h2{margin-bottom:20px}
+.pensado li{padding:26px 0;border-top:1px solid var(--linha)}
+.pensado li:first-child{border-top:0}
+.pensado li p{margin-top:8px;max-width:32rem}
+.pensado h3{font-size:clamp(1.5rem,1.3rem + .8vw,1.9rem)}
+
+/* faixa */
+.faixa{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(150vw,620px);color:#fff}
+.faixa picture,.fim picture{position:absolute;inset:0;z-index:-1}
+.faixa picture img,.fim picture img{width:100%;height:100%;object-fit:cover}
+.faixa picture::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(0,56,96,.66) 66%,rgba(0,46,84,.84))}
+.faixa .grande span{display:block}
+.faixa .grande{color:#fff;max-width:19em;padding-bottom:44px;font-size:clamp(2.1rem,1.4rem + 2.9vw,3.75rem);text-wrap:pretty}
+
+/* areas: arcos que filtram a lista */
+.js .sem-js,html:not(.js) .arcos,html:not(.js) .controle{display:none}
+.arcos{display:flex;align-items:flex-end;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 20px 14px;scrollbar-width:none}
+.arcos::-webkit-scrollbar{display:none}
+.arco{flex:none;width:148px;scroll-snap-align:center;padding:0;border:0;background:none;color:var(--texto);font:500 1rem/1.3 var(--letra);cursor:pointer;text-align:center}
+.arco .foto{display:block;height:230px;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 0 0 0 var(--tinta);transition:box-shadow .2s}
+.arco.g .foto{height:262px}.arco.x .foto{height:300px}
+.arco.x{width:164px}
+.arco img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.arco:hover img{transform:scale(1.04)}
+.arco .rotulo{display:flex;align-items:center;justify-content:center;height:48px;margin-top:10px;padding:4px 8px;border-radius:999px;line-height:1.2}
+.arco[aria-pressed="true"] .foto{box-shadow:0 0 0 3px var(--base),0 0 0 5px var(--tinta)}
+.arco[aria-pressed="true"] .rotulo{background:var(--botao);color:var(--botao-tinta)}
+.arco:focus-visible{outline-offset:4px;border-radius:80px 80px 24px 24px}
+.controle{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:860px;margin:28px auto 0}
+.todos{min-height:44px;padding:8px 22px;border:1.5px solid var(--clara);border-radius:999px;background:none;color:var(--tinta);font:500 1rem/1.2 var(--letra);cursor:pointer;flex:none}
+.todos:hover{background:var(--suave)}
+.todos[aria-pressed="true"]{background:var(--botao);border-color:var(--botao);color:var(--botao-tinta)}
+.area{max-width:860px;margin:0 auto;padding-top:28px;scroll-margin-top:16px}
+.area h3{font-size:1.75rem;margin-bottom:8px}
+.area li{padding:16px 0;border-top:1px solid var(--linha)}
 .area li:first-child{border-top:0}
-.area li strong{display:block;font-size:1.125rem;line-height:1.35}
+.area strong{display:block;font-weight:500;font-size:1.125rem;line-height:1.4;color:var(--tinta)}
 
 /* teste */
-.teste{background:var(--boia);color:var(--boia-tinta);--foco:var(--boia-tinta);--botao:var(--teste-botao);--botao-hover:var(--teste-hover);--botao-tinta:var(--teste-tinta)}
-.teste-grade{display:grid;gap:24px}
-.passo-t{font-weight:700;margin-bottom:8px}
+.teste-topo{display:grid;gap:28px;margin-bottom:40px}
+.teste-topo p{margin-top:18px;font-size:1.125rem;max-width:30rem}
+.teste-topo .foto-r{aspect-ratio:5/4}
+@media (max-width:899px){.foto-r.em-pe{aspect-ratio:10/13;max-width:420px}}
+.teste-grade{display:grid;gap:32px}
+.passo-t{font-weight:500;color:var(--tinta);margin-bottom:10px}
 .passo-t+.botao{width:100%}
-.recado{min-height:1.55em;margin:8px 0 16px;font-weight:700}
-.ias{display:grid;gap:8px}
-.ias a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 18px;border:2px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none}
-.ias a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
-.ias svg{width:18px;height:18px;flex:none}
-.folha{background:var(--papel);color:var(--tinta);border-radius:20px;padding:22px 20px;--foco:var(--tinta)}
-.folha h3{font-size:1.6rem}
-.folha .de{margin:4px 0 16px}
+.recado{min-height:1.65em;margin:8px 0 14px;color:var(--tinta)}
+.ias a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 4px;border-top:1px solid var(--linha);color:var(--tinta);font-weight:500;text-decoration:none}
+.ias a:hover{color:var(--clara)}
+.ias svg{width:20px;height:20px;flex:none}
+.folha{background:var(--suave);border-radius:28px;padding:28px 22px}
+.folha .de{margin:4px 0 20px}
+.aviso{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--linha);color:var(--tinta);font-weight:500}
 #plano-b{scroll-margin-top:24px}
-.amostra{white-space:pre-wrap;overflow-wrap:break-word;border-top:2px dashed var(--papel-linha);padding-top:16px;font-size:1rem}
+.amostra{white-space:pre-wrap;overflow-wrap:break-word;font-size:1rem;color:var(--tinta)}
+.amostra:focus{outline:none}
 
-/* passos: a escada que entra na agua */
-.azulejo{background-color:var(--azulejo);color:var(--tinta);
-  background-image:linear-gradient(var(--rejunte) 2px,transparent 2px),linear-gradient(90deg,var(--rejunte) 2px,transparent 2px);background-size:44px 44px}
-.bloco.como{padding-bottom:0}
-.escada li{padding:28px 16px 32px}
-.escada .n{font:400 4rem/1 var(--titulo);display:block;margin-bottom:8px}
-.escada h3{font-size:1.6rem;line-height:1.1}
-.escada p{margin-top:8px;max-width:24rem}
-.escada li:nth-child(1){background:var(--p1);color:var(--p1-tinta)}
-.escada li:nth-child(2){background:var(--p2);color:var(--p2-tinta)}
-.escada li:nth-child(3){background:var(--p3);color:var(--p3-tinta)}
+/* passos */
+.escada{display:grid;gap:36px}
+.escada .n{display:block;font-weight:300;font-size:4.5rem;line-height:1;letter-spacing:-.05em;color:var(--clara);margin-bottom:14px}
+.escada p{margin-top:8px;max-width:22rem}
 
 /* ficha */
-.ficha{background:var(--papel);color:var(--tinta);border-radius:22px;overflow:hidden;border:3px solid var(--fundo)}
-.ficha-topo{background:var(--fundo);color:var(--fundo-tinta);padding:14px 20px 20px}
-.furo{display:block;width:64px;height:14px;margin:0 auto 16px;border-radius:9px;background:var(--furo)}
-.ficha-topo h3{font-size:1.75rem}
-.ficha-topo p{margin-top:4px}
-.ficha dl{display:grid}
-.ficha dl>div{padding:16px 20px;border-top:2px solid var(--papel-linha)}
-.ficha dl>div:first-child{border-top:0}
-.ficha dt{font:400 1.25rem/1.2 var(--titulo);margin-bottom:4px}
-.ficha .instr dd{position:relative;background:var(--papel-suave);border-radius:12px;padding:14px 16px;margin-top:8px}
-.ficha .instr dd p+p{margin-top:8px}
-.selo-copia{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700}
+.ficha{background:var(--suave);border-radius:32px;padding:30px 22px}
+.ficha-topo{padding-bottom:22px}
+.ficha-topo h3{font-size:clamp(1.75rem,1.5rem + 1vw,2.25rem)}
+.ficha dl{display:grid;gap:26px}
+.ficha dt{font-weight:500;color:var(--tinta);margin-bottom:4px}
+.ficha .instr dd{background:var(--base);border-radius:20px;padding:20px;margin-top:10px}
+.ficha .instr dd p+p{margin-top:12px}
+.selo-copia{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-weight:500;color:var(--tinta);text-underline-offset:5px}
 .selo-copia svg{width:20px;height:20px}
 
 /* oferta */
-.oferta{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,var(--agua-b),var(--agua-c));padding:88px 0;--foco:var(--tinta)}
-.oferta>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.faixa{position:absolute;left:0;right:0;height:28px;background-color:var(--borda-a);
-  background-image:conic-gradient(var(--borda-b) 25%,transparent 0 50%,var(--borda-b) 0 75%,transparent 0);background-size:28px 28px}
-.faixa.cima{top:0}.faixa.baixo{bottom:0}
-.passe{background:var(--papel);color:var(--tinta);border-radius:24px;max-width:960px;margin:0 auto;display:grid}
-.passe>div{padding:28px 22px}
-.passe .preco-lado{border-top:3px dashed var(--papel-linha)}
-.passe li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:8px 0}
-.passe ul{margin-top:18px}
-.passe li svg{width:24px;height:24px;margin-top:1px}
-.preco+p{margin-top:10px}
-.preco{font:400 clamp(4rem,3rem + 4vw,5.5rem)/1 var(--titulo);white-space:nowrap}
-.preco-lado .botao{width:100%;margin:20px 0 0}
-.aviso{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--papel-suave);font-weight:700}
+.passe{display:grid;gap:32px;max-width:960px;margin:0 auto}
+.passe li{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--linha);color:var(--tinta)}
+.passe li:first-child{border-top:0}
+.passe li svg{width:24px;height:24px;margin-top:2px;color:var(--clara)}
+.preco-lado{background:var(--suave);border-radius:32px;padding:32px 24px;text-align:center}
+.preco{font-weight:300;font-size:clamp(4rem,3.4rem + 2.4vw,5.5rem);line-height:1.05;letter-spacing:-.055em;color:var(--tinta);white-space:nowrap}
+.preco-lado .botao{width:100%;margin-top:22px}
 .garantia{margin-top:16px}
 
 /* duvidas */
-.lista-d{max-width:760px}
-.lista-d details{background:var(--papel);border:2px solid var(--papel-linha);border-radius:14px;margin-bottom:10px}
-.lista-d summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 18px;font-weight:700;font-size:1.125rem;line-height:1.3;cursor:pointer;list-style:none}
+.lista-d{max-width:820px;margin:0 auto}
+.lista-d details{border-top:1px solid var(--linha)}
+.lista-d details:first-child{border-top:0}
+.lista-d summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:14px 0;font-weight:400;font-size:1.1875rem;line-height:1.35;color:var(--tinta);cursor:pointer;list-style:none}
 .lista-d summary::-webkit-details-marker{display:none}
-.lista-d summary svg{width:20px;height:20px;flex:none;transition:transform .2s}
-.lista-d summary:focus-visible{outline-offset:-5px;border-radius:12px}
+.lista-d summary svg{width:22px;height:22px;flex:none;color:var(--clara);transition:transform .2s}
 .lista-d details[open] summary svg{transform:rotate(180deg)}
-.lista-d details p{padding:0 18px 18px}
+.lista-d details p{padding:0 40px 24px 0;max-width:42rem}
 
-.rodape{padding:36px 0 44px}
-.rodape .marca{margin-bottom:8px}
-.rodape p{max-width:44rem}
-.rodape ul{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:12px}
+/* fecho */
+.fim{position:relative;isolation:isolate;display:grid;place-content:start center;justify-items:center;gap:26px;min-height:clamp(600px,56vw,900px);padding:clamp(124px,11vw,200px) 20px 80px;text-align:center;--foco:#fff}
+.fim picture{-webkit-mask:linear-gradient(transparent,#000 17%);mask:linear-gradient(transparent,#000 17%);filter:var(--foto)}
+.fim picture::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,40,52,.6) 36%,rgba(2,40,52,.05) 60%)}
+.fim h2{color:#fff;font-size:clamp(3rem,2rem + 4vw,5.25rem)}
+.fim .botao{background:#fff;color:#0D1B2A}
+.fim .botao:hover{background:#D8EAF6}
+
+.rodape{padding:36px 0 44px;font-size:1rem}
+.rodape .marca{color:var(--tinta)}
+.rodape ul{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
 .rodape li a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 
-@media (max-width:379px){.topo{gap:0 8px}.topo .marca{font-size:1.125rem;gap:8px;white-space:nowrap}.topo .botao{padding:8px 14px}}
-@media (max-width:559px){.acoes .botao{flex:1 1 100%}}
+@media (max-width:759px){
+  .js .abre-menu{display:grid}
+  .barra .botao{padding:8px 16px}
+  .js .barra nav{display:none;position:absolute;top:66px;left:20px;right:20px;flex-direction:column;gap:0;padding:10px 22px;border-radius:24px;background:var(--base);color:var(--tinta);box-shadow:0 18px 50px rgba(6,28,54,.28);--foco:var(--tinta)}
+  .js .barra nav.aberto{display:flex}
+  .barra nav a{min-height:52px}
+  html:not(.js) .barra{flex-wrap:wrap}
+}
+@media (max-width:359px){.marca{font-size:1.0625rem}.barra{gap:2px}}
+@media (max-width:559px){.acoes .botao{width:100%;max-width:340px}}
+@media (min-width:700px){
+  .heroi{--alt:max(720px,42.3vw)}
+  .dentro img{object-position:46% 0}
+  .nuvens{height:290px}
+  .nuvens::before{right:calc(50% + 250px)}
+  .nuvens::after{left:calc(50% + 250px)}
+  .heroi .texto{padding-top:10px;padding-bottom:26px}
+  .sub{font-size:1.1875rem}
+}
 @media (min-width:560px){.passo-t+.botao{width:auto}}
 @media (min-width:900px){
   .caixa{padding:0 32px}
-  .bloco{padding:96px 0}
-  .topo>.botao{grid-column:3}
-  .topo{grid-template-columns:1fr auto auto;gap:32px;padding-top:20px}
-  .topo nav{grid-column:2;gap:28px;grid-row:1}
-  .abertura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:48px;align-items:center;padding:28px 0 56px max(32px,calc((100% - 1136px)/2))}
-  .abertura .texto{padding:0}
-  .abertura .sub{font-size:1.25rem}
-  .piscina{margin:0;padding:0}
-  .raia-nome{font-size:34px}
-  .area{display:grid;grid-template-columns:320px 1fr;gap:48px;padding:40px 0 44px}
-  .area h3{align-self:start;font-size:2rem;margin-top:4px}
-  .area li{display:grid;grid-template-columns:272px 1fr;gap:24px;align-items:baseline}
-  .teste-grade{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
-  .folha{padding:36px 40px}
-  .escada{display:grid;grid-template-columns:repeat(3,1fr)}
-  .escada li{padding:36px 32px 64px}
-  .escada li:nth-child(1){padding-left:max(32px,calc((100vw - 1136px)/2))}
-  .escada li:nth-child(2){margin-top:64px}
-  .escada li:nth-child(3){margin-top:128px}
-  .escada .n{font-size:5.5rem}
-  .escada h3{font-size:1.9rem}
-  .ficha-topo{padding:16px 32px 24px}
-  .ficha-topo h3{font-size:2.25rem}
-  .ficha dl{grid-template-columns:1fr 1.25fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto)}
-  .ficha dl>div{padding:22px 32px}
-  .ficha dl>div:nth-child(1),.ficha dl>div:nth-child(2),.ficha dl>div:nth-child(3),.ficha dl>div:nth-child(6){grid-column:1}
-  .ficha dl>div:nth-child(4){grid-column:2;grid-row:1/4;border-top:0}
-  .ficha dl>div:nth-child(5){grid-column:2;grid-row:4}
-  .ficha dl>div:nth-child(4),.ficha dl>div:nth-child(5){border-left:2px solid var(--papel-linha)}
-  .oferta{padding:128px 0}
-  .passe{grid-template-columns:1.2fr 1fr}
-  .passe>div{padding:48px}
-  .passe .preco-lado{border-top:0;border-left:3px dashed var(--papel-linha)}
-  .duvidas-grade{display:grid;grid-template-columns:320px 1fr;gap:48px}
+  .bloco{padding:128px 0}
+  .abre{margin-bottom:64px}
+  .barra{padding-top:20px;gap:32px}
+  .pensar{padding-top:48px}
+  .pensado-grade{grid-template-columns:5fr 7fr;gap:88px;align-items:center}
+  .pensado .foto-r{aspect-ratio:10/13}
+  .faixa{min-height:min(58vw,820px)}
+  .faixa .grande span{display:block}
+.faixa .grande{padding-bottom:72px}
+  .arcos{max-width:1200px;margin:0 auto;padding:8px 32px 14px;gap:16px;overflow:visible}
+  .arco,.arco.x{flex:1 1 0;width:auto;min-width:0}
+  .arco.g{flex-grow:1.14}.arco.x{flex-grow:1.36}
+  .arco .foto{height:270px}.arco.g .foto{height:340px}.arco.x .foto{height:430px}
+  .controle{margin-top:40px}
+  .area li{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:baseline}
+  .teste-topo{grid-template-columns:5fr 7fr;gap:64px;align-items:center;margin-bottom:64px}
+  .teste-topo .foto-r{aspect-ratio:16/9}
+  .teste-grade{grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+  .folha{padding:44px 48px}
+  .escada{grid-template-columns:repeat(3,1fr);gap:48px}
+  .escada li:nth-child(2){margin-top:56px}
+  .escada li:nth-child(3){margin-top:112px}
+  .escada .n{font-size:6rem}
+  .ficha{padding:52px 56px}
+  .ficha dl{grid-template-columns:1fr 1.25fr;gap:30px 64px;grid-template-rows:auto auto auto auto 1fr}
+  .ficha dl>div{grid-column:1}
+  .ficha dl>.instr{grid-column:2;grid-row:1/6}
+  .ficha .instr dd{padding:28px}
+  .passe{grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
+  .preco-lado{padding:44px 40px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -266,159 +297,157 @@ html:not(.js) .filtros,html:not(.js) .contagem{display:none}
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-<header class="deck">
-  <div class="caixa topo">
-    <a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#fff" stroke-width="9"/><circle cx="16" cy="16" r="11" fill="none" stroke="#E8461C" stroke-width="9" stroke-dasharray="8.64 8.64"/></svg>Pool de Agentes</a>
+<div class="heroi" id="inicio">
+  <div class="ceu" aria-hidden="true"><div class="nuvens"></div></div>
+  <header class="caixa barra">
+    <a class="marca" href="#inicio">Pool de Agentes</a>
+    <nav id="menu" aria-label="Principal"><a href="#areas">Áreas</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
     <a class="botao pequeno" data-compra href="#oferta">Quero acesso</a>
-    <nav aria-label="Principal"><a href="#areas">Áreas</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18M3 16h18"/></svg></button>
+  </header>
+  <section class="caixa texto" id="conteudo-topo" aria-labelledby="t-inicio">
+    <h1 id="t-inicio"><span>Pode pular. </span><span>A parte difícil já foi pensada.</span></h1>
+    <p class="sub">30 agentes de IA reunidos, organizados e explicados num lugar só, para o negócio, os estudos, o concurso e a vida pessoal.</p>
+    <div class="acoes">
+      <a class="botao" data-compra href="#oferta">Quero acesso por&nbsp;<span data-preco>R$ 37</span></a>
+      <a class="botao vidro" href="#teste">Testar um grátis</a>
+    </div>
+    <p class="nota">Pagamento único. Funciona no ChatGPT, no Claude e no Gemini.</p>
+  </section>
+  <div class="agua" id="agua">
+    <div class="fio" aria-hidden="true"></div>
+    <div class="chao" aria-hidden="true"></div>
+    <div class="dentro"><picture><source media="(max-width:699px)" srcset="img/topo-800.webp" width="800" height="816"><img id="pulo" src="img/topo-1930.webp" width="1930" height="816" alt="Pessoa acabando de cair na piscina, vista de dentro d’água: a mão aberta, um pé no alto e outro na frente, no meio de muitas bolhas." fetchpriority="high"></picture></div>
   </div>
-</header>
+  <canvas id="gotas" aria-hidden="true"></canvas>
+</div>
 
 <main id="conteudo">
-<section class="deck" id="inicio" aria-labelledby="t-inicio">
-  <div class="abertura">
-    <div class="texto">
-      <h1 id="t-inicio">Mergulhe com o agente certo para cada tarefa.</h1>
-      <p class="sub">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
-      <div class="acoes">
-        <a class="botao" data-compra href="#oferta">Quero acesso por&nbsp;<span data-preco>R$ 37</span></a>
-        <a class="botao vazado" href="#teste">Testar um grátis</a>
-      </div>
-      <p class="nota">Pagamento único. Funciona no ChatGPT, no Claude e no Gemini.</p>
+<section class="bloco pensar" aria-labelledby="t-pensar">
+  <div class="caixa"><div class="abre larga" style="margin-bottom:0">
+    <h2 id="t-pensar">Agente de IA tem <span class="pilula"><img src="img/pilula.webp" width="400" height="166" alt="" loading="lazy" decoding="async"></span> aos&nbsp;montes. <span class="clara">Falta quem organize.</span></h2>
+    <p>Numa busca rápida você acha centenas. O que a busca não traz é alguém que parou para pensar em qual serve para quê, o que ele precisa saber antes de responder e o que você deve conferir depois. É isso que você leva daqui.</p>
+  </div></div>
+</section>
+
+<section class="bloco pensado" style="padding-top:0" aria-labelledby="t-pensado">
+  <div class="caixa pensado-grade">
+    <div class="foto-r em-pe"><img src="img/profundidade.webp" width="900" height="1170" alt="Borda de piscina azul com a marcação de parte funda, “Deep end”, pintada no chão." loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="t-pensado">O que já vem pensado</h2>
+      <ul>
+        <li><h3>O que entra e o que fica de fora</h3><p>São 30, não 300. Cinco em cada área, cada um com uma tarefa só.</p></li>
+        <li><h3>O que perguntar primeiro</h3><p>Cada agente faz perguntas antes de responder, para a resposta servir para o seu caso.</p></li>
+        <li><h3>Onde desconfiar</h3><p>A IA erra. Toda ficha diz o que conferir antes de usar.</p></li>
+      </ul>
     </div>
-    <div class="piscina"><svg viewBox="0 0 760 616" role="group" aria-label="Piscina vista de cima, com uma raia para cada área">
-<defs>
-<linearGradient id="agua"><stop offset="0" class="ag-a"/><stop offset=".45" class="ag-b"/><stop offset="1" class="ag-c"/></linearGradient>
-<linearGradient id="parede" x2="0" y2="1"><stop offset="0" stop-color="#04384B" stop-opacity=".45"/><stop offset="1" stop-color="#04384B" stop-opacity="0"/></linearGradient>
-<radialGradient id="lampada"><stop offset="0" stop-color="#FFF3B8" stop-opacity=".95"/><stop offset=".25" stop-color="#BFF7E8" stop-opacity=".55"/><stop offset="1" stop-color="#7FF0E8" stop-opacity="0"/></radialGradient>
-<pattern id="caustica" width="300" height="300" patternUnits="userSpaceOnUse"><path fill="#fff" fill-rule="evenodd" d="M0 0H300V300H0ZM-47.8 6.4Q-58.7 3.5 -58.9 3.1Q-59 2.7 -43.6 -20Q-28.2 -42.6 -16 -43.2Q-3.9 -43.8 15.6 -24Q35.1 -4.3 35.3 -0.2Q35.5 3.8 -0.7 6.5Q-36.9 9.3 -47.8 6.4ZM-52.9 56.6Q-67.6 39.6 -63.4 22.3Q-59.2 5 -48.3 7.9Q-37.4 10.8 -17.2 29.5Q3 48.3 0.9 52.8Q-1.1 57.4 -19.6 65.5Q-38.1 73.5 -52.9 56.6ZM-16 126.8Q-27.7 121 -32.6 98.1Q-37.4 75.3 -18.9 67.3Q-0.4 59.2 13.5 83Q27.3 106.7 11.5 119.7Q-4.3 132.7 -16 126.8ZM-54.7 183.1Q-81.1 171.1 -78 152.7Q-74.9 134.3 -51.7 128.5Q-28.4 122.7 -16.7 128.6Q-5 134.4 -1.6 149.5Q1.7 164.5 -1.2 170.2Q-4.2 176 -16.2 185.5Q-28.2 195.1 -54.7 183.1ZM-15.9 254.8Q-28.1 255.4 -33.1 239.3Q-38 223.2 -32.9 210.1Q-27.7 197.1 -15.7 187.5Q-3.6 178 7.8 205Q19.3 232.1 7.8 243.2Q-3.8 254.2 -15.9 254.8ZM-47.8 306.4Q-58.7 303.5 -58.9 303.1Q-59 302.7 -43.6 280Q-28.2 257.4 -16 256.8Q-3.9 256.2 15.6 276Q35.1 295.7 35.3 299.8Q35.5 303.8 -0.7 306.5Q-36.9 309.3 -47.8 306.4ZM40.8 7.6Q38.3 3.4 38.1 -0.7Q37.9 -4.7 54.7 -34.2Q71.5 -63.7 72.1 -64.1Q72.7 -64.5 83.7 -63.4Q94.7 -62.3 103.6 -57.6Q112.5 -52.9 112.9 -22.8Q113.4 7.4 112.1 9.5Q110.8 11.7 77.1 11.7Q43.3 11.7 40.8 7.6ZM115.2 -22.8Q114.7 -53 144.3 -63.6Q173.8 -74.2 187.3 -47.3Q200.9 -20.5 181 -7Q161.1 6.5 138.4 6.9Q115.7 7.3 115.2 -22.8ZM189.4 -48Q175.8 -74.9 177.5 -78.5Q179.1 -82.2 219.6 -79.1Q260 -76 265 -59.9Q269.9 -43.8 254.5 -21.1Q239.1 1.5 221 -9.8Q202.9 -21.2 189.4 -48ZM252.2 6.4Q241.3 3.5 241.1 3.1Q241 2.7 256.4 -20Q271.8 -42.6 284 -43.2Q296.1 -43.8 315.6 -24Q335.1 -4.3 335.3 -0.2Q335.5 3.8 299.3 6.5Q263.1 9.3 252.2 6.4ZM-15.7 29Q-35.9 10.2 0.3 7.5Q36.5 4.8 39 8.9Q41.5 13.1 39.6 22.5Q37.6 31.9 21 39.8Q4.5 47.7 -15.7 29ZM14.5 82Q0.6 58.3 2.7 53.7Q4.7 49.1 21.3 41.2Q37.8 33.3 43.3 46.9Q48.7 60.5 40.4 82.4Q32.1 104.3 30.2 105.1Q28.3 105.8 14.5 82ZM26.6 171Q3.8 164 0.4 148.9Q-2.9 133.9 12.9 120.9Q28.7 107.9 30.6 107.2Q32.5 106.5 60.8 115.2Q89.1 123.9 78.5 143.6Q67.9 163.3 58.6 170.7Q49.3 178 26.6 171ZM45.5 232.8Q20.8 231.5 9.3 204.5Q-2.2 177.4 0.8 171.7Q3.7 165.9 26.5 172.9Q49.2 179.9 60.4 206.7Q71.5 233.4 70.9 233.7Q70.2 234.1 45.5 232.8ZM17.1 274.9Q-2.5 255.2 9.1 244.1Q20.7 233 45.4 234.3Q70.1 235.6 53.3 265.1Q36.6 294.6 17.1 274.9ZM44.9 46Q39.4 32.4 41.4 23Q43.4 13.6 77.1 13.6Q110.8 13.5 112.7 30.8Q114.7 48.1 110.8 56.9Q106.9 65.8 78.6 62.7Q50.3 59.6 44.9 46ZM42 83.2Q50.3 61.3 78.7 64.4Q107 67.4 109.5 91.7Q112.1 116 101.2 119.3Q90.3 122.5 62 113.8Q33.7 105.1 42 83.2ZM86.5 174.5Q69.8 163.5 80.4 143.8Q90.9 124.1 101.8 120.8Q112.7 117.6 113.7 118.1Q114.7 118.7 115.7 144.4Q116.7 170.1 109.9 177.8Q103.1 185.5 86.5 174.5ZM61.6 206.5Q50.5 179.8 59.8 172.5Q69.1 165.1 85.8 176.1Q102.4 187.1 98.6 211.3Q94.7 235.4 83.7 234.3Q72.8 233.3 61.6 206.5ZM40.8 307.6Q38.3 303.4 38.1 299.3Q37.9 295.3 54.7 265.8Q71.5 236.3 72.1 235.9Q72.7 235.5 83.7 236.6Q94.7 237.7 103.6 242.4Q112.5 247.1 112.9 277.2Q113.4 307.4 112.1 309.5Q110.8 311.7 77.1 311.7Q43.3 311.7 40.8 307.6ZM114.5 30.5Q112.6 13.2 113.9 11.1Q115.2 8.9 137.9 8.5Q160.6 8.1 169.4 32.7Q178.3 57.3 147.3 52.5Q116.4 47.7 114.5 30.5ZM115 116.4Q114.1 115.8 111.5 91.5Q109 67.2 112.8 58.4Q116.7 49.6 147.6 54.4Q178.5 59.2 185.3 63.6Q192.1 68 188.3 87.3Q184.5 106.7 169.3 113.8Q154 121 135 119Q116 116.9 115 116.4ZM145 188.3Q117.8 170.3 116.8 144.6Q115.8 118.9 134.8 120.9Q153.9 123 163 164.6Q172.2 206.2 145 188.3ZM105.5 240.5Q96.6 235.8 100.5 211.7Q104.3 187.5 111.1 179.8Q117.9 172.1 145.1 190Q172.3 207.9 174.5 212Q176.8 216.1 176.8 216.4Q176.8 216.7 175.1 220.4Q173.5 224 143.9 234.6Q114.4 245.2 105.5 240.5ZM115.2 277.2Q114.7 247 144.3 236.4Q173.8 225.8 187.3 252.7Q200.9 279.5 181 293Q161.1 306.5 138.4 306.9Q115.7 307.3 115.2 277.2ZM182.6 -5.5Q202.5 -19 220.6 -7.7Q238.7 3.7 238.8 4.1Q239 4.5 234.8 21.8Q230.6 39.1 212.3 52.5Q193.9 66 187.1 61.6Q180.4 57.2 171.5 32.6Q162.7 8 182.6 -5.5ZM205.4 119.5Q186.9 106.8 190.7 87.4Q194.5 68 212.9 54.6Q231.2 41.1 246 58.1Q260.7 75.1 265.5 97.9Q270.3 120.7 247.1 126.5Q223.9 132.3 205.4 119.5ZM175.9 210.4Q173.7 206.3 164.5 164.7Q155.3 123.1 170.5 116Q185.8 108.8 204.2 121.6Q222.7 134.4 219.6 152.8Q216.5 171.2 197.4 192.8Q178.2 214.4 175.9 210.4ZM219.6 219.6Q179.1 216.5 179.2 216.1Q179.2 215.8 198.3 194.2Q217.5 172.5 243.9 184.5Q270.3 196.5 265.2 209.6Q260 222.7 219.6 219.6ZM189.4 252Q175.8 225.1 177.5 221.5Q179.1 217.8 219.6 220.9Q260 224 265 240.1Q269.9 256.2 254.5 278.9Q239.1 301.5 221 290.2Q202.9 278.8 189.4 252ZM247.1 56.6Q232.4 39.6 236.6 22.3Q240.8 5 251.7 7.9Q262.6 10.8 282.8 29.5Q303 48.3 300.9 52.8Q298.9 57.4 280.4 65.5Q261.9 73.5 247.1 56.6ZM284 126.8Q272.3 121 267.4 98.1Q262.6 75.3 281.1 67.3Q299.6 59.2 313.5 83Q327.3 106.7 311.5 119.7Q295.7 132.7 284 126.8ZM245.3 183.1Q218.9 171.1 222 152.7Q225.1 134.3 248.3 128.5Q271.6 122.7 283.3 128.6Q295 134.4 298.4 149.5Q301.7 164.5 298.8 170.2Q295.8 176 283.8 185.5Q271.8 195.1 245.3 183.1ZM284.1 254.8Q271.9 255.4 266.9 239.3Q262 223.2 267.1 210.1Q272.3 197.1 284.3 187.5Q296.4 178 307.8 205Q319.3 232.1 307.8 243.2Q296.2 254.2 284.1 254.8ZM252.2 306.4Q241.3 303.5 241.1 303.1Q241 302.7 256.4 280Q271.8 257.4 284 256.8Q296.1 256.2 315.6 276Q335.1 295.7 335.3 299.8Q335.5 303.8 299.3 306.5Q263.1 309.3 252.2 306.4ZM182.6 294.5Q202.5 281 220.6 292.3Q238.7 303.7 238.8 304.1Q239 304.5 234.8 321.8Q230.6 339.1 212.3 352.5Q193.9 366 187.1 361.6Q180.4 357.2 171.5 332.6Q162.7 308 182.6 294.5ZM284.3 29Q264.1 10.2 300.3 7.5Q336.5 4.8 339 8.9Q341.5 13.1 339.6 22.5Q337.6 31.9 321 39.8Q304.5 47.7 284.3 29ZM326.6 171Q303.8 164 300.4 148.9Q297.1 133.9 312.9 120.9Q328.7 107.9 330.6 107.2Q332.5 106.5 360.8 115.2Q389.1 123.9 378.5 143.6Q367.9 163.3 358.6 170.7Q349.3 178 326.6 171ZM345.5 232.8Q320.8 231.5 309.3 204.5Q297.8 177.4 300.8 171.7Q303.7 165.9 326.5 172.9Q349.2 179.9 360.4 206.7Q371.5 233.4 370.9 233.7Q370.2 234.1 345.5 232.8ZM317.1 274.9Q297.5 255.2 309.1 244.1Q320.7 233 345.4 234.3Q370.1 235.6 353.3 265.1Q336.6 294.6 317.1 274.9Z"/></pattern>
-<pattern id="caustica2" width="300" height="300" patternUnits="userSpaceOnUse" patternTransform="rotate(24) scale(1.55)"><path fill="#fff" fill-rule="evenodd" d="M0 0H300V300H0ZM-47.8 6.4Q-58.7 3.5 -58.9 3.1Q-59 2.7 -43.6 -20Q-28.2 -42.6 -16 -43.2Q-3.9 -43.8 15.6 -24Q35.1 -4.3 35.3 -0.2Q35.5 3.8 -0.7 6.5Q-36.9 9.3 -47.8 6.4ZM-52.9 56.6Q-67.6 39.6 -63.4 22.3Q-59.2 5 -48.3 7.9Q-37.4 10.8 -17.2 29.5Q3 48.3 0.9 52.8Q-1.1 57.4 -19.6 65.5Q-38.1 73.5 -52.9 56.6ZM-16 126.8Q-27.7 121 -32.6 98.1Q-37.4 75.3 -18.9 67.3Q-0.4 59.2 13.5 83Q27.3 106.7 11.5 119.7Q-4.3 132.7 -16 126.8ZM-54.7 183.1Q-81.1 171.1 -78 152.7Q-74.9 134.3 -51.7 128.5Q-28.4 122.7 -16.7 128.6Q-5 134.4 -1.6 149.5Q1.7 164.5 -1.2 170.2Q-4.2 176 -16.2 185.5Q-28.2 195.1 -54.7 183.1ZM-15.9 254.8Q-28.1 255.4 -33.1 239.3Q-38 223.2 -32.9 210.1Q-27.7 197.1 -15.7 187.5Q-3.6 178 7.8 205Q19.3 232.1 7.8 243.2Q-3.8 254.2 -15.9 254.8ZM-47.8 306.4Q-58.7 303.5 -58.9 303.1Q-59 302.7 -43.6 280Q-28.2 257.4 -16 256.8Q-3.9 256.2 15.6 276Q35.1 295.7 35.3 299.8Q35.5 303.8 -0.7 306.5Q-36.9 309.3 -47.8 306.4ZM40.8 7.6Q38.3 3.4 38.1 -0.7Q37.9 -4.7 54.7 -34.2Q71.5 -63.7 72.1 -64.1Q72.7 -64.5 83.7 -63.4Q94.7 -62.3 103.6 -57.6Q112.5 -52.9 112.9 -22.8Q113.4 7.4 112.1 9.5Q110.8 11.7 77.1 11.7Q43.3 11.7 40.8 7.6ZM115.2 -22.8Q114.7 -53 144.3 -63.6Q173.8 -74.2 187.3 -47.3Q200.9 -20.5 181 -7Q161.1 6.5 138.4 6.9Q115.7 7.3 115.2 -22.8ZM189.4 -48Q175.8 -74.9 177.5 -78.5Q179.1 -82.2 219.6 -79.1Q260 -76 265 -59.9Q269.9 -43.8 254.5 -21.1Q239.1 1.5 221 -9.8Q202.9 -21.2 189.4 -48ZM252.2 6.4Q241.3 3.5 241.1 3.1Q241 2.7 256.4 -20Q271.8 -42.6 284 -43.2Q296.1 -43.8 315.6 -24Q335.1 -4.3 335.3 -0.2Q335.5 3.8 299.3 6.5Q263.1 9.3 252.2 6.4ZM-15.7 29Q-35.9 10.2 0.3 7.5Q36.5 4.8 39 8.9Q41.5 13.1 39.6 22.5Q37.6 31.9 21 39.8Q4.5 47.7 -15.7 29ZM14.5 82Q0.6 58.3 2.7 53.7Q4.7 49.1 21.3 41.2Q37.8 33.3 43.3 46.9Q48.7 60.5 40.4 82.4Q32.1 104.3 30.2 105.1Q28.3 105.8 14.5 82ZM26.6 171Q3.8 164 0.4 148.9Q-2.9 133.9 12.9 120.9Q28.7 107.9 30.6 107.2Q32.5 106.5 60.8 115.2Q89.1 123.9 78.5 143.6Q67.9 163.3 58.6 170.7Q49.3 178 26.6 171ZM45.5 232.8Q20.8 231.5 9.3 204.5Q-2.2 177.4 0.8 171.7Q3.7 165.9 26.5 172.9Q49.2 179.9 60.4 206.7Q71.5 233.4 70.9 233.7Q70.2 234.1 45.5 232.8ZM17.1 274.9Q-2.5 255.2 9.1 244.1Q20.7 233 45.4 234.3Q70.1 235.6 53.3 265.1Q36.6 294.6 17.1 274.9ZM44.9 46Q39.4 32.4 41.4 23Q43.4 13.6 77.1 13.6Q110.8 13.5 112.7 30.8Q114.7 48.1 110.8 56.9Q106.9 65.8 78.6 62.7Q50.3 59.6 44.9 46ZM42 83.2Q50.3 61.3 78.7 64.4Q107 67.4 109.5 91.7Q112.1 116 101.2 119.3Q90.3 122.5 62 113.8Q33.7 105.1 42 83.2ZM86.5 174.5Q69.8 163.5 80.4 143.8Q90.9 124.1 101.8 120.8Q112.7 117.6 113.7 118.1Q114.7 118.7 115.7 144.4Q116.7 170.1 109.9 177.8Q103.1 185.5 86.5 174.5ZM61.6 206.5Q50.5 179.8 59.8 172.5Q69.1 165.1 85.8 176.1Q102.4 187.1 98.6 211.3Q94.7 235.4 83.7 234.3Q72.8 233.3 61.6 206.5ZM40.8 307.6Q38.3 303.4 38.1 299.3Q37.9 295.3 54.7 265.8Q71.5 236.3 72.1 235.9Q72.7 235.5 83.7 236.6Q94.7 237.7 103.6 242.4Q112.5 247.1 112.9 277.2Q113.4 307.4 112.1 309.5Q110.8 311.7 77.1 311.7Q43.3 311.7 40.8 307.6ZM114.5 30.5Q112.6 13.2 113.9 11.1Q115.2 8.9 137.9 8.5Q160.6 8.1 169.4 32.7Q178.3 57.3 147.3 52.5Q116.4 47.7 114.5 30.5ZM115 116.4Q114.1 115.8 111.5 91.5Q109 67.2 112.8 58.4Q116.7 49.6 147.6 54.4Q178.5 59.2 185.3 63.6Q192.1 68 188.3 87.3Q184.5 106.7 169.3 113.8Q154 121 135 119Q116 116.9 115 116.4ZM145 188.3Q117.8 170.3 116.8 144.6Q115.8 118.9 134.8 120.9Q153.9 123 163 164.6Q172.2 206.2 145 188.3ZM105.5 240.5Q96.6 235.8 100.5 211.7Q104.3 187.5 111.1 179.8Q117.9 172.1 145.1 190Q172.3 207.9 174.5 212Q176.8 216.1 176.8 216.4Q176.8 216.7 175.1 220.4Q173.5 224 143.9 234.6Q114.4 245.2 105.5 240.5ZM115.2 277.2Q114.7 247 144.3 236.4Q173.8 225.8 187.3 252.7Q200.9 279.5 181 293Q161.1 306.5 138.4 306.9Q115.7 307.3 115.2 277.2ZM182.6 -5.5Q202.5 -19 220.6 -7.7Q238.7 3.7 238.8 4.1Q239 4.5 234.8 21.8Q230.6 39.1 212.3 52.5Q193.9 66 187.1 61.6Q180.4 57.2 171.5 32.6Q162.7 8 182.6 -5.5ZM205.4 119.5Q186.9 106.8 190.7 87.4Q194.5 68 212.9 54.6Q231.2 41.1 246 58.1Q260.7 75.1 265.5 97.9Q270.3 120.7 247.1 126.5Q223.9 132.3 205.4 119.5ZM175.9 210.4Q173.7 206.3 164.5 164.7Q155.3 123.1 170.5 116Q185.8 108.8 204.2 121.6Q222.7 134.4 219.6 152.8Q216.5 171.2 197.4 192.8Q178.2 214.4 175.9 210.4ZM219.6 219.6Q179.1 216.5 179.2 216.1Q179.2 215.8 198.3 194.2Q217.5 172.5 243.9 184.5Q270.3 196.5 265.2 209.6Q260 222.7 219.6 219.6ZM189.4 252Q175.8 225.1 177.5 221.5Q179.1 217.8 219.6 220.9Q260 224 265 240.1Q269.9 256.2 254.5 278.9Q239.1 301.5 221 290.2Q202.9 278.8 189.4 252ZM247.1 56.6Q232.4 39.6 236.6 22.3Q240.8 5 251.7 7.9Q262.6 10.8 282.8 29.5Q303 48.3 300.9 52.8Q298.9 57.4 280.4 65.5Q261.9 73.5 247.1 56.6ZM284 126.8Q272.3 121 267.4 98.1Q262.6 75.3 281.1 67.3Q299.6 59.2 313.5 83Q327.3 106.7 311.5 119.7Q295.7 132.7 284 126.8ZM245.3 183.1Q218.9 171.1 222 152.7Q225.1 134.3 248.3 128.5Q271.6 122.7 283.3 128.6Q295 134.4 298.4 149.5Q301.7 164.5 298.8 170.2Q295.8 176 283.8 185.5Q271.8 195.1 245.3 183.1ZM284.1 254.8Q271.9 255.4 266.9 239.3Q262 223.2 267.1 210.1Q272.3 197.1 284.3 187.5Q296.4 178 307.8 205Q319.3 232.1 307.8 243.2Q296.2 254.2 284.1 254.8ZM252.2 306.4Q241.3 303.5 241.1 303.1Q241 302.7 256.4 280Q271.8 257.4 284 256.8Q296.1 256.2 315.6 276Q335.1 295.7 335.3 299.8Q335.5 303.8 299.3 306.5Q263.1 309.3 252.2 306.4ZM182.6 294.5Q202.5 281 220.6 292.3Q238.7 303.7 238.8 304.1Q239 304.5 234.8 321.8Q230.6 339.1 212.3 352.5Q193.9 366 187.1 361.6Q180.4 357.2 171.5 332.6Q162.7 308 182.6 294.5ZM284.3 29Q264.1 10.2 300.3 7.5Q336.5 4.8 339 8.9Q341.5 13.1 339.6 22.5Q337.6 31.9 321 39.8Q304.5 47.7 284.3 29ZM326.6 171Q303.8 164 300.4 148.9Q297.1 133.9 312.9 120.9Q328.7 107.9 330.6 107.2Q332.5 106.5 360.8 115.2Q389.1 123.9 378.5 143.6Q367.9 163.3 358.6 170.7Q349.3 178 326.6 171ZM345.5 232.8Q320.8 231.5 309.3 204.5Q297.8 177.4 300.8 171.7Q303.7 165.9 326.5 172.9Q349.2 179.9 360.4 206.7Q371.5 233.4 370.9 233.7Q370.2 234.1 345.5 232.8ZM317.1 274.9Q297.5 255.2 309.1 244.1Q320.7 233 345.4 234.3Q370.1 235.6 353.3 265.1Q336.6 294.6 317.1 274.9Z"/></pattern>
-<pattern id="mosaico" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" style="fill:var(--borda-b)"/><g style="fill:var(--borda-a)"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></g><g style="fill:var(--agua-b)"><rect x="17" y="1" width="14" height="14" rx="2" opacity=".55"/><rect x="1" y="17" width="14" height="14" rx="2" opacity=".55"/></g></pattern>
-<clipPath id="tanque"><rect x="70" y="32" width="700" height="552"/></clipPath>
-</defs>
-<g aria-hidden="true">
-<rect x="38" width="760" height="616" fill="url(#mosaico)"/>
-<g clip-path="url(#tanque)">
-<rect x="70" y="32" width="700" height="552" fill="url(#agua)"/>
-<g style="stroke:var(--borda-a)" stroke-opacity=".5" stroke-width="13"><path d="M92 100V56M92 78H770"/><path d="M92 192V148M92 170H770"/><path d="M92 284V240M92 262H770"/><path d="M92 376V332M92 354H770"/><path d="M92 468V424M92 446H770"/><path d="M92 560V516M92 538H770"/></g>
-<g style="opacity:var(--lampada)"><ellipse cx="70" cy="124" rx="330" ry="150" fill="url(#lampada)"/><ellipse cx="70" cy="308" rx="330" ry="150" fill="url(#lampada)"/><ellipse cx="70" cy="492" rx="330" ry="150" fill="url(#lampada)"/></g>
-<rect class="onda b" x="-60" y="-60" width="960" height="800" fill="url(#caustica2)"/>
-<rect class="onda" x="-60" y="-60" width="960" height="800" fill="url(#caustica)"/>
-<rect x="70" y="32" width="700" height="26" fill="url(#parede)"/>
-<path d="M70 131H770" stroke="#04384B" stroke-opacity=".28" stroke-width="9"/><path d="M70 124H770" stroke="#F3FAF0" stroke-width="11" stroke-dasharray="13 3"/><path d="M70 124H770" stroke="#F2562F" stroke-width="11" stroke-dasharray="13 3 13 35"/><path d="M70 121H770" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="13 3"/>
-<path d="M70 223H770" stroke="#04384B" stroke-opacity=".28" stroke-width="9"/><path d="M70 216H770" stroke="#F3FAF0" stroke-width="11" stroke-dasharray="13 3"/><path d="M70 216H770" stroke="#F2562F" stroke-width="11" stroke-dasharray="13 3 13 35"/><path d="M70 213H770" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="13 3"/>
-<path d="M70 315H770" stroke="#04384B" stroke-opacity=".28" stroke-width="9"/><path d="M70 308H770" stroke="#F3FAF0" stroke-width="11" stroke-dasharray="13 3"/><path d="M70 308H770" stroke="#F2562F" stroke-width="11" stroke-dasharray="13 3 13 35"/><path d="M70 305H770" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="13 3"/>
-<path d="M70 407H770" stroke="#04384B" stroke-opacity=".28" stroke-width="9"/><path d="M70 400H770" stroke="#F3FAF0" stroke-width="11" stroke-dasharray="13 3"/><path d="M70 400H770" stroke="#F2562F" stroke-width="11" stroke-dasharray="13 3 13 35"/><path d="M70 397H770" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="13 3"/>
-<path d="M70 499H770" stroke="#04384B" stroke-opacity=".28" stroke-width="9"/><path d="M70 492H770" stroke="#F3FAF0" stroke-width="11" stroke-dasharray="13 3"/><path d="M70 492H770" stroke="#F2562F" stroke-width="11" stroke-dasharray="13 3 13 35"/><path d="M70 489H770" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="13 3"/>
-<g transform="translate(560 78)"><g class="nadando"><g transform="translate(5 13)" fill="none" stroke="#04384B" stroke-opacity=".25" stroke-linecap="round"><path d="M-58 -5L-20 0" stroke-width="14"/><path d="M-20 0H28" stroke-width="26"/><path d="M20 -8L64 -14M12 10L-14 28" stroke-width="9"/></g>
-<g fill="#fff" fill-opacity=".85"><circle cx="-66" cy="-8" r="9"/><circle cx="-78" cy="3" r="7"/><circle cx="-65" cy="8" r="8"/><circle cx="-91" cy="-6" r="4"/><circle cx="-94" cy="9" r="3"/><circle cx="66" cy="-15" r="6"/><circle cx="74" cy="-10" r="3"/></g>
-<g fill="none" stroke="#8A5230" stroke-linecap="round" stroke-linejoin="round"><path d="M-60 -7L-22 -5M-56 6L-22 5" stroke-width="10"/><path d="M14 -9L38 -17L62 -14" stroke-width="9"/><path d="M14 10L0 25L-18 25" stroke-width="9"/><path d="M8 0H22" stroke-width="28"/></g>
-<path d="M-26 -10Q-6 -12 10 -13V13Q-6 12 -26 10Z" fill="#07394A"/><circle cx="37" cy="0" r="13" fill="#FFC928"/><path d="M28 -4Q36 -9 45 -4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g></g>
-<g transform="translate(470 262)"><g class="nadando"><g transform="translate(5 13)" fill="none" stroke="#04384B" stroke-opacity=".25" stroke-linecap="round"><path d="M-58 -5L-20 0" stroke-width="14"/><path d="M-20 0H28" stroke-width="26"/><path d="M20 -8L64 -14M12 10L-14 28" stroke-width="9"/></g>
-<g fill="#fff" fill-opacity=".85"><circle cx="-66" cy="-8" r="9"/><circle cx="-78" cy="3" r="7"/><circle cx="-65" cy="8" r="8"/><circle cx="-91" cy="-6" r="4"/><circle cx="-94" cy="9" r="3"/><circle cx="66" cy="-15" r="6"/><circle cx="74" cy="-10" r="3"/></g>
-<g fill="none" stroke="#C98A5B" stroke-linecap="round" stroke-linejoin="round"><path d="M-60 -7L-22 -5M-56 6L-22 5" stroke-width="10"/><path d="M14 -9L38 -17L62 -14" stroke-width="9"/><path d="M14 10L0 25L-18 25" stroke-width="9"/><path d="M8 0H22" stroke-width="28"/></g>
-<path d="M-26 -10Q-6 -12 10 -13V13Q-6 12 -26 10Z" fill="#F2562F"/><circle cx="37" cy="0" r="13" fill="#F3FAF0"/><path d="M28 -4Q36 -9 45 -4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g></g>
-<g transform="translate(610 538)"><g class="boiando"><circle cx="5" cy="9" r="27" fill="none" stroke="#04384B" stroke-opacity=".28" stroke-width="18"/><circle r="27" fill="none" stroke="#fff" stroke-width="18"/><circle r="27" fill="none" stroke="#F2562F" stroke-width="18" stroke-dasharray="21.2 21.2"/><path d="M-26 -14A30 30 0 0 1 -6 -29" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/></g></g>
-</g></g>
-<a class="raia-link" href="#area-negocio" data-area="negocio" aria-label="Ver agentes de Negócio"><rect class="alvo" x="70" y="38" width="688" height="80"/><g aria-hidden="true"><rect x="6" y="54" width="56" height="54" rx="8" fill="#04384B" fill-opacity=".3"/><rect x="2" y="49" width="56" height="54" rx="8" style="fill:var(--bloco)"/><text class="raia-num" x="30" y="86" text-anchor="middle">1</text><text class="raia-nome" x="118" y="91">Negócio</text></g></a>
-<a class="raia-link" href="#area-marketing" data-area="marketing" aria-label="Ver agentes de Marketing e conteúdo"><rect class="alvo" x="70" y="130" width="688" height="80"/><g aria-hidden="true"><rect x="6" y="146" width="56" height="54" rx="8" fill="#04384B" fill-opacity=".3"/><rect x="2" y="141" width="56" height="54" rx="8" style="fill:var(--bloco)"/><text class="raia-num" x="30" y="178" text-anchor="middle">2</text><text class="raia-nome" x="118" y="183">Marketing e conteúdo</text></g></a>
-<a class="raia-link" href="#area-carreira" data-area="carreira" aria-label="Ver agentes de Carreira"><rect class="alvo" x="70" y="222" width="688" height="80"/><g aria-hidden="true"><rect x="6" y="238" width="56" height="54" rx="8" fill="#04384B" fill-opacity=".3"/><rect x="2" y="233" width="56" height="54" rx="8" style="fill:var(--bloco)"/><text class="raia-num" x="30" y="270" text-anchor="middle">3</text><text class="raia-nome" x="118" y="275">Carreira</text></g></a>
-<a class="raia-link" href="#area-escola" data-area="escola" aria-label="Ver agentes de Escola e faculdade"><rect class="alvo" x="70" y="314" width="688" height="80"/><g aria-hidden="true"><rect x="6" y="330" width="56" height="54" rx="8" fill="#04384B" fill-opacity=".3"/><rect x="2" y="325" width="56" height="54" rx="8" style="fill:var(--bloco)"/><text class="raia-num" x="30" y="362" text-anchor="middle">4</text><text class="raia-nome" x="118" y="367">Escola e faculdade</text></g></a>
-<a class="raia-link" href="#area-concurso" data-area="concurso" aria-label="Ver agentes de Concurso público"><rect class="alvo" x="70" y="406" width="688" height="80"/><g aria-hidden="true"><rect x="6" y="422" width="56" height="54" rx="8" fill="#04384B" fill-opacity=".3"/><rect x="2" y="417" width="56" height="54" rx="8" style="fill:var(--bloco)"/><text class="raia-num" x="30" y="454" text-anchor="middle">5</text><text class="raia-nome" x="118" y="459">Concurso público</text></g></a>
-<a class="raia-link" href="#area-vida" data-area="vida" aria-label="Ver agentes de Vida pessoal"><rect class="alvo" x="70" y="498" width="688" height="80"/><g aria-hidden="true"><rect x="6" y="514" width="56" height="54" rx="8" fill="#04384B" fill-opacity=".3"/><rect x="2" y="509" width="56" height="54" rx="8" style="fill:var(--bloco)"/><text class="raia-num" x="30" y="546" text-anchor="middle">6</text><text class="raia-nome" x="118" y="551">Vida pessoal</text></g></a>
-</svg></div>
   </div>
 </section>
 
-<section class="fundo bloco" id="areas" aria-labelledby="t-areas">
+<section class="faixa" aria-label="A ideia por trás do Pool">
+  <picture><source media="(max-width:699px)" srcset="img/piscina-800.webp" width="800" height="1000"><img src="img/piscina-1800.webp" width="1800" height="975" alt="Piscina de borda infinita, de água azul-clara, com árvores e céu ao fundo." loading="lazy" decoding="async"></picture>
+  <div class="caixa"><p class="grande"><span>A piscina já existia. </span>Eu limpei a água, marquei a profundidade e coloquei a escada.</p></div>
+</section>
+
+<section class="bloco" id="areas" aria-labelledby="t-areas">
+  <div class="caixa"><div class="abre"><h2 id="t-areas">Seis raias. <span class="clara">Escolha a sua.</span></h2></div></div>
+  <div class="arcos" role="group" aria-label="Escolher a área">
+        <button type="button" class="arco m" data-area="negocio" aria-pressed="false"><span class="foto"><img src="img/arco-negocio.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Negócio</span></button>
+        <button type="button" class="arco g" data-area="marketing" aria-pressed="false"><span class="foto"><img src="img/arco-marketing.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Marketing e conteúdo</span></button>
+        <button type="button" class="arco x" data-area="carreira" aria-pressed="false"><span class="foto"><img src="img/arco-carreira.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Carreira</span></button>
+        <button type="button" class="arco x" data-area="escola" aria-pressed="false"><span class="foto"><img src="img/arco-escola.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Escola e faculdade</span></button>
+        <button type="button" class="arco g" data-area="concurso" aria-pressed="false"><span class="foto"><img src="img/arco-concurso.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Concurso público</span></button>
+        <button type="button" class="arco m" data-area="vida" aria-pressed="false"><span class="foto"><img src="img/arco-vida.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Vida pessoal</span></button>
+  </div>
   <div class="caixa">
-    <div class="abre"><h2 id="t-areas">30 agentes em 6 áreas</h2>
-    <p>Cada agente é uma instrução pronta. Você copia, cola na sua IA e ela passa a trabalhar naquele papel, fazendo as perguntas certas.</p></div>
-    <div class="filtros" role="group" aria-label="Filtrar por área"><button type="button" data-area="todos" aria-pressed="true">Todos</button><button type="button" data-area="negocio" aria-pressed="false">Negócio</button><button type="button" data-area="marketing" aria-pressed="false">Marketing e conteúdo</button><button type="button" data-area="carreira" aria-pressed="false">Carreira</button><button type="button" data-area="escola" aria-pressed="false">Escola e faculdade</button><button type="button" data-area="concurso" aria-pressed="false">Concurso público</button><button type="button" data-area="vida" aria-pressed="false">Vida pessoal</button></div>
-    <p class="contagem" role="status" id="contagem">Mostrando os 30 agentes.</p>
+    <div class="controle"><p role="status" id="contagem">Mostrando os 30 agentes.</p><button type="button" class="todos" data-area="todos" aria-pressed="true">Todos</button></div>
     <section class="area" id="area-negocio" aria-labelledby="n-negocio">
-      <h3 id="n-negocio"><span aria-hidden="true">1</span>Negócio</h3>
+      <h3 id="n-negocio">Negócio</h3>
       <ul>
-        <li><strong>Precificador</strong> Calcula o preço que cobre custos e deixa lucro.</li>
-        <li><strong>Propostas que Fecham</strong> Transforma uma conversa com o cliente em proposta clara.</li>
-        <li><strong>Atendente de WhatsApp</strong> Escreve respostas prontas para as perguntas de sempre.</li>
-        <li><strong>Cobrança Gentil</strong> Cobra quem atrasou sem perder o cliente.</li>
-        <li><strong>Semana do Negócio</strong> Escolhe as prioridades e monta sua semana.</li>
+        <li><strong>Precificador</strong><span>Calcula o preço que cobre custos e deixa lucro.</span></li>
+        <li><strong>Propostas que Fecham</strong><span>Transforma uma conversa com o cliente em proposta clara.</span></li>
+        <li><strong>Atendente de WhatsApp</strong><span>Escreve respostas prontas para as perguntas de sempre.</span></li>
+        <li><strong>Cobrança Gentil</strong><span>Cobra quem atrasou sem perder o cliente.</span></li>
+        <li><strong>Semana do Negócio</strong><span>Escolhe as prioridades e monta sua semana.</span></li>
       </ul>
     </section>
     <section class="area" id="area-marketing" aria-labelledby="n-marketing">
-      <h3 id="n-marketing"><span aria-hidden="true">2</span>Marketing e conteúdo</h3>
+      <h3 id="n-marketing">Marketing e conteúdo</h3>
       <ul>
-        <li><strong>Raio-x do Cliente Ideal</strong> Descobre quem compra de você e por quê.</li>
-        <li><strong>Calendário de Conteúdo</strong> Planeja o mês de posts com objetivo.</li>
-        <li><strong>Roteirista de Vídeos Curtos</strong> Cria roteiros de Reels e TikTok prontos para gravar.</li>
-        <li><strong>Legendas com a Sua Voz</strong> Aprende seu jeito de escrever e mantém o tom.</li>
-        <li><strong>Página de Vendas</strong> Escreve a página que explica e vende sua oferta.</li>
+        <li><strong>Raio-x do Cliente Ideal</strong><span>Descobre quem compra de você e por quê.</span></li>
+        <li><strong>Calendário de Conteúdo</strong><span>Planeja o mês de posts com objetivo.</span></li>
+        <li><strong>Roteirista de Vídeos Curtos</strong><span>Cria roteiros de Reels e TikTok prontos para gravar.</span></li>
+        <li><strong>Legendas com a Sua Voz</strong><span>Aprende seu jeito de escrever e mantém o tom.</span></li>
+        <li><strong>Página de Vendas</strong><span>Escreve a página que explica e vende sua oferta.</span></li>
       </ul>
     </section>
     <section class="area" id="area-carreira" aria-labelledby="n-carreira">
-      <h3 id="n-carreira"><span aria-hidden="true">3</span>Carreira</h3>
+      <h3 id="n-carreira">Carreira</h3>
       <ul>
-        <li><strong>Currículo sob Medida</strong> Adapta seu currículo à vaga, sem inventar nada.</li>
-        <li><strong>Treino de Entrevista</strong> Simula a entrevista e avalia suas respostas.</li>
-        <li><strong>LinkedIn em Dia</strong> Reescreve seu perfil para ser encontrado.</li>
-        <li><strong>Negociador de Salário</strong> Prepara você para pedir aumento ou discutir proposta.</li>
-        <li><strong>Mudança de Carreira</strong> Monta um plano de transição com passos pequenos.</li>
+        <li><strong>Currículo sob Medida</strong><span>Adapta seu currículo à vaga, sem inventar nada.</span></li>
+        <li><strong>Treino de Entrevista</strong><span>Simula a entrevista e avalia suas respostas.</span></li>
+        <li><strong>LinkedIn em Dia</strong><span>Reescreve seu perfil para ser encontrado.</span></li>
+        <li><strong>Negociador de Salário</strong><span>Prepara você para pedir aumento ou discutir proposta.</span></li>
+        <li><strong>Mudança de Carreira</strong><span>Monta um plano de transição com passos pequenos.</span></li>
       </ul>
     </section>
     <section class="area" id="area-escola" aria-labelledby="n-escola">
-      <h3 id="n-escola"><span aria-hidden="true">4</span>Escola e faculdade</h3>
+      <h3 id="n-escola">Escola e faculdade</h3>
       <ul>
-        <li><strong>Professor Particular</strong> Explica até você entender de verdade.</li>
-        <li><strong>Resumo que Fixa</strong> Transforma a matéria em perguntas e revisão.</li>
-        <li><strong>Orientador de TCC</strong> Organiza tema, problema e capítulos.</li>
-        <li><strong>Corretor de Redação do Enem</strong> Avalia pelas 5 competências e mostra como melhorar.</li>
-        <li><strong>Seminário sem Medo</strong> Estrutura a apresentação e treina a fala.</li>
+        <li><strong>Professor Particular</strong><span>Explica até você entender de verdade.</span></li>
+        <li><strong>Resumo que Fixa</strong><span>Transforma a matéria em perguntas e revisão.</span></li>
+        <li><strong>Orientador de TCC</strong><span>Organiza tema, problema e capítulos.</span></li>
+        <li><strong>Corretor de Redação do Enem</strong><span>Avalia pelas 5 competências e mostra como melhorar.</span></li>
+        <li><strong>Seminário sem Medo</strong><span>Estrutura a apresentação e treina a fala.</span></li>
       </ul>
     </section>
     <section class="area" id="area-concurso" aria-labelledby="n-concurso">
-      <h3 id="n-concurso"><span aria-hidden="true">5</span>Concurso público</h3>
+      <h3 id="n-concurso">Concurso público</h3>
       <ul>
-        <li><strong>Leitor de Edital</strong> Organiza datas, etapas e matérias do edital.</li>
-        <li><strong>Cronograma do Concurseiro</strong> Monta um plano de estudo com as horas que você tem.</li>
-        <li><strong>Simulado no Estilo da Banca</strong> Cria questões inéditas para treinar.</li>
-        <li><strong>Caderno de Erros</strong> Descobre por que você erra e o que revisar.</li>
-        <li><strong>Treino de Discursiva</strong> Propõe tema, corrige e pede reescrita.</li>
+        <li><strong>Leitor de Edital</strong><span>Organiza datas, etapas e matérias do edital.</span></li>
+        <li><strong>Cronograma do Concurseiro</strong><span>Monta um plano de estudo com as horas que você tem.</span></li>
+        <li><strong>Simulado no Estilo da Banca</strong><span>Cria questões inéditas para treinar.</span></li>
+        <li><strong>Caderno de Erros</strong><span>Descobre por que você erra e o que revisar.</span></li>
+        <li><strong>Treino de Discursiva</strong><span>Propõe tema, corrige e pede reescrita.</span></li>
       </ul>
     </section>
     <section class="area" id="area-vida" aria-labelledby="n-vida">
-      <h3 id="n-vida"><span aria-hidden="true">6</span>Vida pessoal</h3>
+      <h3 id="n-vida">Vida pessoal</h3>
       <ul>
-        <li><strong>Orçamento do Mês</strong> Organiza o que entra, o que sai e as dívidas.</li>
-        <li><strong>Casa em Ordem</strong> Divide as tarefas da casa entre quem mora nela.</li>
-        <li><strong>Cardápio da Semana</strong> Planeja refeições e a lista de compras.</li>
-        <li><strong>Roteiro de Viagem</strong> Monta dias de viagem que cabem no bolso.</li>
-        <li><strong>Conversa Difícil</strong> Ajuda a preparar o que dizer e como dizer.</li>
+        <li><strong>Orçamento do Mês</strong><span>Organiza o que entra, o que sai e as dívidas.</span></li>
+        <li><strong>Casa em Ordem</strong><span>Divide as tarefas da casa entre quem mora nela.</span></li>
+        <li><strong>Cardápio da Semana</strong><span>Planeja refeições e a lista de compras.</span></li>
+        <li><strong>Roteiro de Viagem</strong><span>Monta dias de viagem que cabem no bolso.</span></li>
+        <li><strong>Conversa Difícil</strong><span>Ajuda a preparar o que dizer e como dizer.</span></li>
       </ul>
     </section>
   </div>
 </section>
 
-<section class="teste bloco" id="teste" aria-labelledby="t-teste">
-  <div class="caixa teste-grade">
-    <div>
-      <div class="abre" style="margin-bottom:24px"><h2 id="t-teste">Teste um agente agora</h2>
+<section class="bloco" style="padding-top:0" id="teste" aria-labelledby="t-teste">
+  <div class="caixa">
+    <div class="teste-topo">
+      <div><h2 id="t-teste">Molhe o&nbsp;pé primeiro.</h2>
       <p>O Professor Particular é grátis. Copie, cole na IA que você já usa e responda às perguntas.</p></div>
-      <p class="passo-t">1. Copie a instrução</p>
-      <button class="botao" type="button" id="copiar">Copiar instrução</button>
-      <p class="recado" role="status" id="recado"></p>
-      <p class="passo-t">2. Abra a sua IA e cole</p>
-      <div class="ias">
-        <a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT<span class="so-leitor"> (abre em outra aba)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <a href="https://claude.ai/" target="_blank" rel="noopener">Abrir o Claude<span class="so-leitor"> (abre em outra aba)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir o Gemini<span class="so-leitor"> (abre em outra aba)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </div>
+      <div class="foto-r"><picture><source media="(max-width:699px)" srcset="img/pes-800.webp" width="800" height="640"><img src="img/pes-1400.webp" width="1400" height="788" alt="Pés de duas pessoas batendo na água da piscina e espirrando gotas." loading="lazy" decoding="async"></picture></div>
     </div>
-    <article class="folha">
-      <h3>Professor Particular</h3>
-      <p class="de">Escola e faculdade. Explica até você entender de verdade.</p>
-      <div role="status"><p class="aviso" id="plano-b" style="margin:0 0 16px" hidden>Não deu para copiar sozinho. O texto já está selecionado: use a opção Copiar do seu aparelho.</p></div>
-      <div class="amostra" id="amostra" tabindex="-1">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
+    <div class="teste-grade">
+      <div>
+        <p class="passo-t">1. Copie a instrução</p>
+        <button class="botao" type="button" id="copiar">Copiar instrução</button>
+        <p class="recado" role="status" id="recado"></p>
+        <p class="passo-t">2. Abra a sua IA e cole</p>
+        <div class="ias">
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT<span class="so-leitor"> (abre em outra aba)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a href="https://claude.ai/" target="_blank" rel="noopener">Abrir o Claude<span class="so-leitor"> (abre em outra aba)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir o Gemini<span class="so-leitor"> (abre em outra aba)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      </div>
+      <article class="folha">
+        <h3>Professor Particular</h3>
+        <p class="de">Escola e faculdade. Explica até você entender de verdade.</p>
+        <div role="status"><p class="aviso" id="plano-b" style="margin:0 0 16px" hidden>Não deu para copiar sozinho. O texto já está selecionado: use a opção Copiar do seu aparelho.</p></div>
+        <div class="amostra" id="amostra" tabindex="-1">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
 
 Antes de explicar, pergunte, uma pergunta por vez:
 1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?
@@ -433,29 +462,30 @@ Depois, ensine assim:
 - A cada 3 passos, peça que eu explique com as minhas palavras.
 
 Regras: não faça a lição por mim. Se não tiver certeza de uma informação, diga isso e indique onde conferir. No final, entregue um resumo de 5 linhas e 3 exercícios para eu fazer sozinho.</div>
-    </article>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="azulejo bloco como" id="como" aria-labelledby="t-como">
-  <div class="caixa"><div class="abre"><h2 id="t-como">Como funciona</h2></div></div>
+<section class="bloco" style="padding-top:0" id="como" aria-labelledby="t-como">
+  <div class="caixa"><div class="abre"><h2 id="t-como">Como funciona</h2></div>
   <ol class="escada">
     <li><span class="n" aria-hidden="true">1</span><h3>Escolha o agente pela tarefa</h3><p>Procure pela área ou pelo que você precisa resolver hoje.</p></li>
     <li><span class="n" aria-hidden="true">2</span><h3>Copie a instrução e cole na sua IA</h3><p>Pode ser no ChatGPT, no Claude ou no Gemini, pelo celular mesmo.</p></li>
     <li><span class="n" aria-hidden="true">3</span><h3>Responda às perguntas</h3><p>Você recebe o trabalho pronto para revisar.</p></li>
-  </ol>
+  </ol></div>
 </section>
 
-<section class="deck bloco" id="ficha" aria-labelledby="t-ficha">
+<section class="bloco" style="padding-top:0" id="ficha" aria-labelledby="t-ficha">
   <div class="caixa">
-    <div class="abre"><h2 id="t-ficha">O que vem em cada ficha</h2><p>Todo agente tem uma ficha como esta, com seis partes.</p></div>
+    <div class="abre"><h2 id="t-ficha">Cada agente vem com o caminho pronto.</h2><p>Todo agente tem uma ficha como esta, com seis partes.</p></div>
     <div class="ficha">
-      <div class="ficha-topo"><span class="furo" aria-hidden="true"></span><h3>Professor Particular</h3><p>Escola e faculdade</p></div>
+      <div class="ficha-topo"><h3>Professor Particular</h3><p>Escola e faculdade</p></div>
       <dl>
         <div><dt>Para que serve</dt><dd>Explicar um assunto até você entender de verdade.</dd></div>
         <div><dt>Quando usar</dt><dd>Quando a matéria não entrou e você precisa de outra explicação.</dd></div>
         <div><dt>O que ter em mãos</dt><dd>O assunto, a sua série ou nível e o ponto em que você trava.</dd></div>
-        <div class="instr"><dt>Instrução pronta para copiar</dt><dd><p>Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.</p><p>Antes de explicar, pergunte, uma pergunta por vez:<br>1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?<br>2. Em que série ou nível estou?<br>3. O que já sei e onde travo?</p><a class="selo-copia" href="#teste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg>Ver a instrução completa</a></dd></div>
+        <div class="instr"><dt>Instrução pronta para copiar</dt><dd><p>Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.</p><p>Antes de explicar, pergunte, uma pergunta por vez:<br>1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?<br>2. Em que série ou nível estou?<br>3. O que já sei e onde travo?</p><a class="selo-copia" href="#teste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg>Ver a instrução completa</a></dd></div>
         <div><dt>Exemplo de primeiro pedido</dt><dd>“Quero entender frações para a prova. Estou no 6º ano.”</dd></div>
         <div><dt>Dica e cuidado</dt><dd>A IA pode errar. Confira no livro ou com o professor.</dd></div>
       </dl>
@@ -463,20 +493,16 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
   </div>
 </section>
 
-<section class="oferta" id="oferta" aria-labelledby="t-oferta">
-  <svg aria-hidden="true" focusable="false"><rect x="-80" y="-80" width="130%" height="130%" fill="url(#caustica2)" class="onda b"/><rect x="-80" y="-80" width="130%" height="130%" fill="url(#caustica)" class="onda"/></svg>
-  <span class="faixa cima" aria-hidden="true"></span>
+<section class="bloco" style="padding-top:0" id="oferta" aria-labelledby="t-oferta">
   <div class="caixa">
+    <div class="abre larga"><h2 id="t-oferta">Você não paga pelos agentes. <span class="clara">Paga para não ter que procurar, comparar e organizar.</span></h2></div>
     <div class="passe">
-      <div>
-        <h2 id="t-oferta">Seu acesso ao Pool de Agentes</h2>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>30 agentes em 6 áreas</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Ficha completa de cada um</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Guia de primeiros passos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Biblioteca no Notion para duplicar na sua conta gratuita</li>
-        </ul>
-      </div>
+      <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30 agentes em 6 áreas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ficha completa de cada um</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Guia de primeiros passos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Biblioteca no Notion para duplicar na sua conta gratuita</li>
+      </ul>
       <div class="preco-lado">
         <p class="preco" data-preco>R$ 37</p>
         <p>Pagamento único</p>
@@ -486,26 +512,32 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
       </div>
     </div>
   </div>
-  <span class="faixa baixo" aria-hidden="true"></span>
 </section>
 
-<section class="azulejo bloco" id="duvidas" aria-labelledby="t-duvidas">
-  <div class="caixa duvidas-grade">
-    <div class="abre"><h2 id="t-duvidas">Dúvidas</h2></div>
-    <div class="lista-d"><details><summary>Preciso pagar o ChatGPT?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. As instruções funcionam nas versões gratuitas, que têm limite de uso por dia.</p></details>
-      <details><summary>Preciso saber de tecnologia?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Se você sabe copiar e colar, consegue usar.</p></details>
-      <details><summary>É um programa ou aplicativo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. São instruções prontas, organizadas no Notion, para usar na IA que você já tem.</p></details>
-      <details><summary>Como recebo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>O link chega por e-mail depois do pagamento confirmado.</p></details>
-      <details><summary>A IA pode errar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Pode. Por isso as fichas dizem o que conferir. Em assuntos de saúde, direito e finanças, procure um profissional.</p></details>
-      <details><summary>Posso revender?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. O acesso é para uso próprio, inclusive no seu trabalho.</p></details>
-      <details><summary>E se eu não gostar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Peça o reembolso em até 7 dias.</p></details></div>
+<section class="bloco" style="padding-top:0" id="duvidas" aria-labelledby="t-duvidas">
+  <div class="caixa">
+    <div class="abre" style="margin-bottom:32px"><h2 id="t-duvidas">Dúvidas</h2></div>
+    <div class="lista-d"><details><summary>Não acho isso de graça na internet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Agentes soltos, acha. Aqui eles já estão reunidos por área, com quando usar, o que ter em mãos e o que conferir. Você paga por esse trabalho de organização.</p></details>
+      <details><summary>Preciso pagar o ChatGPT?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. As instruções funcionam nas versões gratuitas, que têm limite de uso por dia.</p></details>
+      <details><summary>Preciso saber de tecnologia?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Se você sabe copiar e colar, consegue usar.</p></details>
+      <details><summary>É um programa ou aplicativo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. São instruções prontas, organizadas no Notion, para usar na IA que você já tem.</p></details>
+      <details><summary>Como recebo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>O link chega por e-mail depois do pagamento confirmado.</p></details>
+      <details><summary>A IA pode errar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Pode. Por isso as fichas dizem o que conferir. Em assuntos de saúde, direito e finanças, procure um profissional.</p></details>
+      <details><summary>Posso revender?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. O acesso é para uso próprio, inclusive no seu trabalho.</p></details>
+      <details><summary>E se eu não gostar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Peça o reembolso em até 7 dias.</p></details></div>
   </div>
+</section>
+
+<section class="fim" aria-labelledby="t-fim">
+  <picture><source media="(max-width:699px)" srcset="img/nadando-800.webp" width="800" height="854"><img src="img/nadando-1500.webp" width="1500" height="776" alt="Pessoa nadando debaixo d’água, vista de cima." loading="lazy" decoding="async"></picture>
+  <h2 id="t-fim">A água está boa.</h2>
+  <a class="botao" data-compra href="#oferta">Quero acesso</a>
 </section>
 </main>
 
-<footer class="fundo rodape">
+<footer class="rodape">
   <div class="caixa">
-    <p class="marca"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#fff" stroke-width="9"/><circle cx="16" cy="16" r="11" fill="none" stroke="#E8461C" stroke-width="9" stroke-dasharray="8.64 8.64"/></svg>Pool de Agentes, 2026</p>
+    <p class="marca">Pool de Agentes, 2026</p>
     <p>ChatGPT, Claude, Gemini e Notion são marcas de seus donos. Este produto não tem vínculo com eles.</p>
     <ul id="links-rodape" hidden></ul>
   </div>
@@ -532,7 +564,6 @@ const CONFIG = {
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
-  document.documentElement.classList.add("js");
 
   // Preço
   if (CONFIG.PRECO) $$("[data-preco]").forEach((el) => { el.textContent = CONFIG.PRECO.replace(/ /g, "\u00a0"); });
@@ -564,14 +595,30 @@ const CONFIG = {
   });
   $("#links-rodape").hidden = links.length === 0;
 
-  // Filtro por área
+  // Menu do celular
+  const menu = $("#menu");
+  const botaoMenu = $(".abre-menu");
+  const abrirMenu = (abrir) => {
+    menu.classList.toggle("aberto", abrir);
+    botaoMenu.setAttribute("aria-expanded", String(abrir));
+    botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+  };
+  botaoMenu.addEventListener("click", () => abrirMenu(!menu.classList.contains("aberto")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrirMenu(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".barra")) abrirMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("aberto")) { abrirMenu(false); botaoMenu.focus(); }
+  });
+
+  // Áreas: os arcos e o botão "Todos" filtram a lista
+  const botoes = $$(".arco, .todos");
   const filtrar = (area) => {
     let nome = "";
     let total = 0;
-    $$(".filtros button").forEach((b) => {
+    botoes.forEach((b) => {
       const ativo = b.dataset.area === area;
       b.setAttribute("aria-pressed", String(ativo));
-      if (ativo) nome = b.textContent;
+      if (ativo) nome = b.textContent.trim();
     });
     $$(".area").forEach((s) => {
       s.hidden = area !== "todos" && s.id !== "area-" + area;
@@ -579,14 +626,8 @@ const CONFIG = {
     });
     $("#contagem").textContent = area === "todos" ? `Mostrando os ${total} agentes.` : `Mostrando ${total} agentes de ${nome}.`;
   };
-  $$(".filtros button").forEach((b) => b.addEventListener("click", () => filtrar(b.dataset.area)));
-  // Tocar numa raia da piscina já abre a lista naquela área
-  $$(".raia-link").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault();
-    filtrar(a.dataset.area);
-    $("#areas").scrollIntoView();
-    $(`.filtros [data-area="${a.dataset.area}"]`).focus({ preventScroll: true });
-  }));
+  botoes.forEach((b) => b.addEventListener("click", () => filtrar(b.dataset.area)));
+  filtrar("negocio");
 
   // Copiar a amostra. Se o navegador não deixar, seleciona o texto.
   const amostra = $("#amostra");
@@ -621,10 +662,98 @@ const CONFIG = {
     }
   });
 
-  // Água parada quando está fora da tela, para poupar bateria
-  if ("IntersectionObserver" in window) {
-    const olho = new IntersectionObserver((itens) => itens.forEach((i) => i.target.classList.toggle("parada", !i.isIntersecting)));
-    $$(".piscina, .oferta").forEach((el) => olho.observe(el));
+  // O pulo: a foto cai, a linha d'água ondula, gotas saltam e bolhas sobem.
+  // Roda uma vez ao abrir e de novo a cada toque na água. Depois, tudo para.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const foto = $("#pulo");
+    const agua = $("#agua");
+    const tela = $("#gotas");
+    const ctx = tela.getContext("2d");
+    let largura = 0, altura = 0, linha = 0;
+    let ondas = [], gotas = [], bolhas = [], quadro = 0, antes = 0;
+    const medir = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      largura = agua.clientWidth;
+      linha = agua.offsetTop + 14;
+      altura = linha + agua.clientHeight * 0.75;
+      tela.width = largura * dpr;
+      tela.height = altura * dpr;
+      tela.style.height = altura + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const sorte = (a, b) => a + Math.random() * (b - a);
+    const desenharLinha = () => {
+      const pontos = [];
+      for (let i = 0; i <= 64; i++) {
+        const f = i / 64;
+        let y = 14 + 4 * Math.sin(f * 11) + 2.5 * Math.sin(f * 23 + 1);
+        ondas.forEach((o) => {
+          const d = Math.abs(f * largura - o.x);
+          const chegou = Math.min(1, Math.max(0, (o.t * 1100 - d) / 120));
+          y += o.f * chegou * Math.exp(-o.t * 3.2) * Math.exp(-d / 700) * Math.cos(d / 38 - o.t * 15);
+        });
+        pontos.push(`${(f * 100).toFixed(2)}% ${Math.max(0, y).toFixed(1)}px`);
+      }
+      agua.style.setProperty("--onda", `polygon(${pontos.join(",")},100% 100%,0 100%)`);
+    };
+    const passo = (agora) => {
+      const dt = Math.min(0.034, (agora - antes) / 1000 || 0.016);
+      antes = agora;
+      ondas.forEach((o) => { o.t += dt; });
+      ondas = ondas.filter((o) => o.t < 1.7);
+      if (ondas.length) desenharLinha(); else agua.style.removeProperty("--onda");
+      ctx.clearRect(0, 0, largura, altura);
+      gotas.forEach((g) => {
+        g.vy += 1500 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.t += dt;
+        const v = Math.hypot(g.vx, g.vy);
+        ctx.save();
+        ctx.translate(g.x, g.y);
+        ctx.rotate(Math.atan2(g.vy, g.vx));
+        ctx.globalAlpha = Math.min(1, g.t * 12) * 0.95;
+        ctx.fillStyle = "#E6F6FF";
+        ctx.beginPath(); ctx.ellipse(0, 0, g.r * (1 + v / 900), g.r, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(31,119,182,.3)";
+        ctx.beginPath(); ctx.ellipse(-g.r * 0.2, g.r * 0.25, g.r * 0.7, g.r * 0.5, 0, 0, 7); ctx.fill();
+        ctx.restore();
+      });
+      gotas = gotas.filter((g) => !(g.vy > 0 && g.y > g.fim));
+      ctx.strokeStyle = "#fff"; ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.2;
+      bolhas.forEach((b) => {
+        b.t += dt; b.y -= b.v * dt; b.x += Math.sin(b.t * 9 + b.r) * 0.6;
+        ctx.globalAlpha = Math.max(0, Math.sin(Math.min(1, b.t / b.dura) * Math.PI)) * 0.85;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); ctx.stroke();
+      });
+      bolhas = bolhas.filter((b) => b.t < b.dura && b.y > linha + 12);
+      quadro = ondas.length || gotas.length || bolhas.length ? requestAnimationFrame(passo) : 0;
+    };
+    const respingar = (x, y, forca) => {
+      if (ondas.length > 5) return;
+      medirSeMudou();
+      ondas.push({ x, t: 0, f: 13 * forca });
+      const n = Math.round(48 * forca);
+      for (let i = 0; i < n; i++) {
+        const lado = sorte(-1, 1);
+        gotas.push({ x: x + lado * 60 * forca, y: linha, vx: lado * sorte(40, 620) * forca, vy: -sorte(180, 560) * Math.sqrt(forca), r: sorte(1.2, 4.2), t: 0, fim: linha + 4 });
+        bolhas.push({ x: x + lado * 130 * forca, y: Math.max(y, linha + 40) + sorte(0, 160) * forca, v: sorte(60, 210), r: sorte(1.5, 6), t: 0, dura: sorte(0.6, 1.4) });
+      }
+      if (!quadro) { antes = performance.now(); quadro = requestAnimationFrame(passo); }
+    };
+    const medirSeMudou = () => { if (largura !== agua.clientWidth || linha !== agua.offsetTop + 14) medir(); };
+    let caiu = false;
+    const cair = () => {
+      if (caiu) return;
+      caiu = true;
+      foto.classList.remove("espera");
+      foto.classList.add("caiu");
+      setTimeout(() => respingar(agua.clientWidth * 0.55, linha + 160, 1), 180);
+    };
+    foto.classList.add("espera");
+    foto.decode().then(cair, cair);
+    setTimeout(cair, 2500);
+    agua.addEventListener("click", (e) => {
+      const r = agua.getBoundingClientRect();
+      respingar(e.clientX - r.left, agua.offsetTop + e.clientY - r.top, 0.5);
+    });
   }
 })();
 </script>
