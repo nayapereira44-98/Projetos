@@ -11,7 +11,7 @@ Landing page do Perfil Organizado, planejador de redes sociais no Notion da dass
 - **Link de compra:** em `index.html`, use "Localizar e substituir" no endereço `https://pay.cakto.com.br/uhcaurr`. É o mesmo em todos os botões.
 - **Preço:** procure por `67`. Aparece na descrição da página, no botão principal, na oferta e na barra do celular.
 - **E-mail de contato:** procure por `victoria.lima@dassah.co`.
-- **Vídeos e fotos:** substitua o arquivo em `midia/` mantendo o mesmo nome e as mesmas medidas. Usados na página: `computador.mp4` e `celular.mp4` (com `capa-computador.jpg` e `capa-celular.jpg`), `foto-calendario`, `foto-etapas`, `foto-editorias`, `foto-concorrentes`, `foto-celular-objetivos` e `foto-celular-calendario`. Os vídeos não têm som, tocam só quando aparecem na tela e têm botão de pausar. As fotos ampliam ao clicar.
+- **Vídeos e fotos:** substitua o arquivo em `midia/` mantendo o mesmo nome e as mesmas medidas. `computador.mp4` roda dentro da janela e `celular.mp4` dentro do aparelho (capas: `capa-computador.jpg` e `capa-celular.jpg`). As fotos `foto-*.jpg` formam a galeria, que anda sozinha em ciclo, pode ser arrastada e amplia ao clicar. Vídeos e galeria têm botão de pausar.
 
 ## Antes de divulgar
 

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perfil Organizado · planejador de redes sociais no Notion | dassah.co</title>
-<meta name="claude:search" content="Página de venda do Perfil Organizado, um planejador de redes sociais no Notion com 8 etapas, por R$ 67 em pagamento único. Mostra como cada post se liga a um objetivo do negócio, o que vem incluído, para quem serve e as dúvidas mais comuns. Traz vídeos e fotos do planejador no computador e no celular.">
-<meta name="description" content="Planejador no Notion que liga cada post a um objetivo do seu negócio. Oito etapas, exemplo preenchido e pagamento único de R$ 67.">
+<title>Perfil Organizado: planejador de redes sociais no Notion | dassah.co</title>
+<meta name="claude:search" content="Página de venda do Perfil Organizado, planejador de redes sociais no Notion em 8 etapas, por R$ 67 em pagamento único. Traz o que vem incluído, para quem serve, dúvidas e imagens do planejador no computador e no celular.">
+<meta name="description" content="Planejador no Notion que liga cada post a um objetivo do seu negócio. São 8 etapas, com exemplo de confeitaria. R$ 67, pagamento único.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="dassah.co">
-<meta property="og:title" content="Perfil Organizado: pare de decidir o que postar em cima da hora">
-<meta property="og:description" content="Um planejador no Notion que liga cada post a um objetivo do seu negócio. R$ 67, pagamento único.">
+<meta property="og:title" content="Pare de decidir o que postar em cima da hora">
+<meta property="og:description" content="Perfil Organizado, o planejador no Notion que liga cada post a um objetivo do seu negócio. R$ 67, pagamento único.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#45171B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2345171B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='22' text-anchor='middle' fill='%23EFE7D8'%3Ed%3C/text%3E%3C/svg%3E">
@@ -139,48 +139,59 @@ a{color:inherit;text-underline-offset:.2em}
 .legenda{margin-top:18px;font-size:.875rem;color:var(--apoio)}
 
 /* ---------- Veja por dentro (vídeos e fotos reais) ---------- */
+.dentro-dele{overflow:hidden;overflow:clip}
 .dentro-dele .intro{margin-top:20px;font-size:1.125rem;color:var(--apoio);max-width:36em}
-.dentro-dele h3{font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.15;letter-spacing:-.015em}
-.dentro-dele h3+p{margin-top:10px;color:var(--apoio);max-width:34em}
-.dentro-dele video,.dentro-dele img{display:block;width:100%;height:auto}
-.no-computador{margin-top:clamp(40px,5vw,72px)}
-.tela{position:relative;background:#fff;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
-.no-computador .tela{margin-top:28px}
-.tocar{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:99px;background:var(--bordo);color:var(--seda);font:500 .9375rem/1 var(--texto);cursor:pointer}
-.tocar:hover{background:var(--chocolate)}
-.tocar:focus-visible{outline-color:var(--seda);outline-offset:-5px;border-radius:99px}
+
+/* Cena: janela do computador atrás, celular na frente */
+.cena{--celular:min(70vw,290px);position:relative;margin-top:44px}
+.janela{width:max(640px,118vw);background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgb(0 0 0/.6)}
+.janela-topo{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;color:#2A0B0F;font-size:.9375rem;border-bottom:1px solid #ece6dc}
+.janela-topo i{width:11px;height:11px;border-radius:50%;background:var(--escova)}
+.janela-topo i:first-child{background:var(--bordo)}
+.janela-topo i:nth-child(2){background:#9c7c74}
+.janela-topo span{margin-left:10px}
+.cena video{display:block;width:100%;object-fit:cover;background:#fff}
+/* a gravação tem margem branca à esquerda: object-position pula essa parte */
+.janela video{height:460px;object-position:37% 0}
+.aparelho{position:relative;width:var(--celular);margin:-72px auto 0;padding:9px;border-radius:46px;background:#120507;box-shadow:0 0 0 1px #75474a,0 28px 50px -12px rgb(0 0 0/.7)}
+.aparelho-tela{border-radius:37px;overflow:hidden;background:#fff}
+.aparelho-tela::before{content:"";display:block;width:30%;height:22px;margin:10px auto 6px;border-radius:99px;background:#120507}
+.aparelho video{height:auto;aspect-ratio:586/1268}
+.tocar{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px 8px 14px;border:1px solid var(--linha);border-radius:4px;background:none;color:inherit;font:500 .9375rem/1 var(--texto);cursor:pointer}
+.tocar:hover{border-color:currentColor}
 .tocar[hidden]{display:none}
-.tocar svg{width:18px;height:18px;fill:currentColor}
+.tocar svg{width:16px;height:16px;fill:currentColor}
 .tocar .i-tocar,.tocar.parado .i-pausar{display:none}
 .tocar.parado .i-tocar{display:block}
-.no-celular{margin-top:clamp(64px,8vw,112px);display:grid;gap:32px}
-.aparelho{width:min(100%,300px);margin-inline:auto;padding:10px;border-radius:44px;background:var(--chocolate);box-shadow:0 0 0 1px var(--linha)}
-.aparelho .tela{border:0;border-radius:34px}
-.aparelho .tocar{right:50%;transform:translateX(50%);bottom:16px}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.par a,.galeria a{display:block;position:relative;overflow:hidden;background:#fff;border:1px solid var(--linha);cursor:zoom-in}
-.par a{border-radius:16px}
-@media (min-width:800px){
-  .no-celular{grid-template-columns:320px minmax(0,1fr);gap:clamp(40px,7vw,104px);align-items:end}
-  .no-celular .aparelho{width:320px;grid-column:1;grid-row:1}
-  .par{margin-top:40px;grid-template-columns:repeat(2,minmax(0,236px));gap:24px}
-}
-@media (max-width:699px){
-  .no-computador .tela{margin-inline:calc(var(--lado)*-1);border-inline:0;border-radius:0}
-  .tocar{padding:0;width:44px;justify-content:center}
-  .tocar span:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .aparelho .tocar{right:14px;transform:none}
-}
-/* As fotos aparecem aproximadas, sem a margem branca da esquerda; ao clicar, abrem inteiras. */
-.galeria{margin-top:clamp(64px,8vw,112px);display:grid;gap:36px}
-.galeria a{border-radius:8px;aspect-ratio:1/1.08}
-.dentro-dele .galeria img{position:absolute;top:0;width:230%;max-width:none;left:-48%}
-.galeria figcaption{margin-top:12px;font:400 1.25rem/1.3 var(--titulo)}
+.controle{display:flex;justify-content:center;margin-top:28px}
 @media (min-width:700px){
-  .galeria{grid-template-columns:1fr 1fr;gap:44px 28px}
-  .galeria a{aspect-ratio:3/2}
-  .dentro-dele .galeria img{width:127%;left:-27%}
+  .cena{--celular:max(25%,212px);margin-top:clamp(40px,4.5vw,64px);padding-bottom:48px}
+  .janela{width:85%}
+  .janela video{height:auto;aspect-ratio:1240/850;object-position:45% 0}
+  .aparelho{position:absolute;right:0;bottom:0;margin:0}
+  .cena+.controle{justify-content:flex-start;margin-top:-28px;position:relative;width:max-content}
 }
+
+/* Galeria: fila de fotos de borda a borda, em ciclo */
+.galeria{--alto:400px;margin:clamp(72px,8vw,112px) calc(var(--lado)*-1) 0;overflow-x:auto;scrollbar-width:none;-webkit-user-select:none;user-select:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria.viva{overflow:hidden;overflow:clip;overflow-clip-margin:8px;touch-action:pan-y pinch-zoom;cursor:grab}
+.galeria.viva.arrastando,.galeria.viva.arrastando a{cursor:grabbing}
+.trilho-fotos{display:flex;width:max-content}
+.viva .trilho-fotos{will-change:transform}
+.fila{display:flex;flex:none;gap:16px;padding:6px 16px 6px 0}
+.galeria:not(.viva) .fila{padding-inline:var(--lado)}
+.fila a{display:block;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.fila img{display:block;height:var(--alto);width:auto;aspect-ratio:780/1688;object-fit:cover;-webkit-user-drag:none}
+.fila .larga img{width:330px;aspect-ratio:auto;object-position:42% 0}
+.fila figcaption{margin-top:12px;font-size:.9375rem;color:var(--apoio)}
+@media (min-width:700px){
+  .galeria{--alto:440px}
+  .fila{gap:24px;padding-right:24px}
+  .fila .larga img{width:590px;object-position:100% 0}
+  .fila .calendario img{width:430px;object-position:48% 0}
+}
+
 .ampliada{border:0;padding:0;margin:auto;background:#fff;color:var(--chocolate);border-radius:8px;width:max-content;max-width:min(1440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
 .ampliada[open]{display:flex;flex-direction:column}
 .ampliada::backdrop{background:rgb(18 5 7/.86)}
@@ -189,14 +200,6 @@ a{color:inherit;text-underline-offset:.2em}
 .ampliada div{overflow:auto;min-height:0;overscroll-behavior:contain}
 .ampliada img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 88px)}
 @media (max-width:799px){.ampliada .deitada{max-width:none;width:1000px;max-height:none}}
-
-/* ---------- Reconhecimento ---------- */
-.semana h2{max-width:17ch}
-.semana ul{display:grid;gap:36px;margin-top:clamp(40px,6vw,80px)}
-.semana li{font:400 clamp(1.3125rem,2.1vw,1.75rem)/1.32 var(--titulo);letter-spacing:-.01em;max-width:24em;text-wrap:pretty}
-@media (min-width:800px){
-  .semana ul{grid-template-columns:1fr 1fr;gap:64px clamp(48px,8vw,120px)}
-}
 
 /* ---------- Objetivo tangível ---------- */
 .negocio h2{font-size:clamp(2.5rem,7.2vw,5.75rem);line-height:1.02;letter-spacing:-.018em}
@@ -302,9 +305,9 @@ a{color:inherit;text-underline-offset:.2em}
     <div class="chamada">
       <h1>Pare de decidir o que postar em cima da hora.</h1>
       <div>
-        <p>O Perfil Organizado é um planejador no Notion que liga cada post a um objetivo do seu negócio. Você sabe o que postar, quando e por quê.</p>
+        <p>O Perfil Organizado é um planejador no Notion que liga cada post a um objetivo do seu negócio.</p>
         <a class="botao" data-esconde-barra href="https://pay.cakto.com.br/uhcaurr">Quero o planejador por R$&nbsp;67</a>
-        <p class="apoio">Pagamento único. Pix ou cartão. Funciona na conta gratuita do Notion.</p>
+        <p class="apoio">Pagamento único, no Pix ou cartão. Funciona na conta gratuita do Notion.</p>
       </div>
     </div>
 
@@ -348,73 +351,54 @@ a{color:inherit;text-underline-offset:.2em}
           </div>
         </div>
       </div>
-      <figcaption class="legenda">Exemplo fictício de uma confeitaria, incluído no planejador.</figcaption>
+      <figcaption class="legenda">Exemplo fictício de confeitaria, incluído no planejador.</figcaption>
     </figure>
   </div>
 </div>
 
-<section class="faixa clara dentro-dele" aria-labelledby="t-dentro">
+<section class="faixa funda dentro-dele" aria-labelledby="t-dentro">
   <div class="dentro">
     <h2 id="t-dentro">Veja o planejador por dentro</h2>
-    <p class="intro">Gravado no próprio planejador, com o exemplo da confeitaria que vem incluído.</p>
+    <p class="intro">Monte no computador e acompanhe no celular, pelo aplicativo do Notion.</p>
 
-    <div class="no-computador">
-      <h3>No computador, para planejar</h3>
-      <p>Monte objetivos, temas e o calendário do mês com espaço para enxergar tudo.</p>
-      <div class="tela">
-        <video src="midia/computador.mp4" poster="midia/capa-computador.jpg" width="1440" height="850" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: o cursor percorre o planejador no computador, passando pelas etapas, objetivos, concorrentes, editorias e pelo cronograma em lista, calendário e etapas."></video>
-        <button class="tocar parado" type="button" hidden><svg class="i-tocar" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="i-pausar" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><span>Tocar</span><span class="so-leitor"> vídeo do computador</span></button>
+    <div class="cena">
+      <div class="janela">
+        <div class="janela-topo" aria-hidden="true"><i></i><i></i><i></i><span>Perfil Organizado</span></div>
+        <video src="midia/computador.mp4" poster="midia/capa-computador.jpg" width="1440" height="850" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: o cursor percorre o planejador no computador, dos objetivos ao cronograma."></video>
       </div>
+      <div class="aparelho"><div class="aparelho-tela">
+        <video src="midia/celular.mp4" poster="midia/capa-celular.jpg" width="586" height="1268" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: uma pessoa abre os objetivos e o cronograma no celular."></video>
+      </div></div>
     </div>
+    <div class="controle"><button class="tocar parado" id="tocar-videos" type="button" hidden><svg class="i-tocar" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="i-pausar" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><span>Tocar vídeos</span></button></div>
+  </div>
 
-    <div class="no-celular">
-      <div>
-        <h3>No celular, para acompanhar</h3>
-        <p>Abra o cronograma onde estiver e veja o que vai ao ar e em que pé está.</p>
-        <div class="par">
-          <a href="midia/foto-celular-objetivos.jpg" data-ampliar="Objetivos no celular"><img src="midia/foto-celular-objetivos.jpg" width="780" height="1688" loading="lazy" alt="Página de objetivos no celular, com a tabela que troca o objetivo vago pelo tangível."></a>
-          <a href="midia/foto-celular-calendario.jpg" data-ampliar="Calendário no celular"><img src="midia/foto-celular-calendario.jpg" width="780" height="1688" loading="lazy" alt="Calendário de janeiro de 2027 no celular, com pontos nos dias que têm post."></a>
-        </div>
-      </div>
-      <div class="aparelho">
-        <div class="tela">
-          <video src="midia/celular.mp4" poster="midia/capa-celular.jpg" width="586" height="1268" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: uma pessoa usa o planejador no celular, abre os objetivos, passa pelos concorrentes e pelas editorias e troca o cronograma de lista para calendário."></video>
-          <button class="tocar parado" type="button" hidden><svg class="i-tocar" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="i-pausar" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><span>Tocar</span><span class="so-leitor"> vídeo do celular</span></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="galeria">
-      <figure><a href="midia/foto-calendario.jpg" data-ampliar="O mês em calendário"><img src="midia/foto-calendario.jpg" width="1440" height="851" loading="lazy" alt="Calendário de janeiro de 2027 com seis posts, cada um com a etapa e o formato."></a><figcaption>O mês em calendário</figcaption></figure>
-      <figure><a href="midia/foto-etapas.jpg" data-ampliar="Cada post na sua etapa"><img src="midia/foto-etapas.jpg" width="1440" height="851" loading="lazy" alt="Quadro com os posts separados em ideia, roteiro, produção e pronto."></a><figcaption>Cada post na sua etapa</figcaption></figure>
-      <figure><a href="midia/foto-editorias.jpg" data-ampliar="Os temas fixos do perfil"><img src="midia/foto-editorias.jpg" width="1440" height="851" loading="lazy" alt="Tabela de editorias com a função de cada tema, o objetivo que ajuda e o assunto."></a><figcaption>Os temas fixos do perfil</figcaption></figure>
-      <figure><a href="midia/foto-concorrentes.jpg" data-ampliar="O que olhar na concorrência"><img src="midia/foto-concorrentes.jpg" width="1440" height="851" loading="lazy" alt="Perguntas para analisar um perfil e a tabela de concorrentes para preencher."></a><figcaption>O que olhar na concorrência</figcaption></figure>
+  <div class="galeria" id="galeria" role="region" aria-label="Fotos do planejador">
+    <div class="trilho-fotos">
+      <ul class="fila">
+        <li class="larga calendario"><figure><a href="midia/foto-calendario.jpg" data-ampliar="Calendário do mês"><img src="midia/foto-calendario.jpg" width="1440" height="851" loading="lazy" draggable="false" alt="Calendário de janeiro de 2027 com seis posts, cada um com a etapa e o formato."></a><figcaption>Calendário do mês</figcaption></figure></li>
+        <li><figure><a href="midia/foto-celular-objetivos.jpg" data-ampliar="Objetivos no celular"><img src="midia/foto-celular-objetivos.jpg" width="780" height="1688" loading="lazy" draggable="false" alt="Página de objetivos no celular, com a tabela que troca o objetivo vago pelo tangível."></a><figcaption>Objetivos no celular</figcaption></figure></li>
+        <li class="larga"><figure><a href="midia/foto-etapas.jpg" data-ampliar="Posts por etapa"><img src="midia/foto-etapas.jpg" width="1440" height="851" loading="lazy" draggable="false" alt="Quadro com os posts separados em ideia, roteiro, produção e pronto."></a><figcaption>Posts por etapa</figcaption></figure></li>
+        <li><figure><a href="midia/foto-celular-lista.jpg" data-ampliar="Lista no celular"><img src="midia/foto-celular-lista.jpg" width="780" height="1688" loading="lazy" draggable="false" alt="Lista de posts do exemplo no celular."></a><figcaption>Lista no celular</figcaption></figure></li>
+        <li class="larga"><figure><a href="midia/foto-editorias.jpg" data-ampliar="Editorias, os temas fixos"><img src="midia/foto-editorias.jpg" width="1440" height="851" loading="lazy" draggable="false" alt="Tabela de editorias com a função de cada tema, o objetivo que ajuda e o assunto."></a><figcaption>Editorias, os temas fixos</figcaption></figure></li>
+        <li class="larga"><figure><a href="midia/foto-objetivos.jpg" data-ampliar="Objetivos com número"><img src="midia/foto-objetivos.jpg" width="1440" height="851" loading="lazy" draggable="false" alt="Tabela de objetivos com prioridade, tipo e o que contar em cada um."></a><figcaption>Objetivos com número</figcaption></figure></li>
+        <li><figure><a href="midia/foto-celular-calendario.jpg" data-ampliar="Calendário no celular"><img src="midia/foto-celular-calendario.jpg" width="780" height="1688" loading="lazy" draggable="false" alt="Calendário de janeiro de 2027 no celular, com pontos nos dias que têm post."></a><figcaption>Calendário no celular</figcaption></figure></li>
+        <li class="larga"><figure><a href="midia/foto-concorrentes.jpg" data-ampliar="Análise de concorrentes"><img src="midia/foto-concorrentes.jpg" width="1440" height="851" loading="lazy" draggable="false" alt="Perguntas para analisar um perfil e a tabela de concorrentes para preencher."></a><figcaption>Análise de concorrentes</figcaption></figure></li>
+      </ul>
     </div>
   </div>
+  <div class="controle"><button class="tocar parado" id="tocar-fotos" type="button" hidden><svg class="i-tocar" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="i-pausar" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><span>Passar fotos</span></button></div>
 </section>
 
-<section class="faixa media semana" aria-labelledby="t-semana">
-  <div class="dentro">
-    <h2 id="t-semana">Se você cuida do próprio Instagram, conhece esta semana</h2>
-    <ul>
-      <li>Segunda você promete que vai postar mais. Quinta ainda não saiu nada.</li>
-      <li>A ideia boa aparece no banho e some antes de virar post.</li>
-      <li>Você olha o perfil da concorrente e não sabe o que fazer de diferente.</li>
-      <li>Posta, recebe curtida e não sabe se aquilo trouxe cliente.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="faixa funda negocio" aria-labelledby="t-negocio">
+<section class="faixa media negocio" aria-labelledby="t-negocio">
   <div class="dentro">
     <h2 id="t-negocio">Primeiro o negócio, depois o post</h2>
-    <p class="intro">Mais seguidores não paga conta. No planejador, você começa por um objetivo com número e prazo, e cada post precisa ajudar a chegar lá.</p>
+    <p class="intro">Você posta, recebe curtidas e não sabe se elas trouxeram clientes. Aqui, cada post nasce de um objetivo com número e prazo.</p>
     <ul class="trocas">
-      <li><span class="vago"><span class="so-leitor">Objetivo vago: </span>“Quero mais seguidores”</span><svg class="seta" viewBox="0 0 36 24" aria-hidden="true"><path d="M0 12h34M25 3l9 9-9 9"/></svg><span class="tangivel"><span class="so-leitor">Objetivo tangível: </span>Receber 15 pedidos de orçamento por mês pelo direct até março</span></li>
+      <li><span class="vago"><span class="so-leitor">Objetivo vago: </span>“Quero mais seguidores”</span><svg class="seta" viewBox="0 0 36 24" aria-hidden="true"><path d="M0 12h34M25 3l9 9-9 9"/></svg><span class="tangivel"><span class="so-leitor">Objetivo tangível: </span>Receber 15 pedidos de orçamento por mês até março</span></li>
       <li><span class="vago"><span class="so-leitor">Objetivo vago: </span>“Quero vender mais”</span><svg class="seta" viewBox="0 0 36 24" aria-hidden="true"><path d="M0 12h34M25 3l9 9-9 9"/></svg><span class="tangivel"><span class="so-leitor">Objetivo tangível: </span>Passar de 20 para 30 encomendas por mês até abril</span></li>
-      <li><span class="vago"><span class="so-leitor">Objetivo vago: </span>“Quero ser conhecida”</span><svg class="seta" viewBox="0 0 36 24" aria-hidden="true"><path d="M0 12h34M25 3l9 9-9 9"/></svg><span class="tangivel"><span class="so-leitor">Objetivo tangível: </span>Ter 5 clientes novos por mês dizendo que me acharam no Instagram</span></li>
     </ul>
-    <p class="apoio">São exemplos de objetivo, não promessa de resultado.</p>
+    <p class="apoio">Exemplos fictícios, sem promessa de resultado.</p>
   </div>
 </section>
 
@@ -422,13 +406,13 @@ a{color:inherit;text-underline-offset:.2em}
   <div class="dentro">
     <h2 id="t-etapas">Oito etapas, na ordem certa</h2>
     <ol>
-      <li><span class="n" aria-hidden="true">1</span><h3>Comece aqui</h3><p>O passo a passo do primeiro dia e a rotina da semana.</p></li>
-      <li><span class="n" aria-hidden="true">2</span><h3>Objetivos do negócio</h3><p>O que você quer alcançar, em número e data.</p></li>
+      <li><span class="n" aria-hidden="true">1</span><h3>Comece aqui</h3><p>Primeiro dia e rotina da semana.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Objetivos do negócio</h3><p>Aonde chegar, com número e data.</p></li>
       <li><span class="n" aria-hidden="true">3</span><h3>Minha marca</h3><p>Público, promessa, tom de voz e bio.</p></li>
-      <li><span class="n" aria-hidden="true">4</span><h3>Análise de concorrentes</h3><p>O que já existe e onde está o seu espaço.</p></li>
-      <li><span class="n" aria-hidden="true">5</span><h3>Editorias</h3><p>De 3 a 5 temas fixos para nunca começar do zero.</p></li>
-      <li><span class="n" aria-hidden="true">6</span><h3>Banco de ideias</h3><p>20 perguntas para destravar e um lugar para guardar tudo.</p></li>
-      <li><span class="n" aria-hidden="true">7</span><h3>Cronograma</h3><p>Calendário e etapas, da ideia ao publicado.</p></li>
+      <li><span class="n" aria-hidden="true">4</span><h3>Análise de concorrentes</h3><p>O que falta neles e você faz bem.</p></li>
+      <li><span class="n" aria-hidden="true">5</span><h3>Editorias</h3><p>De 3 a 5 temas fixos.</p></li>
+      <li><span class="n" aria-hidden="true">6</span><h3>Banco de ideias</h3><p>20 perguntas para achar assunto.</p></li>
+      <li><span class="n" aria-hidden="true">7</span><h3>Cronograma</h3><p>Da ideia ao post publicado.</p></li>
       <li><span class="n" aria-hidden="true">8</span><h3>Resultados do mês</h3><p>O que repetir, ajustar e parar.</p></li>
     </ol>
   </div>
@@ -440,15 +424,13 @@ a{color:inherit;text-underline-offset:.2em}
     <ul>
       <li>Você tem um pequeno negócio ou atende por conta própria</li>
       <li>Você mesma cuida do Instagram</li>
-      <li>Quer uma rotina que caiba na semana</li>
     </ul>
   </section>
   <section class="faixa media" aria-labelledby="t-nao">
     <h2 id="t-nao">Para quem não é</h2>
     <ul>
-      <li>Você procura posts prontos para copiar</li>
-      <li>Você gerencia vários clientes e precisa de controle de agência</li>
-      <li>Você espera resultado sem publicar</li>
+      <li>Você procura posts prontos, que não vêm incluídos</li>
+      <li>Você gerencia redes de vários clientes</li>
     </ul>
   </section>
 </div>
@@ -462,14 +444,14 @@ a{color:inherit;text-underline-offset:.2em}
     </div>
     <div>
       <ul class="inclui">
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>O planejador completo, com as 8 etapas</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>Um exemplo preenchido do começo ao fim</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>Planejador completo, com as 8 etapas</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>Exemplo de confeitaria com objetivos, editorias e 8 posts</li>
         <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>Modelo de roteiro para cada post</li>
-        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>Uma cópia só sua, para usar por quanto tempo quiser</li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5l4.5 4.5L16 4"/></svg>Cópia sua, sem prazo de uso</li>
       </ul>
-      <a class="botao" data-esconde-barra href="https://pay.cakto.com.br/uhcaurr">Comprar agora</a>
-      <p class="apoio">A Cakto, que processa o pagamento, soma R$&nbsp;0,99 de taxa de serviço.</p>
-      <p class="apoio">7 dias para desistir e receber o dinheiro de volta.</p>
+      <a class="botao" data-esconde-barra href="https://pay.cakto.com.br/uhcaurr">Comprar o planejador</a>
+      <p class="apoio">No pagamento, a Cakto soma R$&nbsp;0,99 de taxa de serviço.</p>
+      <p class="apoio">7 dias após a compra para pedir o dinheiro de volta.</p>
     </div>
   </div>
 </section>
@@ -478,7 +460,7 @@ a{color:inherit;text-underline-offset:.2em}
   <div class="dentro">
     <h2 id="t-servico">Prefere receber pronto?</h2>
     <div>
-      <p class="txt">A Dassah monta o planejador para o seu negócio: objetivos, concorrentes, editorias e o plano do primeiro mês. Você só aprova ou pede ajuste.</p>
+      <p class="txt">A Dassah monta o planejador do seu negócio, com objetivos, concorrentes, editorias e o plano do primeiro mês. Você aprova ou pede ajustes. Serviço contratado à parte.</p>
       <a class="botao" href="mailto:victoria.lima@dassah.co?subject=Quero%20o%20Perfil%20Organizado%20montado%20pela%20Dassah">Quero que a Dassah monte</a>
       <p class="apoio">Ou escreva para <a class="mail" href="mailto:victoria.lima@dassah.co?subject=Quero%20o%20Perfil%20Organizado%20montado%20pela%20Dassah">victoria.lima@dassah.co</a></p>
     </div>
@@ -489,12 +471,9 @@ a{color:inherit;text-underline-offset:.2em}
   <div class="dentro">
     <h2 id="t-duvidas">Dúvidas</h2>
     <div>
-      <details><summary>Preciso pagar o Notion?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Não. A conta gratuita é suficiente para começar.</p></details>
-      <details><summary>Nunca usei o Notion. Consigo?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Sim. A primeira etapa mostra como fazer a sua cópia e por onde começar.</p></details>
-      <details><summary>Como recebo?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Por e-mail, assim que o pagamento é confirmado. Você abre o link e duplica o planejador para a sua conta.</p></details>
-      <details><summary>Funciona no celular?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Sim, pelo aplicativo do Notion. Para montar pela primeira vez, o computador é mais confortável.</p></details>
-      <details><summary>Vem com posts prontos?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Não. Vem com o método, as perguntas e um exemplo para você criar os seus.</p></details>
-      <details><summary>E se eu não gostar?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Você tem 7 dias a partir da compra para pedir o dinheiro de volta.</p></details>
+      <details><summary>Nunca usei o Notion. Consigo?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Sim. A primeira etapa mostra por onde começar.</p></details>
+      <details><summary>Quanto tempo leva para montar?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Reserve cerca de duas horas na primeira vez.</p></details>
+      <details><summary>Como recebo?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9h16"/><path class="v" d="M9 1v16"/></svg></summary><p>Por e-mail, após a confirmação do pagamento. Abra o link e duplique o planejador na sua conta.</p></details>
     </div>
   </div>
 </section>
@@ -505,7 +484,7 @@ a{color:inherit;text-underline-offset:.2em}
   <div class="dentro">
     <span class="marca">dassah.co</span>
     <a href="mailto:victoria.lima@dassah.co">victoria.lima@dassah.co</a>
-    <p class="apoio">Notion e Instagram são marcas de seus donos e não têm ligação com este produto.</p>
+    <p class="apoio">Notion e Instagram são marcas de seus donos, sem ligação com este produto.</p>
   </div>
 </footer>
 
@@ -533,39 +512,180 @@ a{color:inherit;text-underline-offset:.2em}
   document.querySelectorAll('[data-esconde-barra]').forEach((b) => observador.observe(b));
 })();
 
-// Vídeos: tocam só quando aparecem na tela e param se a pessoa pausar.
+const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Vídeos: um botão só para os dois. Cada um toca apenas enquanto aparece na tela.
 // Quem pede menos movimento no aparelho decide quando tocar. Sem JavaScript, ficam os controles do navegador.
 (() => {
-  const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.tela video').forEach((video) => {
-    const botao = video.parentElement.querySelector('.tocar');
-    const texto = botao.querySelector('span');
-    let naTela = false;
-    let querTocar = !menosMovimento.matches;
-    const atualizar = () => {
-      if (naTela && querTocar) video.play().catch(() => {});
-      else video.pause();
-    };
-    const mostrarEstado = () => {
-      botao.classList.toggle('parado', video.paused);
-      texto.textContent = video.paused ? 'Tocar' : 'Pausar';
-    };
-    video.muted = true;
-    video.controls = false;
-    botao.hidden = false;
-    video.addEventListener('play', mostrarEstado);
-    video.addEventListener('pause', mostrarEstado);
-    botao.addEventListener('click', () => {
-      querTocar = video.paused;
-      naTela = true;
-      atualizar();
-    });
-    if (!('IntersectionObserver' in window)) return;
-    new IntersectionObserver(([e]) => {
-      naTela = e.isIntersecting;
-      atualizar();
-    }, { threshold: 0.35 }).observe(video);
+  const videos = [...document.querySelectorAll('.cena video')];
+  const botao = document.getElementById('tocar-videos');
+  const naTela = new Set();
+  let querTocar = !menosMovimento;
+
+  const mostrarEstado = () => {
+    botao.classList.toggle('parado', !querTocar);
+    botao.querySelector('span').textContent = querTocar ? 'Pausar vídeos' : 'Tocar vídeos';
+  };
+  const tocar = (video) => video.play().catch((erro) => {
+    // O iPhone em modo de pouca energia bloqueia o início automático: o botão passa a oferecer "Tocar".
+    if (erro.name === 'NotAllowedError') { querTocar = false; mostrarEstado(); }
   });
+
+  videos.forEach((video) => { video.muted = true; video.controls = false; });
+  botao.hidden = false;
+  mostrarEstado();
+  botao.addEventListener('click', () => {
+    querTocar = !querTocar;
+    mostrarEstado();
+    videos.forEach((video) => (querTocar ? tocar(video) : video.pause()));
+  });
+
+  if (!('IntersectionObserver' in window)) { querTocar = false; mostrarEstado(); return; }
+  const observador = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) naTela.add(target); else naTela.delete(target);
+    if (isIntersecting && querTocar) tocar(target); else target.pause();
+  }), { threshold: 0.15 });
+  videos.forEach((video) => observador.observe(video));
+})();
+
+// Galeria em ciclo. A posição fica numa variável própria e a fila anda por transform (não por scrollLeft),
+// então não há arredondamento no Safari nem disputa com a inércia da rolagem do aparelho.
+(() => {
+  const galeria = document.getElementById('galeria');
+  const trilho = galeria.querySelector('.trilho-fotos');
+  const fila = trilho.querySelector('.fila');
+  const botao = document.getElementById('tocar-fotos');
+  const VELOCIDADE = 28; // pixels por segundo
+  let anda = !menosMovimento;
+  let posicao = 0;
+  let largura = 1;
+  let inercia = 0; // pixels por milissegundo
+  let retomaEm = 0;
+  let visivel = false;
+  let mouseEmCima = false;
+  let gesto = null;
+  let arrastou = false;
+  let quadro = 0;
+  let anterior = 0;
+
+  const desenhar = () => {
+    posicao = ((posicao % largura) + largura) % largura;
+    trilho.style.transform = `translate3d(${-posicao}px,0,0)`;
+  };
+
+  // Cópias só para completar o ciclo: escondidas do leitor de tela e fora do Tab (sem href).
+  const copiar = () => {
+    const copia = fila.cloneNode(true);
+    copia.setAttribute('aria-hidden', 'true');
+    copia.querySelectorAll('a').forEach((a) => a.removeAttribute('href'));
+    trilho.append(copia);
+  };
+  const medir = () => {
+    largura = fila.getBoundingClientRect().width;
+    while (trilho.children.length < Math.ceil(galeria.clientWidth / largura) + 1) copiar();
+    desenhar();
+  };
+
+  const parada = (agora) => !anda || mouseEmCima || agora < retomaEm
+    || galeria.querySelector('a:focus-visible') || document.querySelector('dialog[open]');
+  const passo = (agora) => {
+    const tempo = Math.min(agora - anterior, 50);
+    anterior = agora;
+    if (!gesto) {
+      if (Math.abs(inercia) > 0.02) {
+        posicao += inercia * tempo;
+        inercia *= Math.exp(-tempo / 325);
+        desenhar();
+      } else if (!parada(agora)) {
+        posicao += (VELOCIDADE * tempo) / 1000;
+        desenhar();
+      }
+    }
+    quadro = visivel ? requestAnimationFrame(passo) : 0;
+  };
+  const ligar = () => {
+    if (quadro || !visivel) return;
+    anterior = performance.now();
+    quadro = requestAnimationFrame(passo);
+  };
+
+  galeria.classList.add('viva');
+  medir();
+  new ResizeObserver(medir).observe(galeria);
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    if (visivel) galeria.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+    ligar();
+  }, { rootMargin: '300px 0px' }).observe(galeria);
+
+  galeria.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    arrastou = Math.abs(inercia) > 0.1; // tocar na fila em movimento só faz parar
+    inercia = 0;
+    gesto = { id: e.pointerId, inicio: e.clientX, x: e.clientX, hora: e.timeStamp, movendo: false };
+  });
+  galeria.addEventListener('pointermove', (e) => {
+    if (!gesto || e.pointerId !== gesto.id) return;
+    if (!gesto.movendo) {
+      if (Math.abs(e.clientX - gesto.inicio) < 6) return;
+      gesto.movendo = true;
+      gesto.x = e.clientX;
+      gesto.hora = e.timeStamp;
+      arrastou = true;
+      galeria.setPointerCapture(e.pointerId);
+      galeria.classList.add('arrastando');
+      return;
+    }
+    const andou = gesto.x - e.clientX;
+    const tempo = Math.max(e.timeStamp - gesto.hora, 1);
+    posicao += andou;
+    inercia = inercia * 0.6 + (andou / tempo) * 0.4;
+    gesto.x = e.clientX;
+    gesto.hora = e.timeStamp;
+    desenhar();
+  });
+  const soltar = (e) => {
+    if (!gesto || e.pointerId !== gesto.id) return;
+    const parouAntes = e.timeStamp - gesto.hora > 90;
+    inercia = gesto.movendo && !parouAntes && !menosMovimento ? Math.max(-3, Math.min(3, inercia)) : 0;
+    gesto = null;
+    if (e.pointerType !== 'mouse') retomaEm = performance.now() + 2500;
+    galeria.classList.remove('arrastando');
+  };
+  window.addEventListener('pointerup', soltar);
+  window.addEventListener('pointercancel', soltar);
+  galeria.addEventListener('click', (e) => {
+    if (!arrastou || e.detail === 0) return; // detail 0 = teclado
+    e.preventDefault();
+    e.stopPropagation();
+    arrastou = false;
+  }, true);
+  galeria.addEventListener('dragstart', (e) => e.preventDefault());
+  galeria.addEventListener('pointerenter', (e) => { mouseEmCima = e.pointerType === 'mouse'; });
+  galeria.addEventListener('pointerleave', () => { mouseEmCima = false; });
+  galeria.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    inercia = 0;
+    posicao += e.deltaX;
+    desenhar();
+  }, { passive: false });
+  // Pelo teclado, a foto em foco vem para dentro da tela.
+  galeria.addEventListener('focusin', (e) => {
+    galeria.scrollLeft = 0;
+    if (!e.target.matches(':focus-visible')) return;
+    inercia = 0;
+    posicao = Math.max(0, e.target.closest('li').offsetLeft - fila.offsetLeft - 24);
+    desenhar();
+  });
+
+  const mostrarEstado = () => {
+    botao.classList.toggle('parado', !anda);
+    botao.querySelector('span').textContent = anda ? 'Pausar fotos' : 'Passar fotos';
+  };
+  botao.hidden = false;
+  mostrarEstado();
+  botao.addEventListener('click', () => { anda = !anda; inercia = 0; retomaEm = 0; mostrarEstado(); });
 })();
 
 // Fotos: clicar abre a imagem inteira. Sem JavaScript, o link abre o arquivo.
@@ -573,19 +693,18 @@ a{color:inherit;text-underline-offset:.2em}
   const janela = document.getElementById('ampliada');
   if (!janela.showModal) return;
   const area = janela.querySelector('div');
-  document.querySelectorAll('[data-ampliar]').forEach((link) => {
-    link.addEventListener('click', (evento) => {
-      if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
-      evento.preventDefault();
-      const foto = link.querySelector('img').cloneNode();
-      foto.loading = 'eager';
-      foto.classList.toggle('deitada', Number(foto.getAttribute('width')) > Number(foto.getAttribute('height')));
-      area.replaceChildren(foto);
-      document.getElementById('ampliada-titulo').textContent = link.dataset.ampliar;
-      janela.showModal();
-      area.scrollTop = 0;
-      area.scrollLeft = area.scrollWidth * 0.2; // pula a margem branca da esquerda
-    });
+  document.getElementById('galeria').addEventListener('click', (evento) => {
+    const link = evento.target.closest('[data-ampliar]');
+    if (!link || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+    const foto = link.querySelector('img').cloneNode();
+    foto.loading = 'eager';
+    foto.classList.toggle('deitada', Number(foto.getAttribute('width')) > Number(foto.getAttribute('height')));
+    area.replaceChildren(foto);
+    document.getElementById('ampliada-titulo').textContent = link.dataset.ampliar;
+    janela.showModal();
+    area.scrollTop = 0;
+    area.scrollLeft = area.scrollWidth * 0.2; // pula a margem branca da esquerda
   });
   janela.querySelector('button').addEventListener('click', () => janela.close());
   janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
