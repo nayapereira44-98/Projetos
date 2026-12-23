@@ -2,12 +2,13 @@
 
 Página que apresenta e vende a biblioteca no Notion com 30 agentes de IA em português, em 6 áreas. Traz um agente grátis para testar. A ideia central: o que se vende é a escolha e a organização, não os agentes soltos.
 
-Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/
+Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/pool-de-agentes/
 
 ## Como a página se comporta
 
 - No topo, a foto cai na água, a linha d'água ondula e as gotas somem em cerca de 1,5 segundo. Tocar na água solta mais respingos. Quem pede menos movimento no aparelho vê tudo parado.
 - A seção "É isto que você abre." mostra o template do Notion em uso, no computador e no celular, em um ciclo de 18 segundos. Não é vídeo: a tela foi recriada dentro da página, com o conteúdo do template. Só anda quando aparece na tela, tem botão de pausa e, para quem pede menos movimento, vira um quadro parado.
+- Dois vídeos sem som: a água atrás da demonstração e o mergulho no fechamento. Só carregam perto da tela, param fora dela e têm botão de pausa. Com economia de dados, movimento reduzido ou falha, fica a foto.
 - Os seis arcos escolhem a área e mostram os 5 agentes dela. O botão "Todos" mostra os 30.
 - Tem versão clara e escura, conforme o aparelho.
 
@@ -15,8 +16,9 @@ Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/rasc
 
 Abra o `index.html` e procure por `CONFIGURAÇÃO`. Escreva entre as aspas:
 
-- `PRECO`: preço mostrado em toda a página.
-- `LINK_PAGAMENTO`: endereço da página de pagamento. Enquanto estiver vazio, a oferta avisa "As vendas abrem em breve."
+- `PRECO`: preço de lançamento, mostrado em toda a página (hoje, R$ 67).
+- `PRECO_DEPOIS`: preço que vale depois do lançamento (R$ 97). Vazio: a frase "Preço de lançamento..." some. Quando o lançamento acabar, coloque o preço novo em `PRECO` e esvazie este.
+- `LINK_PAGAMENTO`: endereço da página de pagamento na Cakto. Enquanto estiver vazio, a oferta avisa "As vendas abrem em breve."
 - `EMAIL_SUPORTE`: e-mail para dúvidas e reembolso.
 - `LINK_PRIVACIDADE` e `LINK_TERMOS`: política de privacidade e termos de uso.
 
@@ -24,14 +26,14 @@ E-mail, política e termos só aparecem no rodapé quando preenchidos.
 
 ## Antes de vender
 
-1. Preencher a configuração e fazer uma compra de teste.
+1. Preencher a configuração e fazer uma compra de teste na Cakto, conferindo se o e-mail com o acesso chega.
 2. Apagar a linha com `noindex` no começo do arquivo, para o Google encontrar a página.
 3. Não colocar aqui o texto dos agentes pagos: este repositório é público. Só o Professor Particular é aberto.
 
 ## Serviços e créditos
 
 - Sem servidor, sem cadastro e sem coleta de dados pela página. Custo de publicação: zero (GitHub Pages).
-- Fontes Manrope e Covered By Your Grace (a letra de giz, só nas cinco anotações), do Google Fonts (licença aberta OFL).
+- Fontes Manrope e Covered By Your Grace (a letra de giz, só nas anotações curtas e nos números dos passos), do Google Fonts (licença aberta OFL).
 - Notion é marca de seu dono. A página não usa o logotipo dele.
 
 ### Fotos (pasta `img/`)
@@ -43,7 +45,14 @@ Todas foram só cortadas, reduzidas e ajustadas na cor geral. No topo para compu
 | `topo-*`, `compartilhar.jpg` | Pessoa caindo na piscina | [PxHere 1331001](https://pxhere.com/en/photo/1331001) | CC0 |
 | `pilula` | Água azul | [PxHere 1130496](https://pxhere.com/en/photo/1130496) | CC0 |
 | `nuvens`, `arco-marketing` | Céu | [PxHere 1248502](https://pxhere.com/en/photo/1248502) | CC0 |
-| `profundidade`, `piscina-*`, `pes-*`, `nadando-*`, `agua-funda-*` (escurecida), demais `arco-*` | Piscina, pés, nado, borda, água e boia | [Burst, da Shopify](https://www.shopify.com/stock-photos) | Licença Burst: uso comercial livre, sem crédito obrigatório |
+| `profundidade`, `piscina-*`, `pes-*`, demais `arco-*` | Piscina, pés, nado, borda, água e boia | [Burst, da Shopify](https://www.shopify.com/stock-photos) | Licença Burst: uso comercial livre, sem crédito obrigatório |
+
+### Vídeos (pasta `vid/`)
+
+| Arquivo | O que é | Origem | Licença |
+|---|---|---|---|
+| `agua*`, `img/agua-viva-*` | Água em movimento, desacelerada, desfocada e escurecida | [Coverr](https://coverr.co), "Flowing water" | Coverr: uso comercial livre, sem crédito obrigatório |
+| `mergulho*`, `img/mergulho-*` | Casal mergulhando no mar, com ajuste de cor | [Coverr](https://coverr.co), "A couple diving into the ocean" | Coverr: uso comercial livre, sem crédito obrigatório |
 
 Se o template mudar no Notion (nome de agente, ícone, texto da ficha), atualize também a demonstração: no `index.html`, procure por `id="demo"`. O conteúdo aparece duas vezes, no computador e no celular.
 

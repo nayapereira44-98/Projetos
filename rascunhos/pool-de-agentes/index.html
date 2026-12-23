@@ -8,14 +8,14 @@
 <meta name="description" content="30 agentes de IA reunidos, organizados e explicados num lugar só, para o negócio, os estudos, o concurso e a vida pessoal. Funciona no ChatGPT, no Claude e no Gemini.">
 <!-- Rascunho: esta linha esconde a página do Google. Tirar quando for publicar de verdade. -->
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/">
+<link rel="canonical" href="https://nayapereira44-98.github.io/Projetos/pool-de-agentes/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Pool de Agentes">
 <meta property="og:title" content="Pode pular. A parte difícil já foi pensada.">
 <meta property="og:description" content="30 agentes de IA reunidos, organizados e explicados num lugar só, para o negócio, os estudos, o concurso e a vida pessoal.">
-<meta property="og:url" content="https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/">
-<meta property="og:image" content="https://nayapereira44-98.github.io/Projetos/rascunhos/pool-de-agentes/img/compartilhar.jpg">
+<meta property="og:url" content="https://nayapereira44-98.github.io/Projetos/pool-de-agentes/">
+<meta property="og:image" content="https://nayapereira44-98.github.io/Projetos/pool-de-agentes/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pessoa acabando de cair na piscina, cercada de bolhas, com o título Pode pular. A parte difícil já foi pensada.">
@@ -132,9 +132,40 @@ h1 span{display:block}
 .giz{font:400 1.75rem/1.05 "Covered By Your Grace","Segoe Print","Comic Sans MS",cursive;letter-spacing:.02em;color:var(--giz);filter:url(#po-de-giz)}
 .giz svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 
+/* anotacoes espalhadas, uma por secao. "por-vir" so entra por script: sem ele, ja aparecem prontas */
+.desenha.por-vir{clip-path:inset(-30% 105% -30% -5%)}
+.desenha.feito{clip-path:inset(-30% -5% -30% -5%);transition:clip-path .9s cubic-bezier(.5,.1,.3,1)}
+svg.giz{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.giz .so-cel,.giz .so-pc{display:block}
+.giz.n-tchi,.giz.n-fundo{color:#fff;filter:url(#po-de-giz) drop-shadow(0 0 1px rgba(0,44,66,.8)) drop-shadow(0 1px 4px rgba(0,44,66,.8))}
+.giz.n-tchi{position:absolute;z-index:1;margin:0;left:14px;bottom:calc(var(--alt) - 104px);font-size:2.1rem;transform:rotate(-8deg);pointer-events:none}
+.n-tchi svg{width:54px;height:26px;margin:0 0 2px 20px}
+.abre p.giz{font-size:1.75rem;margin:10px auto 0}
+.n-eu{display:flex;justify-content:center;align-items:flex-start;gap:8px;width:max-content;position:relative;left:44px}
+.n-eu svg{width:30px;height:30px}
+.pensado .foto-r{position:relative}
+.giz.n-fundo{position:absolute;right:5%;bottom:7%;transform:rotate(-5deg);font-size:1.9rem;line-height:.95;text-align:center}
+.n-fundo svg{width:30px;height:30px;margin:0 0 4px -4px}
+.faixa .grande .risco{position:relative;display:inline-block;white-space:nowrap}
+.risco svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.24em;color:#fff;stroke-width:3.2}
+.raias{position:relative;max-width:1200px;margin:0 auto}
+.n-raia{display:flex;align-items:flex-end;gap:8px;width:max-content;margin:-18px 0 6px 28px}
+.n-raia svg{width:30px;height:32px;margin-bottom:-8px}
+html:not(.js) .js-so{display:none}
+@media (max-width:374px){.n-eu{left:16px}.vem .n-vem svg{display:none}}
+.n-gratis{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.n-gratis .so-pc{display:none}
+.copia-linha .n-gratis{align-self:flex-end;margin-right:26px}
+.n-gratis svg{width:28px;height:30px}
+
+/* videos: aparecem por cima da foto quando comecam a tocar */
+.vivo{opacity:0;transition:opacity .8s}
+.vivo.tocou{opacity:1}
+.demo>.vivo{border-radius:32px}
+
 /* demonstracao: o template do Notion em acao */
 .demo{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:#07303C;container-type:inline-size}
-.demo>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.demo>picture img,.demo>.vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .palco{--parado-cel:-45em;position:relative;height:850px;pointer-events:none;user-select:none;-webkit-user-select:none}
 .palco .giz{position:absolute;color:#F6FAF6;overflow:hidden;padding:4px 6px;filter:none}
 .palco .giz>span{display:block;filter:url(#po-de-giz)}
@@ -321,7 +352,7 @@ h1 span{display:block}
 @media (max-width:899px){.foto-r.em-pe{aspect-ratio:10/13;max-width:420px}}
 .teste-grade{display:grid;gap:32px}
 .passo-t{font-weight:500;color:var(--tinta);margin-bottom:10px}
-.passo-t+.botao{width:100%}
+.copia-linha{display:flex;flex-direction:column-reverse;gap:6px}
 .recado{min-height:1.65em;margin:8px 0 14px;color:var(--tinta)}
 .ias a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 4px;border-top:1px solid var(--linha);color:var(--tinta);font-weight:500;text-decoration:none}
 .ias a:hover{color:var(--clara)}
@@ -335,8 +366,21 @@ h1 span{display:block}
 
 /* passos */
 .escada{display:grid;gap:36px}
-.escada .n{display:block;font-weight:300;font-size:4.5rem;line-height:1;letter-spacing:-.05em;color:var(--clara);margin-bottom:14px}
+.escada .n{display:block;font-size:5.5rem;line-height:.95;margin-bottom:8px}
 .escada p{margin-top:8px;max-width:22rem}
+
+@media (min-width:560px){
+  .n-gratis .so-pc{display:block}.n-gratis .so-cel{display:none!important}
+  .n-gratis .so-pc svg{width:50px;height:28px}
+  .copia-linha .n-gratis{align-self:center;margin:0}
+}
+@media (min-width:700px){.giz.n-tchi{left:81%;bottom:auto;top:calc(100% - var(--alt) + 210px);font-size:2.8rem;transform:rotate(8deg)}.n-tchi svg{width:70px;height:34px;margin-left:26px}}
+@media (min-width:900px){
+  .abre p.giz{font-size:2rem;margin-top:14px}
+  .n-eu{left:110px}
+  .n-raia{position:absolute;left:40px;top:44px;margin:0;z-index:1}
+  .giz.n-fundo{font-size:2.5rem}
+}
 
 /* ficha com cara de pagina do Notion */
 .ficha{--n-fundo:#FFFFFF;--n-tinta:#37352F;--n-suave:#6F6E69;--n-linha:#E9E9E7;--n-codigo:#F7F6F3;--n-tag:#FDECC8;--n-tag-t:#402C1B;
@@ -373,7 +417,9 @@ h1 span{display:block}
 .passe li:first-child{border-top:0}
 .passe li svg{width:24px;height:24px;margin-top:2px;color:var(--clara)}
 .preco-lado{background:var(--suave);border-radius:32px;padding:32px 24px;text-align:center}
-.preco{font-weight:300;font-size:clamp(4rem,3.4rem + 2.4vw,5.5rem);line-height:1.05;letter-spacing:-.055em;color:var(--tinta);white-space:nowrap}
+.preco{font-weight:300;font-size:clamp(4rem,3.4rem + 2.4vw,5.5rem);line-height:1.05;letter-spacing:-.055em;color:var(--tinta);white-space:nowrap;position:relative;width:max-content;margin:4px auto 18px;padding:14px 34px 16px}
+.preco .giz{position:absolute;inset:0;width:100%;height:100%;stroke-width:3}
+.preco .giz path,.risco path{vector-effect:non-scaling-stroke}
 .preco-lado .botao{width:100%;margin-top:22px}
 .garantia{margin-top:16px}
 
@@ -387,10 +433,21 @@ h1 span{display:block}
 .lista-d details[open] summary svg{transform:rotate(180deg)}
 .lista-d details p{padding:0 40px 24px 0;max-width:42rem}
 
-/* fecho */
-.fim{position:relative;isolation:isolate;display:grid;place-content:start center;justify-items:center;gap:26px;min-height:clamp(600px,56vw,900px);padding:clamp(124px,11vw,200px) 20px 80px;text-align:center;--foco:#fff}
-.fim picture{-webkit-mask:linear-gradient(transparent,#000 17%);mask:linear-gradient(transparent,#000 17%);filter:var(--foto)}
-.fim picture::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,40,52,.6) 36%,rgba(2,40,52,.05) 60%)}
+/* fecho: o texto fica na faixa de cima, o casal na de baixo */
+.fim{position:relative;isolation:isolate;overflow:hidden;--mar:84.5vw;display:grid;place-content:start center;justify-items:center;gap:22px;min-height:calc(var(--mar) + 236px);padding:104px 20px 0;text-align:center;--foco:#fff}
+.fim::before{content:"";position:absolute;inset:0;z-index:-2;background:#0B5366;-webkit-mask:linear-gradient(transparent,#000 92px);mask:linear-gradient(transparent,#000 92px)}
+.mar{position:absolute;inset:auto 0 0;height:var(--mar);z-index:-1;-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+.mar img,.mar video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.mar::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(9,78,96,.94) 8%,rgba(9,78,96,.62) 30%,rgba(9,78,96,.2) 62%,rgba(6,60,76,.3))}
+.vem{position:relative}
+.n-vem{position:absolute;right:calc(100% + 10px);top:50%;margin-top:-22px;display:flex;align-items:center;gap:6px;color:#F6FAF6;white-space:nowrap;transform:rotate(-4deg)}
+.n-vem svg{width:38px;height:24px}
+.pausa-mar{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(4,40,52,.62);color:#fff;cursor:pointer}
+.pausa-mar:hover{background:rgba(4,40,52,.85)}
+.pausa-mar svg{width:14px;height:14px;fill:currentColor}
+.pausa-mar[data-parada] .p1,.pausa-mar:not([data-parada]) .p2{display:none}
+@media (min-width:600px){.fim{--mar:min(56.25vw,860px);min-height:calc(var(--mar) + 170px)}}
+@media (min-width:900px){.fim{padding-top:112px;gap:26px}.n-vem svg{width:56px;height:32px}}
 .fim h2{color:#fff;font-size:clamp(3rem,2rem + 4vw,5.25rem)}
 .fim .botao{background:#fff;color:#0D1B2A}
 .fim .botao:hover{background:#D8EAF6}
@@ -419,7 +476,7 @@ h1 span{display:block}
   .heroi .texto{padding-top:10px;padding-bottom:26px}
   .sub{font-size:1.1875rem}
 }
-@media (min-width:560px){.passo-t+.botao{width:auto}}
+@media (min-width:560px){.copia-linha{flex-direction:row;align-items:center;gap:14px}}
 @media (min-width:900px){
   .caixa{padding:0 32px}
   .bloco{padding:128px 0}
@@ -444,7 +501,7 @@ h1 span{display:block}
   .escada{grid-template-columns:repeat(3,1fr);gap:48px}
   .escada li:nth-child(2){margin-top:56px}
   .escada li:nth-child(3){margin-top:112px}
-  .escada .n{font-size:6rem}
+  .escada .n{font-size:7.5rem}
   .passe{grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
   .preco-lado{padding:44px 40px}
 }
@@ -467,7 +524,7 @@ h1 span{display:block}
     <h1 id="t-inicio"><span>Pode pular. </span><span>A parte difícil já foi pensada.</span></h1>
     <p class="sub">30 agentes de IA reunidos, organizados e explicados num lugar só, para o negócio, os estudos, o concurso e a vida pessoal.</p>
     <div class="acoes">
-      <a class="botao" data-compra href="#oferta">Quero acesso por&nbsp;<span data-preco>R$ 37</span></a>
+      <a class="botao" data-compra href="#oferta">Quero acesso por&nbsp;<span data-preco>R$ 67</span></a>
       <a class="botao vidro" href="#teste">Testar um grátis</a>
     </div>
     <p class="nota">Pagamento único. Funciona no ChatGPT, no Claude e no Gemini.</p>
@@ -477,6 +534,7 @@ h1 span{display:block}
     <div class="chao" aria-hidden="true"></div>
     <div class="dentro"><picture><source media="(max-width:699px)" srcset="img/topo-800.webp" width="800" height="816"><img id="pulo" src="img/topo-1930.webp" width="1930" height="816" alt="Pessoa acabando de cair na piscina, vista de dentro d’água: a mão aberta, um pé no alto e outro na frente, no meio de muitas bolhas." fetchpriority="high"></picture></div>
   </div>
+  <p class="giz n-tchi" aria-hidden="true"><svg viewBox="0 0 70 34"><path d="M10 30 3 14M33 26 32 4M56 30 66 13"/></svg>tchibum!</p>
   <canvas id="gotas" aria-hidden="true"></canvas>
 </div>
 
@@ -484,6 +542,7 @@ h1 span{display:block}
 <section class="bloco pensar" aria-labelledby="t-pensar">
   <div class="caixa"><div class="abre larga" style="margin-bottom:0">
     <h2 id="t-pensar">Agente de IA tem <span class="pilula"><img src="img/pilula.webp" width="400" height="166" alt="" loading="lazy" decoding="async"></span> aos&nbsp;montes. <span class="clara">Falta quem organize.</span></h2>
+    <p class="giz n-eu desenha"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>essa parte eu fiz</p>
     <p>Numa busca rápida você acha centenas. O que a busca não traz é alguém que parou para pensar em qual serve para quê, o que ele precisa saber antes de responder e o que você deve conferir depois. É isso que você leva daqui.</p>
   </div></div>
 </section>
@@ -493,7 +552,8 @@ h1 span{display:block}
     <div class="abre larga"><h2 id="t-template">É isto que você abre. <span class="clara">Uma biblioteca no Notion.</span></h2><p>Você duplica na sua conta gratuita e usa no computador e no celular.</p></div>
     <p class="so-leitor">Demonstração em imagem do template no Notion, no computador e no celular: a pessoa rola a página Pool de Agentes até a tabela de agentes, abre a ficha do Professor Particular, copia a instrução com um clique, marca como favorito e encontra o agente na aba Meus favoritos.</p>
     <div class="demo" id="demo">
-      <picture><source media="(max-width:599px)" srcset="img/agua-funda-800.webp" width="800" height="1900"><img src="img/agua-funda-1600.webp" width="1600" height="1120" alt="" loading="lazy" decoding="async"></picture>
+      <picture><source media="(max-width:599px)" srcset="img/agua-viva-400.webp" width="400" height="968"><img src="img/agua-viva-1080.webp" width="1080" height="740" alt="" loading="lazy" decoding="async"></picture>
+      <video class="vivo" id="v-agua" muted playsinline loop preload="none" data-src="vid/agua.mp4" data-celular="vid/agua-celular.mp4" aria-hidden="true" tabindex="-1"></video>
       <div class="palco" aria-hidden="true" inert>
         <div class="corte"><div class="nt pc">
           <div class="luzes"><i></i><i></i><i></i></div>
@@ -550,7 +610,7 @@ Antes de explicar, pergunte, uma pergunta por vez:
 
 <section class="bloco pensado" style="padding-top:0" aria-labelledby="t-pensado">
   <div class="caixa pensado-grade">
-    <div class="foto-r em-pe"><img src="img/profundidade.webp" width="900" height="1170" alt="Borda de piscina azul com a marcação de parte funda, “Deep end”, pintada no chão." loading="lazy" decoding="async"></div>
+    <div class="foto-r em-pe"><img src="img/profundidade.webp" width="900" height="1170" alt="Borda de piscina azul com a marcação de parte funda, “Deep end”, pintada no chão." loading="lazy" decoding="async"><span class="giz n-fundo desenha" aria-hidden="true"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>aqui é<br>fundo</span></div>
     <div>
       <h2 id="t-pensado">O que já vem pensado</h2>
       <ul>
@@ -564,11 +624,13 @@ Antes de explicar, pergunte, uma pergunta por vez:
 
 <section class="faixa" aria-label="A ideia por trás do Pool">
   <picture><source media="(max-width:699px)" srcset="img/piscina-800.webp" width="800" height="1000"><img src="img/piscina-1800.webp" width="1800" height="975" alt="Piscina de borda infinita, de água azul-clara, com árvores e céu ao fundo." loading="lazy" decoding="async"></picture>
-  <div class="caixa"><p class="grande"><span>A piscina já existia. </span>Eu limpei a água, marquei a profundidade e coloquei a escada.</p></div>
+  <div class="caixa"><p class="grande"><span>A piscina já existia. </span>Eu limpei a água, marquei a profundidade e coloquei <span class="risco">a escada<svg class="giz desenha" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C52 3 118 4 197 6M28 12c44-4 96-4 140-3"/></svg></span>.</p></div>
 </section>
 
 <section class="bloco" id="areas" aria-labelledby="t-areas">
   <div class="caixa"><div class="abre"><h2 id="t-areas">Seis raias. <span class="clara">Escolha a sua.</span></h2></div></div>
+  <div class="raias">
+  <p class="giz n-raia desenha js-so">toque numa raia <svg viewBox="0 0 30 32" aria-hidden="true"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></p>
   <div class="arcos" role="group" aria-label="Escolher a área">
         <button type="button" class="arco m" data-area="negocio" aria-pressed="false"><span class="foto"><img src="img/arco-negocio.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Negócio</span></button>
         <button type="button" class="arco g" data-area="marketing" aria-pressed="false"><span class="foto"><img src="img/arco-marketing.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Marketing e conteúdo</span></button>
@@ -576,6 +638,7 @@ Antes de explicar, pergunte, uma pergunta por vez:
         <button type="button" class="arco x" data-area="escola" aria-pressed="false"><span class="foto"><img src="img/arco-escola.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Escola e faculdade</span></button>
         <button type="button" class="arco g" data-area="concurso" aria-pressed="false"><span class="foto"><img src="img/arco-concurso.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Concurso público</span></button>
         <button type="button" class="arco m" data-area="vida" aria-pressed="false"><span class="foto"><img src="img/arco-vida.webp" width="520" height="867" alt="" loading="lazy" decoding="async"></span><span class="rotulo">Vida pessoal</span></button>
+  </div>
   </div>
   <div class="caixa">
     <div class="controle"><p role="status" id="contagem">Mostrando os 30 agentes.</p><button type="button" class="todos" data-area="todos" aria-pressed="true">Todos</button></div>
@@ -652,7 +715,7 @@ Antes de explicar, pergunte, uma pergunta por vez:
     <div class="teste-grade">
       <div>
         <p class="passo-t">1. Copie a instrução</p>
-        <button class="botao" type="button" id="copiar">Copiar instrução</button>
+        <div class="copia-linha"><button class="botao" type="button" id="copiar">Copiar instrução</button><p class="giz n-gratis desenha"><span class="so-pc"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M58 24C42 9 24 7 6 14M16 4 5 14l12 9"/></svg></span>este é grátis<span class="so-cel"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></span></p></div>
         <p class="recado" role="status" id="recado"></p>
         <p class="passo-t">2. Abra a sua IA e cole</p>
         <div class="ias">
@@ -688,16 +751,16 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
 <section class="bloco" style="padding-top:0" id="como" aria-labelledby="t-como">
   <div class="caixa"><div class="abre"><h2 id="t-como">Como funciona</h2></div>
   <ol class="escada">
-    <li><span class="n" aria-hidden="true">1</span><h3>Escolha o agente pela tarefa</h3><p>Procure pela área ou pelo que você precisa resolver hoje.</p></li>
-    <li><span class="n" aria-hidden="true">2</span><h3>Copie a instrução e cole na sua IA</h3><p>Pode ser no ChatGPT, no Claude ou no Gemini, pelo celular mesmo.</p></li>
-    <li><span class="n" aria-hidden="true">3</span><h3>Responda às perguntas</h3><p>Você recebe o trabalho pronto para revisar.</p></li>
+    <li><span class="n giz desenha" aria-hidden="true">1</span><h3>Escolha o agente pela tarefa</h3><p>Procure pela área ou pelo que você precisa resolver hoje.</p></li>
+    <li><span class="n giz desenha" aria-hidden="true">2</span><h3>Copie a instrução e cole na sua IA</h3><p>Pode ser no ChatGPT, no Claude ou no Gemini, pelo celular mesmo.</p></li>
+    <li><span class="n giz desenha" aria-hidden="true">3</span><h3>Responda às perguntas</h3><p>Você recebe o trabalho pronto para revisar.</p></li>
   </ol></div>
 </section>
 
 <section class="bloco" style="padding-top:0" id="ficha" aria-labelledby="t-ficha">
   <div class="caixa">
     <div class="abre"><h2 id="t-ficha">Cada agente vem com o caminho pronto.</h2><p>Todo agente tem uma ficha como esta, com seis partes.</p></div>
-    <p class="giz n-giz4">todas as 30 são assim <svg aria-hidden="true" viewBox="0 0 30 32"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></p>
+    <p class="giz n-giz4 desenha">todas as 30 são assim <svg aria-hidden="true" viewBox="0 0 30 32"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></p>
     <div class="ficha">
       <div class="ficha-icone" aria-hidden="true">🎓</div>
       <h3>Professor Particular</h3>
@@ -722,10 +785,11 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>30 agentes em 6 áreas</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ficha completa de cada um</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Guia de primeiros passos</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Biblioteca no Notion para duplicar na sua conta gratuita <span class="giz n-giz5"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>é sua, pode editar</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Biblioteca no Notion para duplicar na sua conta gratuita <span class="giz n-giz5 desenha"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>é sua, pode editar</span></li>
       </ul>
       <div class="preco-lado">
-        <p class="preco" data-preco>R$ 37</p>
+        <p class="preco"><span data-preco>R$ 67</span><svg class="giz desenha" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M188 9C96-1 14 18 8 58c-5 40 74 56 152 53 82-3 136-24 133-60C290 18 214 4 128 10 90 13 60 20 42 30"/></svg></p>
+        <p id="depois">Preço de lançamento. Depois, <span data-preco-depois>R$ 97</span>.</p>
         <p>Pagamento único</p>
         <a class="botao" id="comprar" data-compra href="#oferta">Quero acesso</a>
         <div role="status"><p class="aviso" id="aviso" hidden>As vendas abrem em breve.</p></div>
@@ -742,7 +806,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
       <details><summary>Preciso pagar o ChatGPT?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. As instruções funcionam nas versões gratuitas, que têm limite de uso por dia.</p></details>
       <details><summary>Preciso saber de tecnologia?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Se você sabe copiar e colar, consegue usar.</p></details>
       <details><summary>É um programa ou aplicativo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. São instruções prontas, organizadas no Notion, para usar na IA que você já tem.</p></details>
-      <details><summary>Como recebo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>O link chega por e-mail depois do pagamento confirmado.</p></details>
+      <details><summary>Como recebo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>O pagamento é feito na Cakto e o link chega por e-mail depois da confirmação.</p></details>
       <details><summary>A IA pode errar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Pode. Por isso as fichas dizem o que conferir. Em assuntos de saúde, direito e finanças, procure um profissional.</p></details>
       <details><summary>Posso revender?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. O acesso é para uso próprio, inclusive no seu trabalho.</p></details>
       <details><summary>E se eu não gostar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Peça o reembolso em até 7 dias.</p></details></div>
@@ -750,9 +814,13 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
 </section>
 
 <section class="fim" aria-labelledby="t-fim">
-  <picture><source media="(max-width:699px)" srcset="img/nadando-800.webp" width="800" height="854"><img src="img/nadando-1500.webp" width="1500" height="776" alt="Pessoa nadando debaixo d’água, vista de cima." loading="lazy" decoding="async"></picture>
+  <div class="mar">
+    <picture><source media="(max-width:599px)" srcset="img/mergulho-720.webp" width="720" height="608"><img src="img/mergulho-1280.webp" width="1280" height="720" alt="Casal correndo e mergulhando no mar, com muita água espirrando." loading="lazy" decoding="async"></picture>
+    <video class="vivo" id="v-mar" muted playsinline loop preload="none" data-src="vid/mergulho.mp4" data-celular="vid/mergulho-celular.mp4" aria-hidden="true" tabindex="-1"></video>
+  </div>
   <h2 id="t-fim">A água está boa.</h2>
-  <a class="botao" data-compra href="#oferta">Quero acesso</a>
+  <div class="vem"><p class="giz n-vem desenha" aria-hidden="true">vem! <svg viewBox="0 0 62 34" aria-hidden="true"><path d="M3 22C18 8 36 6 56 13M46 4l11 9-12 9"/></svg></p><a class="botao" data-compra href="#oferta">Quero acesso</a></div>
+  <button class="pausa-mar" type="button" id="pausa-mar" aria-label="Pausar vídeo" hidden><svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="p2" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
 </section>
 </main>
 
@@ -771,8 +839,10 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
    ============================================================ */
 const CONFIG = {
   // Preço mostrado em todos os lugares da página
-  PRECO: "R$ 37",
-  // Endereço da página de pagamento (Hotmart, Kiwify, Mercado Pago...).
+  PRECO: "R$ 67",
+  // Preço que vale depois do lançamento. Vazio: a frase "Depois, R$ 97." some.
+  PRECO_DEPOIS: "R$ 97",
+  // Endereço da página de pagamento na Cakto (https://pay.cakto.com.br/...).
   // Vazio: os botões levam até a oferta e ela avisa "As vendas abrem em breve."
   LINK_PAGAMENTO: "",
   // E-mail para dúvidas e reembolso. Aparece no rodapé.
@@ -788,6 +858,9 @@ const CONFIG = {
 
   // Preço
   if (CONFIG.PRECO) $$("[data-preco]").forEach((el) => { el.textContent = CONFIG.PRECO.replace(/ /g, "\u00a0"); });
+
+  $("#depois").hidden = !CONFIG.PRECO_DEPOIS.trim();
+  $("[data-preco-depois]").textContent = CONFIG.PRECO_DEPOIS.trim().replace(/ /g, "\u00a0");
 
   // Compra
   const linkPagamento = CONFIG.LINK_PAGAMENTO.trim();
@@ -882,6 +955,58 @@ const CONFIG = {
       $("#plano-b").scrollIntoView({ block: "start" });
     }
   });
+
+  // Vídeos: só carregam perto da tela e só tocam dentro dela.
+  // Movimento reduzido, economia de dados ou falha: fica a foto que está embaixo.
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const poupa = Boolean(navigator.connection && navigator.connection.saveData);
+  const videos = new Map();
+  const segura = (id, parar) => {
+    const v = videos.get(id);
+    if (v) { v.parado = parar; v.ajusta(); }
+  };
+  if (!quieto && !poupa && "IntersectionObserver" in window) {
+    $$(".vivo").forEach((el) => {
+      const v = { parado: false, visivel: false, ajusta: () => {
+        if (v.visivel && !v.parado) { const p = el.play(); if (p) p.catch(() => {}); } else el.pause();
+      } };
+      videos.set(el.id, v);
+      el.muted = true;
+      el.addEventListener("playing", () => {
+        el.classList.add("tocou");
+        if (el.id === "v-mar") $("#pausa-mar").hidden = false;
+      });
+      el.addEventListener("error", () => {
+        el.classList.remove("tocou");
+        if (el.id === "v-mar") $("#pausa-mar").hidden = true;
+      });
+      const perto = new IntersectionObserver(([i]) => {
+        if (!i.isIntersecting) return;
+        perto.disconnect();
+        el.src = matchMedia("(max-width:599px)").matches ? el.dataset.celular : el.dataset.src;
+        v.ajusta();
+      }, { rootMargin: "350px 0px" });
+      perto.observe(el);
+      new IntersectionObserver(([i]) => { v.visivel = i.isIntersecting; if (el.src) v.ajusta(); }, { threshold: 0.05 }).observe(el);
+    });
+    $("#pausa-mar").addEventListener("click", (e) => {
+      const parar = e.currentTarget.toggleAttribute("data-parada");
+      e.currentTarget.setAttribute("aria-label", parar ? "Continuar vídeo" : "Pausar vídeo");
+      segura("v-mar", parar);
+    });
+  }
+
+  // Giz: cada anotação se desenha uma vez, quando aparece
+  if (!quieto && "IntersectionObserver" in window) {
+    const olho = new IntersectionObserver((itens) => itens.forEach((i) => {
+      if (!i.isIntersecting) return;
+      olho.unobserve(i.target);
+      const el = i.target.querySelector(":scope > .por-vir");
+      if (el) { el.classList.add("feito"); el.classList.remove("por-vir"); }
+    }), { threshold: 0.2, rootMargin: "0px 0px -12% 0px" });
+    // observa o pai: o próprio giz está recortado e não contaria como visível
+    $$(".desenha").forEach((el) => { el.classList.add("por-vir"); olho.observe(el.parentElement); });
+  }
 
   // Demonstração do template: um relógio só move o computador e o celular.
   // Sem script ou com movimento reduzido, fica o quadro parado que está no HTML.
@@ -1100,6 +1225,7 @@ const CONFIG = {
       pausa.toggleAttribute("data-parada", parada);
       pausa.lastElementChild.textContent = parada ? "Continuar demonstração" : "Pausar demonstração";
       ajusta();
+      segura("v-agua", parada);
     });
     // para conferir um instante da cena: demo.irPara(9.5)
     demo.irPara = (t) => { parada = true; ajusta(); tempo = t; desenha(t); };
