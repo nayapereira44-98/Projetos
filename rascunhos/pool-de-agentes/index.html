@@ -141,7 +141,7 @@ svg.giz{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round
 .giz.n-tchi{position:absolute;z-index:1;margin:0;left:14px;bottom:calc(var(--alt) - 104px);font-size:2.1rem;transform:rotate(-8deg);pointer-events:none}
 .n-tchi svg{width:54px;height:26px;margin:0 0 2px 20px}
 .abre p.giz{font-size:1.75rem;margin:10px auto 0}
-.n-eu{display:flex;justify-content:center;align-items:flex-start;gap:8px;width:max-content;position:relative;left:44px}
+.n-eu{display:flex;justify-content:center;align-items:flex-start;gap:8px;width:max-content;position:relative;left:0}
 .n-eu svg{width:30px;height:30px}
 .pensado .foto-r{position:relative}
 .giz.n-fundo{position:absolute;right:5%;bottom:7%;transform:rotate(-5deg);font-size:1.9rem;line-height:.95;text-align:center}
@@ -152,7 +152,7 @@ svg.giz{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round
 .n-raia{display:flex;align-items:flex-end;gap:8px;width:max-content;margin:-18px 0 6px 28px}
 .n-raia svg{width:30px;height:32px;margin-bottom:-8px}
 html:not(.js) .js-so{display:none}
-@media (max-width:374px){.n-eu{left:16px}.vem .n-vem svg{display:none}}
+@media (max-width:374px){.n-eu{font-size:23px;gap:4px}.vem .n-vem svg{display:none}}
 .n-gratis{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .n-gratis .so-pc{display:none}
 .copia-linha .n-gratis{align-self:flex-end;margin-right:26px}
@@ -377,7 +377,7 @@ html:not(.js) .js-so{display:none}
 @media (min-width:700px){.giz.n-tchi{left:81%;bottom:auto;top:calc(100% - var(--alt) + 210px);font-size:2.8rem;transform:rotate(8deg)}.n-tchi svg{width:70px;height:34px;margin-left:26px}}
 @media (min-width:900px){
   .abre p.giz{font-size:2rem;margin-top:14px}
-  .n-eu{left:110px}
+  .n-eu{left:80px}
   .n-raia{position:absolute;left:40px;top:44px;margin:0;z-index:1}
   .giz.n-fundo{font-size:2.5rem}
 }
@@ -542,7 +542,7 @@ html:not(.js) .js-so{display:none}
 <section class="bloco pensar" aria-labelledby="t-pensar">
   <div class="caixa"><div class="abre larga" style="margin-bottom:0">
     <h2 id="t-pensar">Agente de IA tem <span class="pilula"><img src="img/pilula.webp" width="400" height="166" alt="" loading="lazy" decoding="async"></span> aos&nbsp;montes. <span class="clara">Falta quem organize.</span></h2>
-    <p class="giz n-eu desenha"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>essa parte eu fiz</p>
+    <p class="giz n-eu desenha"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>essa parte a gente fez</p>
     <p>Agente é uma instrução que você cola na IA para ela agir como professor, redator ou atendente. Numa busca você acha centenas. Aqui estão 30, separados por área, cada um com quando usar, o que ter em mãos e o que conferir.</p>
   </div></div>
 </section>
@@ -624,7 +624,7 @@ Antes de explicar, pergunte, uma pergunta por vez:
 
 <section class="faixa" aria-label="A ideia por trás do Pool">
   <picture><source media="(max-width:699px)" srcset="img/piscina-800.webp" width="800" height="1000"><img src="img/piscina-1800.webp" width="1800" height="975" alt="Piscina de borda infinita, de água azul-clara, com árvores e céu ao fundo." loading="lazy" decoding="async"></picture>
-  <div class="caixa"><p class="grande"><span>A piscina já existia. </span>Eu limpei a água, marquei a profundidade e coloquei <span class="risco">a escada<svg class="giz desenha" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C52 3 118 4 197 6M28 12c44-4 96-4 140-3"/></svg></span>.</p></div>
+  <div class="caixa"><p class="grande"><span>A piscina já existia. </span>Nós limpamos a água, marcamos a profundidade e colocamos <span class="risco">a escada<svg class="giz desenha" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8C52 3 118 4 197 6M28 12c44-4 96-4 140-3"/></svg></span>.</p></div>
 </section>
 
 <section class="bloco" id="areas" aria-labelledby="t-areas">
@@ -789,7 +789,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
       </ul>
       <div class="preco-lado">
         <p class="preco"><span data-preco>R$ 67</span><svg class="giz desenha" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M188 9C96-1 14 18 8 58c-5 40 74 56 152 53 82-3 136-24 133-60C290 18 214 4 128 10 90 13 60 20 42 30"/></svg></p>
-        <p id="depois">Preço de lançamento. Depois, <span data-preco-depois>R$ 97</span>.</p>
+        <p id="depois">Preço de lançamento por tempo limitado. Depois, <span data-preco-depois>R$ 97</span>.</p>
         <p>Pagamento único</p>
         <a class="botao" id="comprar" data-compra href="#oferta">Quero acesso</a>
         <div role="status"><p class="aviso" id="aviso" hidden>As vendas abrem em breve.</p></div>
@@ -809,7 +809,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
       <details><summary>Como recebo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Você paga pela Cakto. Depois da confirmação, o link da biblioteca chega no seu e-mail.</p></details>
       <details><summary>A IA pode errar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Pode. Por isso as fichas dizem o que conferir. Em assuntos de saúde, direito e finanças, procure um profissional.</p></details>
       <details><summary>Posso revender?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Não. O acesso é para uso próprio, inclusive no seu trabalho.</p></details>
-      <details><summary>E se eu não gostar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Peça o reembolso em até 7 dias.</p></details></div>
+      <details><summary>E se eu não gostar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><p>Peça o reembolso em até 7 dias. O contato vem no e-mail de confirmação da compra.</p></details></div>
   </div>
 </section>
 
@@ -826,7 +826,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
 
 <footer class="rodape">
   <div class="caixa">
-    <p class="marca">Pool de Agentes, 2026</p>
+    <p class="marca">Pool de Agentes, 2026. Um projeto da dassah.co</p>
     <p>ChatGPT, Claude, Gemini e Notion são marcas de seus donos. Este produto não tem vínculo com eles.</p>
     <ul id="links-rodape" hidden></ul>
   </div>
