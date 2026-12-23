@@ -18,5 +18,4 @@ a:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:
 .curto{background:var(--suave);border-radius:20px;padding:20px 22px;margin:28px 0 0}
 .curto ul{margin:0}.curto li:last-child{margin:0}
 .data{font-size:.9375rem}
-mark{background:#FFE9A8;color:#0D1B2A;padding:0 .3em;border-radius:4px}
 footer{border-top:1px solid var(--linha);margin-top:56px;padding-top:24px;font-size:.9375rem}
