@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perfil Organizado · planejador de redes sociais no Notion | dassah co.</title>
-<meta name="claude:search" content="Página de venda do Perfil Organizado, um planejador de redes sociais no Notion com 8 etapas, por R$ 67 em pagamento único. Mostra como cada post se liga a um objetivo do negócio, o que vem incluído, para quem serve e as dúvidas mais comuns.">
+<title>Perfil Organizado · planejador de redes sociais no Notion | dassah.co</title>
+<meta name="claude:search" content="Página de venda do Perfil Organizado, um planejador de redes sociais no Notion com 8 etapas, por R$ 67 em pagamento único. Mostra como cada post se liga a um objetivo do negócio, o que vem incluído, para quem serve e as dúvidas mais comuns. Traz vídeos e fotos do planejador no computador e no celular.">
 <meta name="description" content="Planejador no Notion que liga cada post a um objetivo do seu negócio. Oito etapas, exemplo preenchido e pagamento único de R$ 67.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="dassah co.">
+<meta property="og:site_name" content="dassah.co">
 <meta property="og:title" content="Perfil Organizado: pare de decidir o que postar em cima da hora">
 <meta property="og:description" content="Um planejador no Notion que liga cada post a um objetivo do seu negócio. R$ 67, pagamento único.">
 <meta name="color-scheme" content="light dark">
@@ -138,6 +138,58 @@ a{color:inherit;text-underline-offset:.2em}
 }
 .legenda{margin-top:18px;font-size:.875rem;color:var(--apoio)}
 
+/* ---------- Veja por dentro (vídeos e fotos reais) ---------- */
+.dentro-dele .intro{margin-top:20px;font-size:1.125rem;color:var(--apoio);max-width:36em}
+.dentro-dele h3{font-size:clamp(1.5rem,2.6vw,2.125rem);line-height:1.15;letter-spacing:-.015em}
+.dentro-dele h3+p{margin-top:10px;color:var(--apoio);max-width:34em}
+.dentro-dele video,.dentro-dele img{display:block;width:100%;height:auto}
+.no-computador{margin-top:clamp(40px,5vw,72px)}
+.tela{position:relative;background:#fff;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
+.no-computador .tela{margin-top:28px}
+.tocar{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:99px;background:var(--bordo);color:var(--seda);font:500 .9375rem/1 var(--texto);cursor:pointer}
+.tocar:hover{background:var(--chocolate)}
+.tocar:focus-visible{outline-color:var(--seda);outline-offset:-5px;border-radius:99px}
+.tocar[hidden]{display:none}
+.tocar svg{width:18px;height:18px;fill:currentColor}
+.tocar .i-tocar,.tocar.parado .i-pausar{display:none}
+.tocar.parado .i-tocar{display:block}
+.no-celular{margin-top:clamp(64px,8vw,112px);display:grid;gap:32px}
+.aparelho{width:min(100%,300px);margin-inline:auto;padding:10px;border-radius:44px;background:var(--chocolate);box-shadow:0 0 0 1px var(--linha)}
+.aparelho .tela{border:0;border-radius:34px}
+.aparelho .tocar{right:50%;transform:translateX(50%);bottom:16px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.par a,.galeria a{display:block;position:relative;overflow:hidden;background:#fff;border:1px solid var(--linha);cursor:zoom-in}
+.par a{border-radius:16px}
+@media (min-width:800px){
+  .no-celular{grid-template-columns:320px minmax(0,1fr);gap:clamp(40px,7vw,104px);align-items:end}
+  .no-celular .aparelho{width:320px;grid-column:1;grid-row:1}
+  .par{margin-top:40px;grid-template-columns:repeat(2,minmax(0,236px));gap:24px}
+}
+@media (max-width:699px){
+  .no-computador .tela{margin-inline:calc(var(--lado)*-1);border-inline:0;border-radius:0}
+  .tocar{padding:0;width:44px;justify-content:center}
+  .tocar span:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .aparelho .tocar{right:14px;transform:none}
+}
+/* As fotos aparecem aproximadas, sem a margem branca da esquerda; ao clicar, abrem inteiras. */
+.galeria{margin-top:clamp(64px,8vw,112px);display:grid;gap:36px}
+.galeria a{border-radius:8px;aspect-ratio:1/1.08}
+.dentro-dele .galeria img{position:absolute;top:0;width:230%;max-width:none;left:-48%}
+.galeria figcaption{margin-top:12px;font:400 1.25rem/1.3 var(--titulo)}
+@media (min-width:700px){
+  .galeria{grid-template-columns:1fr 1fr;gap:44px 28px}
+  .galeria a{aspect-ratio:3/2}
+  .dentro-dele .galeria img{width:127%;left:-27%}
+}
+.ampliada{border:0;padding:0;margin:auto;background:#fff;color:var(--chocolate);border-radius:8px;width:max-content;max-width:min(1440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
+.ampliada[open]{display:flex;flex-direction:column}
+.ampliada::backdrop{background:rgb(18 5 7/.86)}
+.ampliada header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px;background:var(--seda);font:400 1.125rem/1.3 var(--titulo)}
+.ampliada button{min-height:44px;padding:8px 18px;border:1px solid var(--chocolate);border-radius:4px;background:none;color:inherit;font:500 .9375rem/1 var(--texto);cursor:pointer}
+.ampliada div{overflow:auto;min-height:0;overscroll-behavior:contain}
+.ampliada img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 88px)}
+@media (max-width:799px){.ampliada .deitada{max-width:none;width:1000px;max-height:none}}
+
 /* ---------- Reconhecimento ---------- */
 .semana h2{max-width:17ch}
 .semana ul{display:grid;gap:36px;margin-top:clamp(40px,6vw,80px)}
@@ -239,7 +291,7 @@ a{color:inherit;text-underline-offset:.2em}
 
 <header class="faixa bordo cabeca">
   <div class="dentro topo">
-    <span class="marca">dassah co.</span>
+    <span class="marca">dassah.co</span>
     <a class="botao contorno" href="https://pay.cakto.com.br/uhcaurr">Quero o planejador</a>
   </div>
 </header>
@@ -300,6 +352,46 @@ a{color:inherit;text-underline-offset:.2em}
     </figure>
   </div>
 </div>
+
+<section class="faixa clara dentro-dele" aria-labelledby="t-dentro">
+  <div class="dentro">
+    <h2 id="t-dentro">Veja o planejador por dentro</h2>
+    <p class="intro">Gravado no próprio planejador, com o exemplo da confeitaria que vem incluído.</p>
+
+    <div class="no-computador">
+      <h3>No computador, para planejar</h3>
+      <p>Monte objetivos, temas e o calendário do mês com espaço para enxergar tudo.</p>
+      <div class="tela">
+        <video src="midia/computador.mp4" poster="midia/capa-computador.jpg" width="1440" height="850" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: o cursor percorre o planejador no computador, passando pelas etapas, objetivos, concorrentes, editorias e pelo cronograma em lista, calendário e etapas."></video>
+        <button class="tocar parado" type="button" hidden><svg class="i-tocar" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="i-pausar" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><span>Tocar</span><span class="so-leitor"> vídeo do computador</span></button>
+      </div>
+    </div>
+
+    <div class="no-celular">
+      <div>
+        <h3>No celular, para acompanhar</h3>
+        <p>Abra o cronograma onde estiver e veja o que vai ao ar e em que pé está.</p>
+        <div class="par">
+          <a href="midia/foto-celular-objetivos.jpg" data-ampliar="Objetivos no celular"><img src="midia/foto-celular-objetivos.jpg" width="780" height="1688" loading="lazy" alt="Página de objetivos no celular, com a tabela que troca o objetivo vago pelo tangível."></a>
+          <a href="midia/foto-celular-calendario.jpg" data-ampliar="Calendário no celular"><img src="midia/foto-celular-calendario.jpg" width="780" height="1688" loading="lazy" alt="Calendário de janeiro de 2027 no celular, com pontos nos dias que têm post."></a>
+        </div>
+      </div>
+      <div class="aparelho">
+        <div class="tela">
+          <video src="midia/celular.mp4" poster="midia/capa-celular.jpg" width="586" height="1268" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: uma pessoa usa o planejador no celular, abre os objetivos, passa pelos concorrentes e pelas editorias e troca o cronograma de lista para calendário."></video>
+          <button class="tocar parado" type="button" hidden><svg class="i-tocar" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.5z"/></svg><svg class="i-pausar" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><span>Tocar</span><span class="so-leitor"> vídeo do celular</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="galeria">
+      <figure><a href="midia/foto-calendario.jpg" data-ampliar="O mês em calendário"><img src="midia/foto-calendario.jpg" width="1440" height="851" loading="lazy" alt="Calendário de janeiro de 2027 com seis posts, cada um com a etapa e o formato."></a><figcaption>O mês em calendário</figcaption></figure>
+      <figure><a href="midia/foto-etapas.jpg" data-ampliar="Cada post na sua etapa"><img src="midia/foto-etapas.jpg" width="1440" height="851" loading="lazy" alt="Quadro com os posts separados em ideia, roteiro, produção e pronto."></a><figcaption>Cada post na sua etapa</figcaption></figure>
+      <figure><a href="midia/foto-editorias.jpg" data-ampliar="Os temas fixos do perfil"><img src="midia/foto-editorias.jpg" width="1440" height="851" loading="lazy" alt="Tabela de editorias com a função de cada tema, o objetivo que ajuda e o assunto."></a><figcaption>Os temas fixos do perfil</figcaption></figure>
+      <figure><a href="midia/foto-concorrentes.jpg" data-ampliar="O que olhar na concorrência"><img src="midia/foto-concorrentes.jpg" width="1440" height="851" loading="lazy" alt="Perguntas para analisar um perfil e a tabela de concorrentes para preencher."></a><figcaption>O que olhar na concorrência</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section class="faixa media semana" aria-labelledby="t-semana">
   <div class="dentro">
@@ -411,7 +503,7 @@ a{color:inherit;text-underline-offset:.2em}
 
 <footer class="faixa funda rodape">
   <div class="dentro">
-    <span class="marca">dassah co.</span>
+    <span class="marca">dassah.co</span>
     <a href="mailto:victoria.lima@dassah.co">victoria.lima@dassah.co</a>
     <p class="apoio">Notion e Instagram são marcas de seus donos e não têm ligação com este produto.</p>
   </div>
@@ -421,6 +513,11 @@ a{color:inherit;text-underline-offset:.2em}
   <p>R$&nbsp;67<small>pagamento único</small></p>
   <a class="botao" href="https://pay.cakto.com.br/uhcaurr">Quero o planejador</a>
 </div>
+
+<dialog class="ampliada" id="ampliada" aria-labelledby="ampliada-titulo">
+  <header><span id="ampliada-titulo"></span><button type="button">Fechar</button></header>
+  <div tabindex="0" role="group" aria-label="Foto ampliada"></div>
+</dialog>
 
 <script>
 // A barra do celular some enquanto outro botão de compra grande já está na tela.
@@ -434,6 +531,64 @@ a{color:inherit;text-underline-offset:.2em}
     barra.classList.toggle('recolhida', visiveis.size > 0);
   });
   document.querySelectorAll('[data-esconde-barra]').forEach((b) => observador.observe(b));
+})();
+
+// Vídeos: tocam só quando aparecem na tela e param se a pessoa pausar.
+// Quem pede menos movimento no aparelho decide quando tocar. Sem JavaScript, ficam os controles do navegador.
+(() => {
+  const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.tela video').forEach((video) => {
+    const botao = video.parentElement.querySelector('.tocar');
+    const texto = botao.querySelector('span');
+    let naTela = false;
+    let querTocar = !menosMovimento.matches;
+    const atualizar = () => {
+      if (naTela && querTocar) video.play().catch(() => {});
+      else video.pause();
+    };
+    const mostrarEstado = () => {
+      botao.classList.toggle('parado', video.paused);
+      texto.textContent = video.paused ? 'Tocar' : 'Pausar';
+    };
+    video.muted = true;
+    video.controls = false;
+    botao.hidden = false;
+    video.addEventListener('play', mostrarEstado);
+    video.addEventListener('pause', mostrarEstado);
+    botao.addEventListener('click', () => {
+      querTocar = video.paused;
+      naTela = true;
+      atualizar();
+    });
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => {
+      naTela = e.isIntersecting;
+      atualizar();
+    }, { threshold: 0.35 }).observe(video);
+  });
+})();
+
+// Fotos: clicar abre a imagem inteira. Sem JavaScript, o link abre o arquivo.
+(() => {
+  const janela = document.getElementById('ampliada');
+  if (!janela.showModal) return;
+  const area = janela.querySelector('div');
+  document.querySelectorAll('[data-ampliar]').forEach((link) => {
+    link.addEventListener('click', (evento) => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+      evento.preventDefault();
+      const foto = link.querySelector('img').cloneNode();
+      foto.loading = 'eager';
+      foto.classList.toggle('deitada', Number(foto.getAttribute('width')) > Number(foto.getAttribute('height')));
+      area.replaceChildren(foto);
+      document.getElementById('ampliada-titulo').textContent = link.dataset.ampliar;
+      janela.showModal();
+      area.scrollTop = 0;
+      area.scrollLeft = area.scrollWidth * 0.2; // pula a margem branca da esquerda
+    });
+  });
+  janela.querySelector('button').addEventListener('click', () => janela.close());
+  janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
 })();
 </script>
 </body>
