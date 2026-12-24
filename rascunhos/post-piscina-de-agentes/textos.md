@@ -4,13 +4,15 @@
 
 O cliente pediu o orçamento às 15h. Você lembrou às 22h.
 
-Aqui tem 7 agentes de IA para começar: proposta, preço, cobrança, posts, entrevista, crase e jantar.
+Agente é um texto pronto que diz à IA como ajudar. Você copia, cola no ChatGPT, no Claude ou no Gemini e responde às perguntas. Depois confere, porque a IA pode errar.
 
-Agente é um texto pronto. Você copia, cola no ChatGPT, no Claude ou no Gemini e responde às perguntas. Depois confere, porque a IA pode errar.
+No carrossel tem 7 exemplos: proposta, preço, cobrança, posts, entrevista, crase e jantar.
 
-A Piscina de Agentes é um produto pago da dassah.co: 30 agentes organizados no Notion por R$ 67, pagamento único. É preço de lançamento. Depois, R$ 97.
+Eles fazem parte da Piscina de Agentes, da dassah.co: 30 agentes organizados no Notion, um aplicativo de anotações. Cada um vem com uma ficha que diz quando usar, o que ter em mãos e o que conferir.
 
-Quer testar antes? Comente PISCINA e a gente manda o link da página. Lá tem um agente aberto, de graça.
+Custa R$ 67, pagamento único. É preço de lançamento por tempo limitado. Depois, R$ 97.
+
+Quer molhar o pé primeiro? Comente PISCINA. A gente manda o link da página, onde um agente está aberto para testar de graça.
 
 #pequenosnegocios #empreendedorismo #inteligenciaartificial #organizacao
 
@@ -34,14 +36,14 @@ Botão: Quero o link
 
 Aqui está: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 
-O Professor Particular está aberto para testar de graça.
+Comece pelo Professor Particular, que é grátis: copie o texto, cole na sua IA e responda às perguntas.
 
-A biblioteca com os 30 agentes custa R$ 67, em pagamento único. É preço de lançamento. Depois, R$ 97.
+Gostou? Os 30 agentes custam R$ 67, em pagamento único. É preço de lançamento por tempo limitado. Depois, R$ 97. Se desistir em até 7 dias, a gente devolve todo o valor.
 
 Botão: Abrir a página
 
 ## Lembrete único (só para quem pediu e não abriu, cerca de 20 horas depois)
 
-Oi! O link da Piscina de Agentes ficou aqui em cima, caso queira testar o agente grátis. Este é o único lembrete. Se preferir não receber mais mensagens automáticas, toque em Parar.
+Oi! O link da Piscina de Agentes está aqui em cima, caso queira testar o agente grátis. Este é o único lembrete. Para não receber mais mensagens automáticas, toque em Parar.
 
 Botões: Abrir a página / Parar
