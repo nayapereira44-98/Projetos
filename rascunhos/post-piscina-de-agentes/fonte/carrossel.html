@@ -1,0 +1,212 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel Piscina de Agentes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..500,0..100,0..1&family=Hanken+Grotesk:wght@400..700&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&display=block">
+<style>
+:root{--bordo:#45171B;--choco:#2A0B0F;--escova:#D8D1C2;--seda:#EFE7D8;--ambar:#A8641E;--lacre:#B3261E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:"Hanken Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;color:var(--seda);background:var(--bordo)}
+.s.ch{background:var(--choco)}.s.es{background:var(--escova);color:var(--choco)}
+body.um .s{display:none}body.um .s.on{display:block}
+.logo{position:absolute;left:84px;top:58px;font-family:Fraunces;font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 1;font-weight:400;font-size:46px;letter-spacing:-.03em;line-height:1}
+h2{position:absolute;left:84px;right:60px;top:132px;font:400 119px/.95 "Instrument Serif";letter-spacing:-.02em}
+.ap{position:absolute;left:84px;right:84px;top:374px;font:400 38px/1.32 "Source Serif 4";opacity:.86;text-wrap:balance;max-width:850px}
+.pe{position:absolute;left:84px;right:84px;bottom:54px;display:flex;justify-content:space-between;align-items:baseline;font-size:31px;font-weight:500}
+.pe span:last-child{opacity:.72;font-weight:400}
+.obj{position:absolute;left:84px;right:84px;top:514px}
+.ag{display:flex;justify-content:space-between;align-items:baseline;font-size:31px;font-weight:600;margin-bottom:18px}
+.ag em{font:italic 400 29px "Source Serif 4";opacity:.7}
+.ped{font:italic 400 33px/1.36 "Source Serif 4";padding-left:26px;border-left:3px solid currentColor;margin-bottom:30px;opacity:.92;min-height:88px;display:flex;align-items:center}
+.papel{background:var(--seda);color:var(--choco);position:relative;padding:38px 46px;box-shadow:0 2px 3px rgba(20,4,6,.25),0 26px 50px -14px rgba(20,4,6,.5)}
+.es .papel{background:#F8F2E6;box-shadow:0 1px 2px rgba(42,11,15,.18),0 24px 44px -18px rgba(42,11,15,.38)}
+.lin{display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:36px;padding:15px 0;border-bottom:1.5px solid rgba(42,11,15,.17)}
+.lin b,.num{font-variant-numeric:tabular-nums lining-nums}
+.lin b{font-weight:600}
+.tit{font:400 50px/1 "Instrument Serif"}
+/* movimento */
+.a{animation:sobe .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d)*1s)}
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}}
+.w{animation:abre .8s linear both;animation-delay:calc(var(--d)*1s)}
+@keyframes abre{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
+.r{position:relative;display:inline-block}
+.r svg{position:absolute;left:-4%;top:0;width:108%;height:100%;overflow:visible;fill:none;stroke:var(--lacre);stroke-width:7;stroke-linecap:round}
+.r svg{animation:abre .4s ease-out both;animation-delay:calc(var(--d)*1s)}
+/* 1 capa */
+.capa{background:#062a35 url(agua.jpg) 50% 50%/cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(42,11,15,.5),rgba(42,11,15,0) 16%,rgba(42,11,15,0) 44%,rgba(42,11,15,.86) 74%,var(--choco) 100%)}
+.capa>*{z-index:2}
+.capa h2{top:auto;bottom:214px;font-size:158px;right:40px}
+.capa .ap{top:auto;bottom:122px;font-size:40px;opacity:.95;max-width:none}
+.bo{position:absolute;transform:rotate(var(--g));}
+.bo>div{padding:28px 34px;background:var(--seda);color:var(--choco);font-size:38px;font-weight:500;line-height:1.25;box-shadow:0 2px 2px rgba(0,20,28,.35),16px 46px 34px -6px rgba(0,22,32,.6);animation:boia 5s ease-in-out infinite both;animation-delay:calc(var(--d)*-1s)}
+@keyframes boia{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(1.3deg)}}
+.bo .z{border-radius:8px 30px 30px 30px;background:#fff}
+.bo small{display:block;text-align:right;font-size:26px;opacity:.55;font-weight:400;margin-top:4px}
+.bo .f{font:400 50px/1.02 "Instrument Serif"}
+.bo .bd{background:var(--bordo);color:var(--seda)}
+/* 3 cupom */
+.cup{width:640px;margin:0 auto;padding:36px 48px 40px}
+.cup .lin{font-size:34px;padding:11px 0}
+.cup .p{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px}
+.cup .p b{font:400 118px/.8 "Instrument Serif"}
+/* 4 conversa */
+.zap{background:#EDE6DA;color:#1c1113;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px -16px rgba(0,0,0,.6)}
+.zap .top{background:#F8F4EC;padding:22px 34px;display:flex;align-items:center;gap:20px;font-weight:600;font-size:34px}
+.av{width:62px;height:62px;border-radius:50%;background:var(--escova);display:grid;place-items:center;font:400 34px "Instrument Serif";color:var(--bordo)}
+.zap .c{padding:26px 32px 28px;height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.bal{align-self:flex-end;background:#D7EBC7;border-radius:26px 26px 6px 26px;padding:24px 30px 16px;font-size:37px;line-height:1.32;max-width:800px;position:relative}
+.bal small{display:block;text-align:right;font-size:25px;opacity:.55}
+.camp{position:relative;margin:0 26px 28px;background:#fff;border-radius:50px;padding:21px 34px;font-size:36px;color:#6b5c5c}
+/* 5 calendario */
+.cal{display:grid;grid-template-columns:92px repeat(3,1fr);gap:9px;font-size:31px;line-height:1.14}
+.cal>*{min-height:93px;padding:10px 17px;display:flex;align-items:center;font-weight:500}
+.cal .h{min-height:0;padding:0 17px 5px;font:400 37px "Instrument Serif"}
+.cal .n{padding:0;font:400 48px "Instrument Serif";opacity:.6}
+.cal .x{background:var(--bordo);color:var(--seda)}.cal .y{background:#D5CBB8}.cal .v{border:2px solid rgba(69,23,27,.4)}
+/* 6 */
+.fic{display:grid;gap:22px}.fic small,.cart small{display:block;font-size:28px;opacity:.65;margin-bottom:4px}
+.fic p{font-size:38px;line-height:1.28;font-weight:500}
+.fic .com{background:var(--bordo);color:var(--seda);margin:4px -46px -38px;padding:28px 46px 32px}
+/* 7 */
+.cart .fr{font:400 80px/1.05 "Instrument Serif"}
+.cart .fr i{font-style:normal;color:var(--lacre)}
+.cart .q{font-size:35px;line-height:1.34}
+/* 8 */
+.duo{display:grid;grid-template-columns:1.22fr 1fr;gap:22px}
+.duo .papel{padding:32px 34px}
+.dia{display:grid;grid-template-columns:76px 1fr;font-size:34px;line-height:1.2;padding:13px 0;border-bottom:1.5px solid rgba(42,11,15,.17);font-weight:500}
+.dia:last-child{border:0}.dia i{font:400 38px/1 "Instrument Serif";opacity:.7}
+.it{display:flex;gap:17px;align-items:center;font-size:34px;padding:6.5px 0;font-weight:500}
+.cx{width:32px;height:32px;border:2.5px solid var(--bordo);flex:none;display:grid;place-items:center}
+.cx svg{width:24px;fill:none;stroke:var(--seda);stroke-width:4}.cx.k{background:var(--bordo)}
+/* 9 */
+.ind{columns:2;column-gap:40px;font-size:28.5px;line-height:1;padding:22px 40px}
+.ind div{padding:4.3px 0;break-inside:avoid;white-space:nowrap}
+.ind .j{font-weight:700;color:var(--bordo)}.ind .j::after{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--lacre);margin-left:12px;vertical-align:3px}
+.pre{position:absolute;left:84px;right:84px;bottom:126px;display:flex;align-items:center;gap:36px}
+.pre b{font:400 150px/.8 "Instrument Serif";letter-spacing:-.03em;white-space:nowrap}
+.pre p{font-size:33px;line-height:1.32}
+.mi{position:absolute;left:84px;right:84px;bottom:42px;font-size:25px;line-height:1.35;opacity:.8}
+/* 10 */
+.com10{display:flex;gap:22px;align-items:flex-start;font-size:36px;line-height:1.3}
+.com10 b{display:block;font-size:29px;font-weight:500;opacity:.72}
+.ci{width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--escova);color:var(--bordo)}
+.ci svg{width:38px;height:44px}
+.dm{margin:22px 0 0 96px;background:var(--seda);color:var(--choco);border-radius:10px 38px 38px 38px;overflow:hidden;width:580px;font-size:35px;line-height:1.3}
+.dm p{padding:18px 32px 16px}.dm img{display:block;width:100%;height:304px;object-fit:cover}
+.dm span{display:block;text-align:center;padding:17px;font-weight:600;color:var(--bordo)}
+</style></head><body>
+
+<section class="s capa">
+ <div class="logo">dassah</div>
+ <div class="bo" style="left:84px;top:196px;--g:-5deg"><div class="z" style="--d:.4">Oi! E o orçamento?<small>15:04</small></div></div>
+ <div class="bo" style="left:640px;top:150px;--g:7deg"><div class="f" style="--d:1.6">Quanto cobrar<br>pelas velas</div></div>
+ <div class="bo" style="left:560px;top:384px;--g:-3deg"><div class="z" style="--d:2.7">Ainda consegue<br>mandar hoje?<small>19:32</small></div></div>
+ <div class="bo" style="left:120px;top:424px;--g:4deg"><div class="f bd" style="--d:3.6">Post de<br>segunda</div></div>
+ <div class="bo" style="left:790px;top:628px;--g:-8deg"><div class="f" style="--d:.9">Jantar?</div></div>
+ <h2>São 22h<br>e o orçamento<br>ainda não foi.</h2>
+ <p class="ap">7 tarefas para começar com a IA. A primeira é essa.</p>
+ <div class="pe"><span></span><span>@dassah.co</span></div>
+</section>
+
+<section class="s">
+ <div class="logo">dassah</div><h2>A conversa solta<br>vira proposta</h2>
+ <p class="ap">Cole o que o cliente pediu e os seus valores. Depois, confira.</p>
+ <div class="obj"><div class="ag"><span>Propostas que Fecham</span><em>exemplo</em></div>
+ <div class="ped"><span class="w" style="--d:.5">“Cliente quer bolo de R$ 180, 60 doces a R$ 2,50 e entrega de R$ 20, para sábado. Sinal de metade.”</span></div>
+ <div class="papel a" style="--d:1.2"><div class="tit" style="margin-bottom:14px">Proposta para a festa de sábado</div>
+ <div class="lin a" style="--d:1.6"><span>Bolo</span><b>R$ 180</b></div><div class="lin a" style="--d:1.9"><span>60 doces, R$ 2,50 cada</span><b>R$ 150</b></div><div class="lin a" style="--d:2.2"><span>Entrega</span><b>R$ 20</b></div>
+ <div class="lin a" style="--d:2.7;border:0;padding:20px 0 0;align-items:flex-end"><span>Sinal de R$ 175<br>para reservar a data</span><b class="num" style="font:400 92px/.9 'Instrument Serif'">R$ 350</b></div></div></div>
+ <div class="pe"><span>E o preço, saiu de onde?</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s es">
+ <div class="logo">dassah</div><h2>Quanto sobra<br>em cada venda?</h2>
+ <p class="ap">Some material, embalagem e a sua hora. O agente mostra a conta.</p>
+ <div class="obj"><div class="ag"><span>Precificador</span><em>exemplo</em></div>
+ <div class="ped"><span class="w" style="--d:.5">“Faço velas: R$ 18 de material, R$ 4 de embalagem, R$ 20 da minha hora. Quero lucrar R$ 14.”</span></div>
+ <div class="papel cup a" style="--d:1.2">
+ <div class="lin a" style="--d:1.5"><span>Material</span><b>R$ 18</b></div><div class="lin a" style="--d:1.7"><span>Embalagem</span><b>R$ 4</b></div><div class="lin a" style="--d:1.9"><span>Sua hora</span><b>R$ 20</b></div><div class="lin a" style="--d:2.2"><b>Custo</b><b>R$ 42</b></div><div class="lin a" style="--d:2.5"><span>Lucro que você escolheu</span><b>R$ 14</b></div>
+ <div class="p a" style="--d:3"><span style="font-size:27px;line-height:1.3;opacity:.75">Falta somar<br>impostos e taxas<br>da venda.</span><b>R$ 56</b></div></div></div>
+ <div class="pe"><span>Vendeu. E se não pagarem?</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s ch">
+ <div class="logo">dassah</div><h2>Cobrar sem começar<br>com “oi, sumida”</h2>
+ <p class="ap">Firme e educado. Leia, ajuste do seu jeito e só então envie.</p>
+ <div class="obj"><div class="ag"><span>Cobrança Gentil</span><em>exemplo</em></div>
+ <div class="ped" style="min-height:0"><span class="w" style="--d:.5">“Uma cliente me deve R$ 240 desde o dia 5. Como cobro?”</span></div>
+ <div class="zap a" style="--d:.2"><div class="top"><span class="av">C</span>Cliente</div>
+ <div class="c"><div class="bal a" style="--d:2.7">Oi, tudo bem? O pagamento de R$ 240, do dia 5, ainda está em aberto. Consegue pagar até sexta? Se já pagou, me avisa.<small>10:12</small></div></div>
+ <div class="camp"><span class="r"><span class="w" style="--d:1.2;display:inline-block">oi sumida rsrs</span><svg style="--d:2.1" viewBox="0 0 100 40" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M1 25C30 17 62 24 99 15"/></svg></span></div></div></div>
+ <div class="pe"><span>Agora, o post de segunda.</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s es">
+ <div class="logo">dassah</div><h2>Postar o quê<br>na segunda-feira?</h2>
+ <p class="ap">Diga quantos posts cabem na sua semana. O mês vem planejado.</p>
+ <div class="obj"><div class="ag"><span>Calendário de Conteúdo</span><em>exemplo</em></div>
+ <div class="ped"><span class="w" style="--d:.5">“Tenho um pet shop e consigo postar três vezes por semana. Planeja meu mês?”</span></div>
+ <div class="papel a" style="--d:1.1;padding:28px 34px 32px 26px"><div class="cal" id="cal"></div></div></div>
+ <div class="pe"><span>A próxima é para quem busca vaga.</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s">
+ <div class="logo">dassah</div><h2>“Sou perfeccionista.”<br>Tente outra resposta.</h2>
+ <p class="ap">Ele faz a pergunta, lê a sua resposta e comenta.</p>
+ <div class="obj" style="top:488px"><div class="ag"><span>Treino de Entrevista</span><em>exemplo</em></div>
+ <div class="ped"><span class="w" style="--d:.5">“Tenho entrevista para recepcionista na terça. Treina comigo?”</span></div>
+ <div class="papel fic a" style="--d:1.1"><div class="a" style="--d:1.3"><small>Pergunta</small><p>O que você precisa melhorar?</p></div>
+ <div class="a" style="--d:2"><small>Sua resposta</small><p>Sou perfeccionista.</p></div>
+ <div class="com a" style="--d:2.9;background:var(--choco)"><small>Comentário</small><p>Conte um caso real. Algo como: “Eu esquecia recados. Hoje anoto todos na agenda.”</p><small style="margin:12px 0 0">Use um caso que seja seu.</small></div></div></div>
+ <div class="pe"><span>Você acerta esta crase?</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s ch">
+ <div class="logo">dassah</div><h2>Errou a crase?<br>Guarde o erro.</h2>
+ <p class="ap">Vale para a prova e para o cartaz da sua loja.</p>
+ <div class="obj" style="top:488px"><div class="ag"><span>Caderno de Erros</span><em>exemplo</em></div>
+ <div class="ped" style="min-height:0"><span class="w" style="--d:.5">“Errei esta questão de crase. Onde me confundi?”</span></div>
+ <div class="papel cart a" style="--d:1"><small>Você marcou</small><div class="fr">Aberto de segunda <span class="r">à<svg style="--d:1.9" viewBox="0 0 40 40" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M-2 34C12 26 26 18 42 9"/></svg></span> sexta</div>
+ <small style="margin-top:24px" class="a" >O certo</small><div class="fr a" style="--d:2.4">Aberto de segunda <i>a</i> sexta</div>
+ <p class="q a" style="--d:3;margin-top:24px;padding-top:22px;border-top:1.5px solid rgba(42,11,15,.2)">“Segunda” veio sem artigo, então “sexta” também vai sem. Compare: <b>das</b> 8h <b>às</b> 18h.</p>
+ <p class="q a" style="--d:3.5;margin-top:14px;font-weight:600">Rever amanhã e daqui a 7 dias</p></div></div>
+ <div class="pe"><span>Falta resolver o jantar.</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s">
+ <div class="logo">dassah</div><h2>Quinta, 19h,<br>e nada para jantar</h2>
+ <p class="ap">Conte o que já tem em casa. Ele planeja refeições e compras.</p>
+ <div class="obj"><div class="ag"><span>Cardápio da Semana</span><em>exemplo</em></div>
+ <div class="ped"><span class="w" style="--d:.5">“Quatro jantares simples para dois. Já tenho frango, arroz e ovos.”</span></div>
+ <div class="duo"><div class="papel a" style="--d:1.1"><div class="tit" style="margin-bottom:10px">Jantares</div>
+ <div class="dia a" style="--d:1.4"><i>seg</i>frango com cenoura</div><div class="dia a" style="--d:1.6"><i>ter</i>omelete de queijo</div><div class="dia a" style="--d:1.8"><i>qua</i>arroz com frango e tomate</div><div class="dia a" style="--d:2"><i>qui</i>macarrão ao alho</div></div>
+ <div class="papel a" style="--d:2.3" id="lista"><div class="tit" style="margin-bottom:12px">Compras</div></div></div></div>
+ <div class="pe"><span>Vimos 7. Faltam 23.</span><span>@dassah.co</span></div>
+</section>
+
+<section class="s ch">
+ <div class="logo">dassah</div><h2 style="top:120px;font-size:102px">Você viu 7.<br>A biblioteca tem 30.</h2>
+ <p class="ap" style="top:328px;max-width:none">Escolha pela tarefa, copie e cole na IA que você já usa.</p>
+ <div class="obj" style="top:402px"><div class="ag" style="margin-bottom:14px"><span>Piscina de Agentes</span><em>no Notion, em 6 áreas</em></div><div class="papel ind a" style="--d:.4" id="ind"></div></div>
+ <div class="pre a" style="--d:2.4"><b>R$ 67</b><p>Pagamento único. Preço de lançamento<br>por tempo limitado. Depois, R$ 97.</p></div>
+ <p class="mi">Funciona no ChatGPT, Claude e Gemini, também nas versões gratuitas, com limites. A IA pode errar: confira. Marcas citadas sem vínculo com o produto.</p>
+</section>
+
+<section class="s">
+ <div class="logo">dassah</div><h2 style="font-size:134px">Comente PISCINA.<br>A gente manda o link.</h2>
+ <p class="ap" style="top:402px">Na página, o Professor Particular está aberto para testar de graça.</p>
+ <div class="obj" style="top:524px"><div class="com10 a" style="--d:.5"><span class="ci" style="font:400 42px 'Instrument Serif'">v</span><div><b>você</b><strong class="w" style="--d:.9;display:inline-block;font-weight:700;letter-spacing:.01em">PISCINA</strong></div></div>
+ <div class="com10 a" style="--d:1.9;margin:24px 0 0 96px"><span class="ci"><svg viewBox="-3 -2 92 106" fill="none" stroke="currentColor"><path d="M16.4 2.8V100" stroke-width="5"/><path d="M2 3.6H18.6M5.6 100.2H33.6" stroke-width="1.7"/><path d="M18.6 56C23.5 46.5 32.5 40.2 44.8 40.2 58 40.2 68.6 47.5 69.6 60" stroke-width="2.3"/><path d="M66.8 53V95.5" stroke-width="6.2"/><path d="M66.8 93.5C67 100.5 75.5 101.5 83.5 96.5" stroke-width="1.8"/><path d="M43.6 74.5C49.5 68.8 57 65 64 63.6" stroke-width="1.7"/><path d="M43.8 73.2C38.2 78.2 37.6 89.6 42.4 95.2 46.8 100.2 56.4 100.6 64 97.6L64 95C57.6 97 52.4 96.2 49.6 92.6 46.2 88.4 46.2 80.4 48.4 75.6 47 74.4 45.4 73.6 43.8 73.2Z" fill="currentColor" stroke="none"/></svg></span><div><b>dassah.co</b>Mandamos no seu direct.</div></div>
+ <div class="dm a" style="--d:2.7"><img src="pagina.jpg"><p>Aqui está o link da página.</p><span style="border-top:1.5px solid rgba(42,11,15,.15)">Abrir a página</span></div></div>
+ <div class="pe"><span>A biblioteca completa é paga: R$ 67.</span><span>@dassah.co</span></div>
+</section>
+<script>
+const C=[["Escovar em casa","Um dia de banho","Banho e tosa"],["Unha comprida","Quem dá o banho","Hidratação"],["Banho no frio","Toalhas do dia","Pacote do mês"],["Medo de secador","Cliente da semana","Agenda aberta"]];
+cal.innerHTML='<div class="h"></div><div class="h">seg, dica</div><div class="h">qua, bastidor</div><div class="h">sex, oferta</div>'+C.map((l,i)=>`<div class="n">${i+1}</div>`+l.map((t,j)=>`<div class="${'yvx'[j]} a" style="--d:${(1.4+i*.4+j*.13).toFixed(2)}">${t}</div>`).join('')).join('');
+const ok='<svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg>';
+lista.innerHTML+=["frango","arroz","ovos"].map(t=>`<div class="it" style="opacity:.62"><i class="cx k">${ok}</i>${t}</div>`).join('')+["cenoura, tomate","queijo","macarrão","alho"].map((t,i)=>`<div class="it a" style="--d:${2.6+i*.2}"><i class="cx"></i>${t}</div>`).join('');
+const V="Propostas que Fecham|Precificador|Cobrança Gentil|Calendário de Conteúdo|Treino de Entrevista|Caderno de Erros|Cardápio da Semana".split('|');
+ind.innerHTML="Precificador|Propostas que Fecham|Atendente de WhatsApp|Cobrança Gentil|Semana do Negócio|Raio-x do Cliente Ideal|Calendário de Conteúdo|Roteirista de Vídeos Curtos|Legendas com a Sua Voz|Página de Vendas|Currículo sob Medida|Treino de Entrevista|LinkedIn em Dia|Negociador de Salário|Mudança de Carreira|Professor Particular|Resumo que Fixa|Orientador de TCC|Corretor de Redação do Enem|Seminário sem Medo|Leitor de Edital|Cronograma do Concurseiro|Simulado no Estilo da Banca|Caderno de Erros|Treino de Discursiva|Orçamento do Mês|Casa em Ordem|Cardápio da Semana|Roteiro de Viagem|Conversa Difícil".split('|').map((t,i)=>`<div class="${V.includes(t)?'j':'a'}" style="--d:${(.9+i*.04).toFixed(2)}">${t}</div>`).join('');
+const q=new URLSearchParams(location.search).get('s');if(q){document.body.className='um';document.querySelectorAll('.s')[q-1].classList.add('on')}
+window.ir=t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t});
+</script></body></html>
