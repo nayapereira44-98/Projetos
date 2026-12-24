@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Filme da Piscina de Agentes</title><style>
+*{box-sizing:border-box;margin:0}body{background:#0B3158;color:#EFE7D8;font:17px/1.5 system-ui,sans-serif;padding:32px 0 60px}.l{max-width:1000px;margin:auto;padding:0 20px}h1{font-size:32px;line-height:1.15}.l>h2{font-size:22px;margin:44px 0 6px}p{color:#cfe0ee}
+video{display:block;background:#45171B;border-radius:18px;margin-top:16px}.v{width:min(100%,380px);aspect-ratio:9/16}.h{width:100%;aspect-ratio:16/9}
+ul{list-style:none;padding:16px 20px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1000px;margin:auto}li{flex:0 0 min(78vw,320px);scroll-snap-align:center}img{display:block;width:100%;height:auto;border-radius:14px}
+section{background:rgba(255,255,255,.08);border-radius:18px;padding:20px;margin-top:16px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}section h2{font-size:18px}button{font:600 15px system-ui;border:0;border-radius:99px;padding:12px 20px;background:#EFE7D8;color:#2A0B0F;cursor:pointer}button:focus-visible{outline:3px solid #8FD0EC;outline-offset:3px}pre{white-space:pre-wrap;font:inherit;margin-top:12px}
+</style></head><body><div class="l"><h1>E você? Boia.</h1><p>Um filme de 28 segundos e a versão estática. Ligue o som.</p>
+<h2>1. Reels</h2><video class="v" src="video/reels.mp4" poster="video/capa-reels.jpg" controls playsinline preload="metadata"></video>
+<h2>2. Para filmar na tela do notebook</h2><p>Abra em tela cheia, apague a luz e filme com o celular em pé, como na referência.</p><video class="h" src="video/notebook.mp4" controls playsinline preload="metadata"></video>
+<h2>3. Versão estática</h2><p>9 telas. Arraste para o lado.</p></div><ul tabindex="0" aria-label="Telas do carrossel"><li><img src="estatico/tela-01.jpg" alt="Tela 1 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-02.jpg" alt="Tela 2 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-03.jpg" alt="Tela 3 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-04.jpg" alt="Tela 4 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-05.jpg" alt="Tela 5 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-06.jpg" alt="Tela 6 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-07.jpg" alt="Tela 7 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-08.jpg" alt="Tela 8 do carrossel" loading="lazy" width="432" height="540"></li><li><img src="estatico/tela-09.jpg" alt="Tela 9 do carrossel" loading="lazy" width="432" height="540"></li></ul><div class="l"><h2>4. Textos</h2><section><header><h2>Legenda do Reels</h2><button type="button">Copiar</button></header><pre>A gente pediu pra IA um vídeo sobre quem trabalha por conta própria. Doeu um pouco.
+
+Marca aquela pessoa que responde cliente às 22h.
+
+Comenta PISCINA que a gente te joga a boia: um agente grátis, que é um texto pronto pra copiar e colar na IA. No mesmo link está a nossa biblioteca paga, se quiser conhecer.
+
+A IA pode errar. Confira antes de mandar.</pre></section>
+<section><header><h2>Legenda do carrossel</h2><button type="button">Copiar</button></header><pre>São 22h. E você?
+
+( ) boiando
+( ) afundando
+
+Conta aqui qual mensagem ficou sem resposta hoje.
+
+E comenta PISCINA que a gente te joga a boia: um agente grátis, que é um texto pronto pra copiar e colar na IA. No mesmo link está a nossa biblioteca paga, se quiser conhecer.
+
+A IA pode errar. Confira antes de mandar.</pre></section>
+<section><header><h2>Frase para escrever por cima, se você filmar o notebook</h2><button type="button">Copiar</button></header><pre>a gente pediu pra IA um vídeo sobre quem trabalha por conta própria</pre></section>
+</div><script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const p=b.closest('section').querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren(p);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)})</script></body></html>
