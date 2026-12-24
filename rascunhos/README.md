@@ -4,6 +4,7 @@ Pasta pública para ver e validar trabalhos em andamento antes de virarem projet
 
 Endereço: https://nayapereira44-98.github.io/Projetos/rascunhos/
 
+- `post-piscina-de-agentes/fabula/`: fábula animada "Agora dá pé" (24/12/2026).
 - `post-piscina-de-agentes/filme/`: filme "E você? Boia." para o Reels e versão estática (24/12/2026).
 - `post-piscina-de-agentes/`: carrossel do Instagram da Piscina de Agentes, com legenda e mensagens automáticas (24/12/2026).
 - `../piscina-de-agentes/`: página de venda da Piscina de Agentes, biblioteca no Notion com 30 agentes de IA da dassah.co. Publicada em https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/

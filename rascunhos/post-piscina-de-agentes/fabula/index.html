@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fábula da Piscina de Agentes</title><style>
+*{box-sizing:border-box;margin:0}body{background:#0B3158;color:#EFE7D8;font:17px/1.5 system-ui,sans-serif;padding:32px 0 60px}.l{max-width:1000px;margin:auto;padding:0 20px}h1{font-size:32px;line-height:1.15}.l>h2{font-size:22px;margin:44px 0 6px}p{color:#cfe0ee}
+video{display:block;background:#45171B;border-radius:18px;margin-top:16px}.v{width:min(100%,380px);aspect-ratio:9/16}.h{width:100%;aspect-ratio:16/9}
+ul{list-style:none;padding:16px 20px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1000px;margin:auto}li{flex:0 0 min(78vw,320px);scroll-snap-align:center}img{display:block;width:100%;height:auto;border-radius:14px}
+section{background:rgba(255,255,255,.08);border-radius:18px;padding:20px;margin-top:16px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}section h2{font-size:18px}button{font:600 15px system-ui;border:0;border-radius:99px;padding:12px 20px;background:#EFE7D8;color:#2A0B0F;cursor:pointer}button:focus-visible{outline:3px solid #8FD0EC;outline-offset:3px}pre{white-space:pre-wrap;font:inherit;margin-top:12px}
+.d{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 40px}.d h2{font-size:22px;margin-top:36px}</style></head><body><div class="l"><h1>Agora dá pé</h1><p>Uma fábula de 54 segundos sobre a Piscina de Agentes. Ligue o som.</p><div class="d"><div><h2>1. Pronta para postar</h2><p>Com narração e legenda.</p><video class="v" src="video/fabula.mp4" poster="video/capa.jpg" controls playsinline preload="metadata"></video></div><div><h2>2. Para gravar com a sua voz</h2><p>Só trilha e efeitos. O roteiro está embaixo.</p><video class="v" src="video/fabula-sem-voz.mp4" poster="video/capa.jpg" controls playsinline preload="metadata"></video></div></div><h2>3. Textos</h2><section><header><h2>Legenda</h2><button type="button">Copiar</button></header><pre>Toda tarefa que você deixa pra depois vira água. Em que altura está a sua hoje?
+
+( ) no tornozelo
+( ) na cintura
+( ) no pescoço
+
+Um agente é um texto pronto que explica o serviço pra IA: o que perguntar, o que entregar e o que não inventar. Você copia, cola, responde e confere, porque a IA pode errar.
+
+Comenta PISCINA que a gente manda um de graça pra testar. No mesmo link está a biblioteca completa, que é paga: 30 agentes organizados no Notion.
+
+Quer usar no seu dia a dia, mas não tem tempo de montar? A dassah.co implementa pra você. Chama no direct.</pre></section>
+<section><header><h2>Resposta para quem pedir a implementação</h2><button type="button">Copiar</button></header><pre>Oi! Que bom que você chamou. Pra gente entender o que faz sentido, conta aqui:
+
+1. O que você faz?
+2. Qual tarefa mais toma o seu tempo?
+3. Você já usa ChatGPT, Claude ou Gemini?
+
+Com isso a gente te diz como funcionaria e quanto custa.</pre></section>
+<section><header><h2>Roteiro para gravar com a sua voz</h2><button type="button">Copiar</button></header><pre>Toda tarefa que a Ana deixa pra depois vira água.
+O orçamento. A cobrança. O post. O jantar.
+Dez da noite, e a água já tá no pescoço.
+Aí ela pede ajuda pra inteligência artificial.
+E ela, muito animada, entrega... um poema.
+Ela não é ruim. É tipo gente no primeiro dia de trabalho: cheia de vontade, só que ninguém explicou o serviço.
+Um agente é isso: o bilhete que explica o serviço.
+O que perguntar, o que entregar, e o que não inventar.
+Com o bilhete, ela pergunta: quantos doces? E tem entrega?
+E o orçamento sai. A Ana confere, e manda.
+A Piscina de Agentes são 30 bilhetes desses, já escritos.
+Pra trabalho, pra estudo e pra casa. Você copia, cola na IA, e responde.
+As tarefas não somem. Mas agora... dá pé.
+Comenta PISCINA. E testa um, de graça.
+Quer fazer, mas não tem tempo? A gente implementa pra você.</pre></section>
+</div><script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const p=b.closest('section').querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren(p);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)})</script></body></html>
