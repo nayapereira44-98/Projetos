@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});await p.goto('file://'+__dirname+'/r.html?m=foto&t=17');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.evaluate(()=>cena(17));await p.screenshot({path:'estatica.png'});await b.close()})()
