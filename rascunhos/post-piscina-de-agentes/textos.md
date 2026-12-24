@@ -6,7 +6,7 @@ O cliente pediu o orçamento às 15h. Você lembrou às 22h.
 
 Agente é um texto pronto que diz à IA como ajudar. Você copia, cola no ChatGPT, no Claude ou no Gemini e responde às perguntas. Depois confere, porque a IA pode errar.
 
-No carrossel tem 7 exemplos: proposta, preço, cobrança, posts, entrevista, crase e jantar.
+No carrossel tem 5 exemplos: proposta, preço, cobrança, posts e jantar.
 
 Eles fazem parte da Piscina de Agentes, da dassah.co: 30 agentes organizados no Notion, um aplicativo de anotações. Cada um vem com uma ficha que diz quando usar, o que ter em mãos e o que conferir.
 
