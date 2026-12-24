@@ -2,7 +2,7 @@
 
 Página que apresenta e vende a biblioteca no Notion com 30 agentes de IA em português, em 6 áreas. Traz um agente grátis para testar. A ideia central: o que se vende é a escolha e a organização, não os agentes soltos.
 
-Endereço, depois de publicado: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
+Endereço: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 
 ## Como a página se comporta
 
@@ -29,8 +29,7 @@ E-mail, política e termos só aparecem no rodapé quando preenchidos.
 
 1. Preencher a configuração e fazer uma compra de teste na Cakto, conferindo se o e-mail com o acesso chega.
 2. Para trocar o e-mail de atendimento, mude em três lugares: `EMAIL_SUPORTE` no `index.html`, `privacidade.html` e `termos.html`. Mude também no painel da Cakto.
-3. Apagar a linha com `noindex` no começo dos três arquivos `.html`, para o Google encontrar a página.
-4. Não colocar aqui o texto dos agentes pagos: este repositório é público. Só o Professor Particular é aberto.
+3. Não colocar aqui o texto dos agentes pagos: este repositório é público. Só o Professor Particular é aberto.
 
 ## Serviços e créditos
 
