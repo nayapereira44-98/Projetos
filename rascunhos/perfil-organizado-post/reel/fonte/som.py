@@ -15,9 +15,9 @@ def nota(f,d=1.3):
     t=T(d);return (np.sin(2*np.pi*f*t)+.35*np.sin(4*np.pi*f*t)*np.exp(-t*5)+.12*np.sin(6*np.pi*f*t)*np.exp(-t*9))*np.exp(-t*3.6)*np.minimum(1,t*300)
 def pop(f=500):
     t=T(.12);return np.sin(2*np.pi*(f*t+900*t*t))*np.exp(-t*40)
-for i in range(15): put(.25+i/15+g.random()*.02,tecla(),.55,g.random()-.5)
-for i in range(15): put(2+i*.55/15,tecla(),.32,.2)
-for i in range(17): put(24.4+i*.9/17+g.random()*.02,tecla(),.5,g.random()-.5)
+for i in range(18): put(.2+i*1.05/18+g.random()*.02,tecla(),.55,g.random()-.5)
+for i in range(18): put(2+i*.55/18,tecla(),.32,.2)
+for i in range(29): put((24.3+i*.8/18 if i<18 else 25.7+(i-18)*.45/11)+g.random()*.01,tecla(),.5,g.random()-.5)
 for t in(.9,1.9): put(t,tecla(),.9)
 for t in(4.3,4.75,5.95,13.7,17.8,21.8,23.25): put(t-.05,papel(),1.5,.2)
 for t in(5.05,6.35,8.7,14.3,18.2,22.2): put(t,batida(),.75)
@@ -36,6 +36,6 @@ while t<23.6:
     put(t,nota(c[i%3]*(2 if i%4==3 else 1)),.13,.5*np.sin(i))
     if i%8==0: put(t,nota(c[0]/2,2.8),.2)
     t+=b/2;i+=1
-for f in(220,277.18,329.63,440): put(25.35,nota(f,1.6),.1)
+for f in(220,277.18,329.63,440): put(26.15,nota(f,1.6),.1)
 q=np.stack([L,X],1)[:N];q=np.tanh(q*1.1);q=q/abs(q).max()*.8;q[-2000:]*=np.linspace(1,0,2000)[:,None]
 w=wave.open('som.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((q*32767).astype('<i2').tobytes())
