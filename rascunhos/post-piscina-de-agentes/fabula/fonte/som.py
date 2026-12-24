@@ -1,8 +1,10 @@
 # python som.py voz.wav completo.wav sem-voz.wav   | trilha e efeitos originais, feitos por código
 import numpy as np,wave,sys,subprocess
-R=44100;T=54.6;N=int(R*T);m=np.zeros(N);fx=np.zeros(N);rg=np.random.default_rng(7);W=json=None
-import json,os;Z=json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tempo.js')).read().split('=',1)[1]);w=lambda i,j:Z['p'][i][j][1]
+import json,os
+Z=json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tempo.js')).read().split('=',1)[1]);T=Z['fim'];w=lambda i,j:Z['p'][i][j][1];PF=[a for a,_ in Z['ponte']];PC=[b for _,b in Z['ponte']]
+R=44100;N=int(R*T);m=np.zeros(N);fx=np.zeros(N);rg=np.random.default_rng(7)
 def bota(b,s,t,g=1):
+    if b is fx: t=np.interp(t,PC,PF) # efeitos seguem os desenhos
     i=int(t*R)
     if 0<=i<N: s=s[:N-i];b[i:i+len(s)]+=s*g
 tt=lambda d:np.arange(int(R*d))/R
@@ -16,14 +18,14 @@ def vento(d,a=400,b=4000): t=tt(d);x=rg.standard_normal(len(t));k=t/d;return (lp
 def spl(g=5.5): t=tt(.9);x=rg.standard_normal(len(t));return (lp(x,3200)*np.exp(-t*g)+lp(x,700)*np.exp(-t*3.5))*np.minimum(1,t*150)
 AC=[(65.4,(262,330,392,523)),(55,(220,262,330,440)),(87.3,(262,349,440,523)),(98,(247,294,392,494))]
 b=.3;k=0;t=0
-while t<53:
-    f,n=AC[(k//16)%4];tenso=5.9<t<9;pausa=13.3<t<15.2 or 45.2<t<45.7 or 49.4<t<51.3
+while t<T-1.6:
+    c=np.interp(t,PF,PC);f,n=AC[(k//16)%4];tenso=5.9<c<9;pausa=13.3<c<15.2 or 45.2<c<45.7 or 49.4<c<51.3
     if not pausa:
         if k%4==0: bota(m,bx(f*(1 if k%8==0 else 1.5)),t,.55)
-        pt=(0,None,2,1,None,3,2,None)[k%8] if t<35 else (0,2,1,3,2,1,3,2)[k%8]
+        pt=(0,None,2,1,None,3,2,None)[k%8] if c<35 else (0,2,1,3,2,1,3,2)[k%8]
         if pt is not None and not tenso: bota(m,mar(n[pt]*2),t,.2)
-        if t>21.9 and k%2: bota(m,chi(),t,.05)
-    elif t>49 and k%1==0: bota(m,tec(),t,.35)
+        if c>21.9 and k%2: bota(m,chi(),t,.05)
+    elif c>49: bota(m,tec(),t,.35)
     t+=b/1;k+=1
 bota(fx,vento(.3,900,5000),1.0,.3);bota(fx,pop(260),2.1,.4);bota(fx,spl(9),2.2,.3)
 for i in(1,3,5,7): bota(fx,vento(.45,900,5000),w(1,i)-.1,.12);bota(fx,spl(),w(1,i)+.38,.32)
@@ -44,7 +46,7 @@ bota(fx,spl(),45.7,.4);bota(fx,pop(520),46.8,.35);bota(fx,spl(),51.35,.5)
 for i in range(4): bota(fx,mar((523,659,784,1046)[i],1.6),52.5+i*.1,.24)
 v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-af','highpass=f=85,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=120,loudnorm=I=-16:TP=-2:LRA=7','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,np.float32)
 V=np.zeros(N);V[:min(N,len(v))]=v[:N]
-env=lp(np.abs(V),4);duck=1-.5*np.clip(env/ .06,0,1);fim=np.interp(np.arange(N)/R,[0,.02,53.9,54.6],[0,1,1,0])
+env=lp(np.abs(V),4);duck=1-.5*np.clip(env/ .06,0,1);fim=np.interp(np.arange(N)/R,[0,.02,T-.7,T],[0,1,1,0])
 def grava(n,x):
     x=np.tanh(x*1.05)*fim;x=x/max(1,np.max(np.abs(x))/.9)
     with wave.open(n,'w') as o:o.setnchannels(2);o.setsampwidth(2);o.setframerate(R);o.writeframes((np.repeat(x[:,None],2,1)*32000).astype('<i2').tobytes())
