@@ -31,6 +31,6 @@ F=[
 ("po2","Nele, você decide aonde quer chegar, o que postar e em que dia.",None,"d",.12),
 ("po3","E no fim do mês, vê o que trouxe cliente.",None,"d",.45),
 ("tempo","Você quer o mapa, mas não tem tempo de montar?",None,"d",.25),
-("dassah","A equipe da dassah.co monta pra você.","A equipe da Dassá monta pra você.","d",.25),
+("dassah","A equipe da dassah.co monta pra você.","A equipe da Dassá ponto cô monta pra você.","d",.25),
 ("dirigir","Aí é só dirigir.",None,"d",3.6),
 ]

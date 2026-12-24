@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const a=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/f.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.evaluate(()=>{const L=Tm[0],B=L.B;L.b=-1;cena(2.6);L.B=B;const s=document.querySelector('#q svg');
+ s.insertAdjacentHTML('beforeend',`<g text-anchor="middle" font-family="Fraunces" font-weight="500" stroke="${C.cre}" stroke-width="26" stroke-linejoin="round" paint-order="stroke" letter-spacing="-3" fill="${C.bor}"><text x="540" y="352" font-size="116">O ônibus que não</text><text x="540" y="470" font-size="116" font-style="italic" fill="${C.tij}">diz pra onde vai</text></g>`)});await p.screenshot({path:'capa.png'})};
+const r=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/../post/reel/r.html?m=reel');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.evaluate(()=>cena(1.55));await p.screenshot({path:'capa2.png'})};
+await Promise.all([a(),r()]);await b.close()})()
