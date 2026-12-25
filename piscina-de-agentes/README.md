@@ -2,7 +2,9 @@
 
 Página que apresenta e vende a biblioteca no Notion com 30 agentes de IA em português, em 6 áreas. Traz um agente grátis para testar. A ideia central: o que se vende é a escolha e a organização, não os agentes soltos.
 
-Endereço: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
+Endereço: https://piscinadeagentes.dassah.co/
+
+Publicação: Cloudflare Pages, projeto `piscina-de-agentes`. Toda mudança nesta pasta que chega à `main` vai ao ar sozinha. O domínio aponta para `piscina-de-agentes.pages.dev` (CNAME no DNS do dassah.co). O endereço antigo (GitHub Pages) continua funcionando.
 
 ## Como a página se comporta
 
