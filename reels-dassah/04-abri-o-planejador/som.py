@@ -1,7 +1,9 @@
-import numpy as np
+import sys,numpy as np
 from scipy.signal import butter,sosfilt
 from scipy.io import wavfile
-sr=48000;D=24;n=sr*D;L=np.zeros((n,2));r=np.random.default_rng(3)
+sr=48000;
+E,D,F={'gemma':((3.94,6.82,9.11,12.72,14.65,16.81,20.3),24.5,'gemma1'),'larissa':((4.44,7.94,10.38,14.51,16.66,19.12,23.42),28,'larissa1')}[sys.argv[1]];et,ob,pa,ai,ca,fim,q0=E
+n=int(sr*D);L=np.zeros((n,2));r=np.random.default_rng(3)
 def put(x,t,g,p=0):
     i=int(t*sr);x=x[:n-i]*g;L[i:i+len(x),0]+=x*(1-p*.5);L[i:i+len(x),1]+=x*(1+p*.5)
 bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=sr,output='sos'),x)
@@ -23,15 +25,15 @@ def slide(d=.6):
     x=bp(r.normal(size=int(d*sr)),500,3200);q=np.linspace(0,1,len(x));return x*q**.6*(1-q)**1.6*2.2
 def tap():
     t=np.arange(int(.16*sr))/sr;return np.sin(2*np.pi*(130*t-120*t*t))*np.exp(-t*38)+.35*bp(r.normal(size=len(t)),900,4000)*np.exp(-t*70)
-put(scratch(.6),8.7,.11)
-for i in range(6):put(scratch(.2),14.25+i*.13,.08)
-for t,g in[(3.7,.22),(7.0,.22),(11.0,.22),(15.6,.26)]:put(slide(.65),t,g)
-for t,g in[(7.0,.2),(12.95,.2),(17.2,.5),(21.6,.35)]:put(tap(),t,g)
+put(scratch(.6),pa+.25,.09)
+for i in range(6):put(scratch(.2),ca+.75+i*.13,.06)
+for t in(et-.2,ob-.15,ai-.15,fim-.1,q0-.25):put(slide(.65),t,.18)
 L[-int(1.6*sr):]*=np.linspace(1,0,int(1.6*sr))[:,None]
 # narração: Cartesia, voz "Gemma - Decisive Agent", sotaque pt-BR (falas em narracao.py)
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 import sys
-vo=wavfile.read(sys.argv[1]+'.wav')[1].astype(float)/32768  # feito por voz.py
+x=np.frombuffer(open(f'tk/{F}.wav','rb').read()[100:],'<i2').astype(float)/32768  # gravação corrida, sem tratamento de tom
+vo=np.zeros(n);vo[int(.25*sr):int(.25*sr)+len(x)]=x;vo*=.9/abs(vo).max()
 vo*=.85/abs(vo).max()
 duck=uniform_filter1d(maximum_filter1d((abs(vo)>.02).astype(float),int(.5*sr)),int(.25*sr))
 L=np.tanh(L*1.3);L*=.8/abs(L).max();L*=(.42-.27*duck)[:,None]
