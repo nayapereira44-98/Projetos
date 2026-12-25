@@ -5,13 +5,14 @@ Vídeos verticais (1080 x 1920, 30 quadros por segundo) para o Instagram. Uma pa
 | Vídeo | Duração | Arquivos |
 |---|---|---|
 | 01 · Primeiro o negócio, depois o post | 29 s | `video.mp4` e `capa.jpg` |
+| 02 · Não precisa postar todo dia. Precisa saber por quê. | 29 s | `video.mp4` e `capa.jpg` |
 
 ## Como refazer um vídeo
 
 Dentro da pasta do vídeo:
 
 1. Editar textos e tempos em `animacao.html` (tempos no objeto `T`).
-2. `python3 narracao.py` refaz a narração (`0.wav` a `3.wav`) na Cartesia, com a voz "Gemma - Decisive Agent" e sotaque pt-BR. Precisa de acesso à API; só é necessário se o texto mudar.
+2. `python3 narracao.py` refaz a narração (`0.wav`, `1.wav` e seguintes) na Cartesia, com a voz "Gemma - Decisive Agent" e sotaque pt-BR. Precisa de acesso à API; só é necessário se o texto mudar.
 3. `python3 som.py` cria `a.wav`: a narração, mais música e efeitos gerados pelo próprio código, sem trilha de terceiros. Se mudar os tempos, ajustar aqui também.
 4. `mkdir -p f && node quadros.js` gera os quadros (precisa do Playwright). `node quadros.js 2.5,9` gera só esses segundos, para conferir.
 5. `ffmpeg -framerate 30 -i f/%04d.jpg -i a.wav -vf format=yuv420p -c:v libx264 -crf 18 -c:a aac -af loudnorm=I=-15:TP=-1.5 -ar 48000 -movflags +faststart -shortest video.mp4`
