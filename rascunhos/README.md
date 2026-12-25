@@ -6,7 +6,7 @@ Endereço: https://nayapereira44-98.github.io/Projetos/rascunhos/
 
 - `../loja-dassah/`: vitrine da dassah.co para o link da bio, com o Perfil Organizado e a Piscina de Agentes. Publicada em https://nayapereira44-98.github.io/Projetos/loja-dassah/
 - `../piscina-de-agentes/`: página de venda da Piscina de Agentes, biblioteca no Notion com 30 agentes de IA da dassah.co. Publicada em https://piscinadeagentes.dassah.co/
-- `../perfil-organizado/`: página de venda do Perfil Organizado, planejador de redes sociais no Notion da dassah.co. Publicada em https://perfil.dassah.co/
+- `../perfil-organizado/`: página de venda do Perfil Organizado, planejador de redes sociais no Notion da dassah.co. Publicada em https://perfilorganizado.dassah.co/
 - `igreja-arena-v3/`: link da cadeira com a identidade visual oficial (Guia de Marca ARENA 2027), versão para validação. Mesmo caminho da v2, com logo, cores, fontes, ornamentos e vídeo no início.
 - `app-arena/`: protótipo navegável do app próprio da Igreja de Cristo Arena (app do membro + painel da liderança, sem identidade visual).
 - `igreja-arena/`: wireframe do link da cadeira da Igreja de Cristo Arena (sem identidade visual).
