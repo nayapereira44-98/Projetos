@@ -2,7 +2,7 @@
 
 Personagem original e realista para vídeos curtos narrados. O rosto não copia nenhuma pessoa real: as referências serviram só para luz, estilo e clima.
 
-**Situação:** ficha e comandos escritos. Nenhuma imagem ou vídeo foi gerado ainda, então os comandos ainda não foram testados.
+**Situação:** rosto escolhido (opção E, gerada no Nano Banana). O que vale agora é o **Kit da modelo escolhida**, no fim desta página. Folhas, cenas e vídeos ainda não foram gerados.
 
 ## Ordem de trabalho
 
@@ -76,3 +76,45 @@ Realistic human motion at normal speed, stable face and hands, she does not spea
 - **Takes curtos:** 5 a 8 segundos, com uma ação só. Ações longas deformam mãos e rosto.
 - **Aviso de IA:** marcar a opção de conteúdo gerado por IA ao publicar no Instagram, TikTok ou YouTube.
 - **Resultados:** não apresentar cenas dela como depoimento, cliente ou prova real de um produto.
+
+---
+
+# Kit da modelo escolhida (opção E)
+
+Foto-mestra: a de frente, com as duas argolas e a corrente inteira à mostra. As imagens não ficam neste repositório, que é público.
+
+## Arquivos da pasta
+
+| Arquivo | O que é | Quando anexar |
+|---|---|---|
+| `01-rosto-mestre` | Retrato de frente | Sempre |
+| `02-angulos` | Rosto em 4 ângulos | Sempre |
+| `03-corpo` | Corpo inteiro, frente, lado e costas | Cenas de corpo inteiro |
+| `04-expressoes` | 6 expressões | Cenas com emoção |
+
+## Folha de ângulos (anexar 01)
+
+```
+Create a character reference sheet, horizontal 16:9, of the exact same woman in the attached image: head-and-shoulders front view, three-quarter left, three-quarter right and full side profile, in one row. Identical face, skin tone, olive-green eyes, wispy bangs, long sleek black hair, gold hoop earrings and thin gold necklace in every view. Black fine-knit sweater. Softer, more natural blush. Plain warm-gray background, even soft light, photorealistic, natural skin texture, no text.
+```
+
+## Folha de corpo (anexar 01 e 02)
+
+```
+Create a full-body character reference sheet, horizontal 16:9, of the exact same woman in the attached images: standing front view, side view and back view, head to toe, in one row. Tall slender runway-model build with natural realistic proportions. Ivory tailored blazer and trousers, nude heels. Identical face, skin tone, hair and gold jewelry. Plain warm-gray background, even soft light, photorealistic, no text.
+```
+
+## Folha de expressões (anexar 01 e 02)
+
+```
+Create an expression reference sheet, horizontal 3:2, a 3x2 grid of head-and-shoulders photos of the exact same woman in the attached images: neutral, soft closed-mouth smile, big laugh, focused, thoughtful looking away, tired but calm. Identical face, skin tone, olive-green eyes, hair and gold jewelry in every photo. Plain warm-gray background, photorealistic, natural skin texture, no text.
+```
+
+## Texto fixo de toda cena (anexar 01 e 02)
+
+Só a última linha muda. As cenas estão na tabela da seção 3.
+
+```
+Create a vertical 9:16 photo of the exact same woman from the attached reference images. Keep her identity unchanged: same face shape, high cheekbones, nose, full lips, olive-green eyes, rich warm brown skin tone, long sleek black hair with wispy bangs, medium gold hoop earrings and thin gold necklace. Use the references only for her identity, not for clothing, pose or background. Light natural makeup. Photorealistic candid lifestyle photo, visible natural skin texture, mouth closed, not posing, not looking at the camera, no text or logos.
+Scene: [CENA]
+```
