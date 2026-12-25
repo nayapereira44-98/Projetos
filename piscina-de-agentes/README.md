@@ -68,4 +68,4 @@ Se o título do topo mudar, a imagem `compartilhar.jpg` (a que aparece no WhatsA
 
 ## Origem da venda
 
-As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`rascunhos/loja-dassah/`) vai com `sck=vitrine`.
+As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`loja-dassah/`) vai com `sck=vitrine`.
