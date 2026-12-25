@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Comprando na Planta · jornada (rascunho)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#14110d);--card:light-dark(#fffdf8,#1f1a14);--ink:light-dark(#2a2118,#f3ece0);--mute:light-dark(#7a6b5a,#b5a690);--line:light-dark(#e6dccb,#3a3026);--terra:#c0623b;--ok:light-dark(#3f7d58,#86c79f);--warn:light-dark(#a86a00,#f0c060);--no:light-dark(#b23b2a,#ff8a70)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:0;line-height:1.15}
+h2{font-size:19px;margin:28px 0 8px}
+.sub{color:var(--mute);margin:6px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);margin-bottom:10px}
+.obra{position:relative;margin-top:8px;padding-left:28px}
+.obra::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+.etapa{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+.etapa::before{content:attr(data-n);position:absolute;left:-28px;top:14px;width:25px;height:25px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.etapa.doc::before{content:'★';background:#2a2118}
+.etapa b{font-size:17px}
+.etapa .o{color:var(--terra);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.etapa p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.ev{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-top:6px;border:1.5px solid currentColor}
+.ev.ok{color:var(--ok)}.ev.mid{color:var(--warn)}.ev.no{color:var(--no)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:14px;overflow:hidden}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute)}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;display:flex;gap:10px}
+.chk li span:first-child{font-weight:800;min-width:70px}
+.feito{opacity:.55;text-decoration:line-through}
+.box{background:var(--card);border-left:4px solid var(--terra);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Rascunho · Sprint 1 · passo 1 de 4</span>
+<h1>Comprando na Planta</h1>
+<p class="sub">Para casais que querem ficar juntos, mas estão brigando. Ninguém compra ninguém: uma vida a dois, como um imóvel de alto valor, passa por etapas que quase ninguém vê.</p>
+
+<h2>A obra, etapa por etapa</h2>
+<p class="sub">Cada um responde sozinho. Depois, o casal vê o cruzamento.</p>
+<div class="obra">
+  <div class="etapa" data-n="1"><span class="o">Terreno</span><br><b>Quem é cada um</b><p>Personalidade (Big Five). Temperamento clássico só como apelido divertido.</p><span class="ev ok">base científica</span> <span class="ev mid">temperamento: só brincadeira</span></div>
+  <div class="etapa" data-n="2"><span class="o">Fundação</span><br><b>Como cada um se apega</b><p>Seguro, ansioso ou evitativo (estilo de vínculo, ECR-R).</p><span class="ev ok">base científica</span></div>
+  <div class="etapa" data-n="3"><span class="o">Estrutura</span><br><b>Como vocês brigam</b><p>Os 4 cavaleiros de Gottman (crítica, desprezo, defensiva, silêncio) e a capacidade de reparar depois.</p><span class="ev ok">base científica · coração do produto</span></div>
+  <div class="etapa" data-n="4"><span class="o">Planta baixa</span><br><b>O que cada um quer da vida</b><p>Filhos, dinheiro, onde morar, família, fé. Inclui o perfil com o dinheiro (Cerbasi).</p><span class="ev mid">conversa guiada</span></div>
+  <div class="etapa" data-n="5"><span class="o">Acabamento</span><br><b>Como cada um se sente amado</b><p>As 5 linguagens do amor.</p><span class="ev mid">pesquisa fraca, engaja muito</span></div>
+  <div class="etapa doc" data-n="★"><span class="o">Memorial descritivo</span><br><b>O dossiê do casal</b><p>Quem é cada um, como agem juntos, onde a obra trinca e o que construir nos próximos 15 dias. Entregue no fim de cada ciclo.</p></div>
+  <div class="etapa" data-n="↻"><span class="o">Vistoria · a cada 15 dias</span><br><b>Check rápido de 5 minutos</b><p>Os 4 cavaleiros diminuíram? O reparo melhorou? Gera o novo memorial.</p><span class="ev mid">15 dias = ritmo, não ciência</span></div>
+  <div class="etapa doc" data-n="★"><span class="o">Habite-se</span><br><b>A vida de vocês, pronta para morar</b><p>Fase 2: quando o casal completa os ciclos. Agora é viver, dia após dia.</p></div>
+</div>
+
+<h2>O que entra e o que fica para depois</h2>
+<table>
+<tr><th>Até segunda (MVP)</th><th>Fase 2</th><th>Fase 3</th></tr>
+<tr><td>5 etapas<br>Cruzamento do casal<br>Memorial descritivo<br>Aviso: não substitui terapia, e onde buscar ajuda</td><td>Moedas e tijolos por etapa<br>Jogo "quanto você me conhece"<br>Vistoria de 15 dias<br>Conta e login</td><td>Vídeo animado com o jeito do casal</td></tr>
+</table>
+<div class="box"><b>Atalho:</b> o teste <i>Nós Dois</i> já tem as etapas 1, 2, 3, 4 e 5. O MVP é ele com a cara da obra e o memorial novo.</div>
+
+<h2>Sprint 1 (até seg, 28/12)</h2>
+<ul class="chk">
+  <li><span>Qui-sex</span><span>Nome, jornada e lista de testes (esta página)</span></li>
+  <li><span>Sáb</span><span>Visual "obra" sobre o Nós Dois</span></li>
+  <li><span>Dom</span><span>Memorial descritivo (o dossiê)</span></li>
+  <li><span>Seg</span><span>Primeiro casal testa e a gente ajusta</span></li>
+</ul>
+</main>
+</body>
+</html>
