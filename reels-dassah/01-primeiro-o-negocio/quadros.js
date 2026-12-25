@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),only=process.argv[2]?.split(',').map(Number);const N=21*30;
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),only=process.argv[2]?.split(',').map(Number);const N=29*30;
 const w=async(k,n)=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/animacao.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
 if(only){for(const t of only){await p.evaluate(t=>render(t),t);await p.screenshot({path:`t${t}.jpg`,type:'jpeg',quality:85})}return}
 for(let i=k;i<N;i+=n){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:`f/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:94})}};

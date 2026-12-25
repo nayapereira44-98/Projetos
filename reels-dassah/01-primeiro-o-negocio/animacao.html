@@ -38,7 +38,7 @@ svg{position:absolute;overflow:visible}.ink{fill:none;stroke:#B3261E;stroke-widt
 <div class=a id=lg style="left:92px;top:300px;font:400 60px Fraunces">dassah.co</div></div>
 <script>
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),k=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-const T={s1:2.2,s2:2.75,B:5.0,c:6.6,ci:9.0,C:11.0,ar:12.6,po:13.2,end:16.6};window.T=T;
+const T={s1:1.75,s2:2.15,dep:2.7,B:4.05,c:[7.8,8.98,10.2],ci:12.0,C:14.2,ar:18.5,po:19.1,end:21.25};window.T=T;
 const st=(e,v)=>Object.assign($(e).style,v);
 for(const p of['s1','s2','ci','ar','ah']){const L=$(p).getTotalLength();$(p).style.strokeDasharray=L+' '+(L+60);$(p)._L=L}
 const ink=(p,x)=>{$(p).style.strokeDashoffset=$(p)._L*(1-x);$(p).style.opacity=x>0?1:0};
@@ -48,9 +48,9 @@ window.render=t=>{
  st('light',{transform:`translateX(${-60+t*9}px)`});
  const a=eo(k(t,-.25,.7));st('A',{transform:`translateY(${(1-a)*120}px) rotate(${-2.2+(1-a)*3}deg)`});
  ink('s1',io(k(t,T.s1,.42)));ink('s2',io(k(t,T.s2,.5)));
- const d=eo(k(t,3.35,.5));st('dep',{opacity:d,transform:`translateX(${(1-d)*-40}px)`});
+ const d=eo(k(t,T.dep,.5));st('dep',{opacity:d,transform:`translateX(${(1-d)*-40}px)`});
  const b=eo(k(t,T.B,.75));st('B',{opacity:b>0?1:0,transform:`translateY(${(1-b)*1500}px) rotate(${1.4+(1-b)*7}deg)`});
- drop('c0',t,T.c,-1.6);drop('c1',t,T.c+.5,1.1);drop('c2',t,T.c+1,-.8);
+ drop('c0',t,T.c[0],-1.6);drop('c1',t,T.c[1],1.1);drop('c2',t,T.c[2],-.8);
  ink('ci',io(k(t,T.ci,.9)));
  const c=eo(k(t,T.C,.75));st('C',{opacity:c>0?1:0,transform:`translateX(${(1-c)*1200}px) rotate(${-1.2+(1-c)*8}deg)`});
  ink('ar',io(k(t,T.ar,.5)));ink('ah',io(k(t,T.ar+.48,.25)));drop('po',t,T.po,2);const pl=eo(k(t,T.po+.5,.4));st('pl',{opacity:pl});
@@ -59,6 +59,6 @@ window.render=t=>{
  const m=$('cam').getBoundingClientRect();
  if(pt){const M=new DOMMatrix(getComputedStyle($('cam')).transform),cx=540,cy=960,v=M.inverse().transformPoint(new DOMPoint(pt[0]-cx,pt[1]-cy));st('pen',{opacity:1,transform:`translate(${v.x+cx-30+pt[2]*700}px,${v.y+cy+pt[2]*900}px) rotate(-34deg)`})}else st('pen',{opacity:0});
  const e=io(k(t,T.end,.55));st('end',{clipPath:`inset(${(1-e)*100}% 0 0 0)`});
- ['e1','e2','e3','e4'].forEach((i,n)=>{const x=eo(k(t,T.end+.4+[0,.12,.75,.87][n],.6));st(i,{transform:`translateY(${(1-x)*110}%)`})});
- st('q',{opacity:eo(k(t,T.end+2,.5))});st('lg',{opacity:eo(k(t,T.end+.5,.6))});
+ ['e1','e2','e3','e4'].forEach((i,n)=>{const x=eo(k(t,T.end+.25+[0,.12,1,1.12][n],.6));st(i,{transform:`translateY(${(1-x)*110}%)`})});
+ st('q',{opacity:eo(k(t,T.end+2.3,.5))});st('lg',{opacity:eo(k(t,T.end+.5,.6))});
 };render(0)</script>
