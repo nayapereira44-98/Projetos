@@ -1,8 +1,12 @@
 # Loja dassah.co: vitrine de produtos
 
-Página para o link da bio. Reúne os produtos digitais da dassah.co: **Perfil Organizado** e **Piscina de Agentes**. Em validação.
+Página para o link da bio. Reúne os produtos digitais da dassah.co: **Perfil Organizado** e **Piscina de Agentes**.
 
-Endereço, depois de publicada: https://nayapereira44-98.github.io/Projetos/rascunhos/loja-dassah/
+Endereço: https://nayapereira44-98.github.io/Projetos/loja-dassah/
+
+O endereço antigo (`rascunhos/loja-dassah/`) leva para cá.
+
+Link para a bio do Instagram: https://nayapereira44-98.github.io/Projetos/loja-dassah/?utm_source=ig&utm_medium=social&utm_content=link_in_bio
 
 ## O que tem
 
@@ -20,7 +24,6 @@ Tudo está em `index.html`:
 - **Fim do lançamento do Perfil Organizado:** em 11/01/2027, troque R$ 97 por R$ 197 e apague a frase do lançamento.
 - **Produto novo:** copie um `<article class="cartao">`, troque os textos e as imagens (4:3, 960 x 720) e apague o "Em breve".
 - **Frases:** procure por `SITUAÇÕES`.
-- **Publicar de vez:** apague a linha `robots` e troque os endereços no começo do arquivo.
 
 ## Serviços e créditos
 
