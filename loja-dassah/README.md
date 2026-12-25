@@ -2,11 +2,13 @@
 
 Página para o link da bio. Reúne os produtos digitais da dassah.co: **Perfil Organizado** e **Piscina de Agentes**.
 
-Endereço: https://nayapereira44-98.github.io/Projetos/loja-dassah/
+Endereço: https://vitrine.dassah.co/
 
-O endereço antigo (`rascunhos/loja-dassah/`) leva para cá.
+Publicação: Cloudflare Pages, projeto `loja-dassah`. Toda mudança nesta pasta que chega à `main` vai ao ar sozinha. O domínio aponta para `loja-dassah.pages.dev` (CNAME no DNS do dassah.co).
 
-Link para a bio do Instagram: https://nayapereira44-98.github.io/Projetos/loja-dassah/?utm_source=ig&utm_medium=social&utm_content=link_in_bio
+Os endereços antigos (GitHub Pages, `loja-dassah/` e `rascunhos/loja-dassah/`) levam para cá.
+
+Link para a bio do Instagram: https://vitrine.dassah.co/?utm_source=ig&utm_medium=social&utm_content=link_in_bio
 
 ## O que tem
 
@@ -27,6 +29,6 @@ Tudo está em `index.html`:
 
 ## Serviços e créditos
 
-- Sem servidor, sem cadastro, sem coleta de dados. Hospedagem no GitHub Pages, fontes Fraunces e Inter (Google Fonts, licença OFL).
+- Sem servidor, sem cadastro, sem coleta de dados. Hospedagem no Cloudflare Pages, fontes Fraunces e Inter (Google Fonts, licença OFL).
 - Capas e vídeos vêm das páginas dos dois produtos (origem das fotos da Piscina: `piscina-de-agentes/README.md`). O vídeo da Piscina é uma gravação da demonstração da página dela.
 - Identidade: Guia de Marca Dassah v4.
