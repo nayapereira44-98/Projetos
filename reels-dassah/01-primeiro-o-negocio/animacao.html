@@ -1,0 +1,64 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@500;600&family=Fraunces:opsz,wght@144,400&display=block">
+<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#45171B;font-family:"Instrument Serif"}
+#cam,#ui{position:absolute;inset:0}.a{position:absolute}
+#desk{position:absolute;inset:-200px;background:radial-gradient(90% 60% at 25% 20%,#6a2a2f,#45171B 60%,#2A0B0F)}
+.sh{position:absolute;background:#EFE7D8;color:#2A0B0F;box-shadow:0 3px 5px #0004,0 34px 60px #0007}
+.gr::after,#desk::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .15 0 0 0 1.1 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.big{font-size:196px;line-height:.94;letter-spacing:-.015em}.red{color:#B3261E}
+.lab{font:600 38px "Hanken Grotesk";color:#5E3A35}
+.card{position:absolute;left:150px;width:700px;height:170px;background:#fbf7ee;box-shadow:0 2px 4px #0003,0 16px 28px #0004;font-size:78px;display:flex;align-items:center;padding:0 44px;color:#2A0B0F}
+svg{position:absolute;overflow:visible}.ink{fill:none;stroke:#B3261E;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+#light{position:absolute;inset:-300px;background:repeating-linear-gradient(112deg,#fff0 0 330px,#ffe9c81f 380px 690px,#fff0 740px 900px);mix-blend-mode:screen}
+#end{position:absolute;inset:0;background:#2A0B0F;color:#EFE7D8}
+.ln{overflow:hidden;padding-bottom:.12em}.ln>span{display:block}
+</style><body>
+<div id=cam><div id=desk></div>
+<svg id=cup style="left:800px;top:40px" width=380 height=380 viewBox="0 0 380 380"><ellipse cx=205 cy=222 rx=170 ry=165 fill="#1a0507" opacity=.45 /><circle cx=190 cy=190 r=170 fill="#D8D1C2"/><circle cx=190 cy=190 r=128 fill="#cbc2b0"/><rect x=20 y=300 width=90 height=44 rx=22 transform="rotate(-42 65 322)" fill="#EFE7D8"/><circle cx=190 cy=190 r=108 fill="#EFE7D8"/><circle cx=190 cy=190 r=92 fill="#2c1209"/><path d="M125 160a75 75 0 0 1 70-42" stroke="#8a5636" stroke-width=8 fill=none stroke-linecap=round /></svg>
+<div class="sh gr" id=A style="left:90px;top:400px;width:900px;height:940px">
+<div class=a style="left:70px;top:90px"><div class=big>O que eu<br>posto<br>amanhã?</div></div>
+<div class="a red" id=dep style="left:76px;top:720px;font-size:104px;font-style:italic">Essa vem depois.</div>
+<svg width=900 height=940 style="left:0;top:0"><path class=ink id=s1 d="M58 372C180 350 330 384 488 352"/><path class=ink id=s2 d="M60 560C250 530 470 578 742 536"/></svg></div>
+<div class="sh gr" id=B style="left:60px;top:290px;width:960px;height:1220px;background:#E6DDCB">
+<div class=a style="left:70px;top:70px;font-size:144px;line-height:.95;letter-spacing:-.01em">O que o seu<br>negócio precisa<br>em janeiro?</div>
+<div class="card gr" id=c0 style="top:560px;left:90px;width:760px">Mais encomendas</div><div class="card gr" id=c1 style="top:765px;left:110px;width:760px">Mais orçamentos</div><div class="card gr" id=c2 style="top:970px;left:86px;width:760px">Terça-feira cheia</div>
+<svg width=960 height=1220 style="left:0;top:0"><path class=ink id=ci d="M690 562C420 520 70 545 78 650C88 760 520 762 720 728C860 700 850 580 590 548"/></svg></div>
+<div class="sh gr" id=C style="left:80px;top:270px;width:920px;height:1230px">
+<div class="a lab" style="left:70px;top:62px">Objetivo</div>
+<div class=a style="left:70px;top:112px;font-size:122px;line-height:.96">De 20 para <span class=red>30</span><br>encomendas por<br>mês até abril</div>
+<svg width=920 height=1230 style="left:0;top:0"><path class=ink id=ar d="M150 500C120 610 160 720 290 760"/><path class=ink id=ah d="M232 706L294 762L216 792"/></svg>
+<div id=po class=a style="left:330px;top:520px;width:500px;height:590px;background:#45171B;color:#EFE7D8;box-shadow:0 20px 36px #0005">
+<svg width=500 height=300 viewBox="0 0 500 300"><ellipse cx=250 cy=262 rx=150 ry=16 fill="#2A0B0F"/><rect x=130 y=130 width=240 height=120 rx=10 fill="#D8D1C2"/><path d="M130 140q0-36 36-36h168q36 0 36 36v22q-20 34-40 0-20 40-40 0-20 26-40 0-20 44-40 0-20 26-40 0-20 34-40 0z" fill="#B3261E"/><circle cx=250 cy=84 r=20 fill="#EFE7D8"/><path d="M250 66q6-26 28-30" stroke="#D8D1C2" stroke-width=6 fill=none /></svg>
+<div class=a style="left:40px;top:316px;font-size:76px;line-height:.98">Como<br>encomendar<br>em 3 passos</div></div>
+<div class="a lab" id=pl style="left:70px;top:830px">Agora sim,<br>o post</div>
+<div class="a lab" style="left:70px;top:1150px;font-size:30px;font-weight:500">Exemplo fictício</div></div>
+<div id=light></div>
+<svg id=pen width=60 height=760 viewBox="0 0 60 760" style="left:0;top:0;transform-origin:30px 0"><path d="M24 60L30 0L36 60z" fill="#B3261E"/><path d="M14 130L24 58H36L46 130z" fill="#D8D1C2"/><rect x=10 y=128 width=40 height=560 fill="#2A0B0F"/><rect x=16 y=128 width=7 height=560 fill="#7d474b"/><rect x=10 y=210 width=40 height=12 fill="#D8D1C2"/><rect x=10 y=684 width=40 height=60 rx=12 fill="#B3261E"/></svg></div>
+<div id=end><div class=a style="left:90px;top:460px;font-size:186px;line-height:.93;letter-spacing:-.015em"><div class=ln><span id=e1>Primeiro</span></div><div class=ln><span id=e2>o negócio.</span></div><div class=ln style="color:#CDB9A8"><span id=e3>Depois</span></div><div class=ln style="color:#CDB9A8"><span id=e4>o post.</span></div></div>
+<div class=a id=q style="left:94px;top:1300px;font:500 46px/1.35 'Hanken Grotesk'">Qual é o seu objetivo para janeiro?<br><b style="font-weight:600">Conta nos comentários.</b></div>
+<div class=a id=lg style="left:92px;top:300px;font:400 60px Fraunces">dassah.co</div></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),k=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const T={s1:2.2,s2:2.75,B:5.0,c:6.6,ci:9.0,C:11.0,ar:12.6,po:13.2,end:16.6};window.T=T;
+const st=(e,v)=>Object.assign($(e).style,v);
+for(const p of['s1','s2','ci','ar','ah']){const L=$(p).getTotalLength();$(p).style.strokeDasharray=L+' '+(L+60);$(p)._L=L}
+const ink=(p,x)=>{$(p).style.strokeDashoffset=$(p)._L*(1-x);$(p).style.opacity=x>0?1:0};
+const drop=(e,t,a,r)=>{const x=eo(k(t,a,.45));st(e,{opacity:x>0?1:0,transform:`translateY(${(1-x)*-60}px) rotate(${r+(1-x)*5}deg) scale(${1.28-.28*x})`})};
+window.render=t=>{
+ st('cam',{transform:`scale(${1.0+.035*Math.sin(t*.33)+ .02}) rotate(${.35*Math.sin(t*.4)}deg)`});
+ st('light',{transform:`translateX(${-60+t*9}px)`});
+ const a=eo(k(t,-.25,.7));st('A',{transform:`translateY(${(1-a)*120}px) rotate(${-2.2+(1-a)*3}deg)`});
+ ink('s1',io(k(t,T.s1,.42)));ink('s2',io(k(t,T.s2,.5)));
+ const d=eo(k(t,3.35,.5));st('dep',{opacity:d,transform:`translateX(${(1-d)*-40}px)`});
+ const b=eo(k(t,T.B,.75));st('B',{opacity:b>0?1:0,transform:`translateY(${(1-b)*1500}px) rotate(${1.4+(1-b)*7}deg)`});
+ drop('c0',t,T.c,-1.6);drop('c1',t,T.c+.5,1.1);drop('c2',t,T.c+1,-.8);
+ ink('ci',io(k(t,T.ci,.9)));
+ const c=eo(k(t,T.C,.75));st('C',{opacity:c>0?1:0,transform:`translateX(${(1-c)*1200}px) rotate(${-1.2+(1-c)*8}deg)`});
+ ink('ar',io(k(t,T.ar,.5)));ink('ah',io(k(t,T.ar+.48,.25)));drop('po',t,T.po,2);const pl=eo(k(t,T.po+.5,.4));st('pl',{opacity:pl});
+ // caneta
+ let vis=0,pt;for(const [p,s,q] of[['s1',T.s1,.42],['s2',T.s2,.5],['ci',T.ci,.9],['ar',T.ar,.5]]){if(t>s-.4&&t<s+q+.45){const e=$(p),x=io(k(t,s,q)),P=e.getPointAtLength(e._L*x).matrixTransform(e.getScreenCTM());const inn=eo(k(t,s-.4,.38)),out=io(k(t,s+q,.45));const off=(1-inn)+out;if(!pt||off<pt[2])pt=[P.x,P.y,off]}}
+ const m=$('cam').getBoundingClientRect();
+ if(pt){const M=new DOMMatrix(getComputedStyle($('cam')).transform),cx=540,cy=960,v=M.inverse().transformPoint(new DOMPoint(pt[0]-cx,pt[1]-cy));st('pen',{opacity:1,transform:`translate(${v.x+cx-30+pt[2]*700}px,${v.y+cy+pt[2]*900}px) rotate(-34deg)`})}else st('pen',{opacity:0});
+ const e=io(k(t,T.end,.55));st('end',{clipPath:`inset(${(1-e)*100}% 0 0 0)`});
+ ['e1','e2','e3','e4'].forEach((i,n)=>{const x=eo(k(t,T.end+.4+[0,.12,.75,.87][n],.6));st(i,{transform:`translateY(${(1-x)*110}%)`})});
+ st('q',{opacity:eo(k(t,T.end+2,.5))});st('lg',{opacity:eo(k(t,T.end+.5,.6))});
+};render(0)</script>
