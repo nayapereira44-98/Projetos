@@ -34,7 +34,7 @@ Botão: Quero o link
 
 ## Segunda mensagem, depois do toque no botão
 
-Aqui está: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
+Aqui está: https://piscinadeagentes.dassah.co/
 
 Comece pelo Professor Particular, que é grátis: copie o texto, cole na sua IA e responda às perguntas.
 

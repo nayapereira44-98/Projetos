@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja dassah.co</title>
+<meta name="claude:search" content="Vitrine de produtos digitais da dassah.co, para o link da bio. Mostra o Perfil Organizado e a Piscina de Agentes em cartões com capa e vídeo, com preço e botões para a página de venda de cada um. Abaixo, uma faixa de situações leva ao produto certo. Visual em bordô e seda, com o monograma em relevo.">
+<meta name="description" content="Perfil Organizado e Piscina de Agentes: dois produtos digitais da dassah.co, prontos para usar no Notion. Pagamento único.">
+<link rel="canonical" href="https://nayapereira44-98.github.io/Projetos/loja-dassah/">
+<meta property="og:url" content="https://nayapereira44-98.github.io/Projetos/loja-dassah/">
+<meta property="og:image" content="https://nayapereira44-98.github.io/Projetos/loja-dassah/midia/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dassah.co, loja de produtos digitais, com o monograma da marca em relevo sobre bordô.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="dassah.co">
+<meta property="og:title" content="Loja dassah.co">
+<meta property="og:description" content="Perfil Organizado e Piscina de Agentes: produtos digitais prontos para usar no Notion.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#45171B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Crect width='1000' height='1000' fill='%2345171B'/%3E%3Cg fill='%23D8D1C2' transform='translate(0 100)'%3E%3Cpath d='M210,18 L335,18 L335,748 C335,758 348,762 410,762 L410,770 L215,770 L215,762 C238,762 245,756 245,745 L245,40 C245,30 236,27 210,27 Z'/%3E%3Cpath d='M335,445 C380,365 445,322 525,322 C640,322 725,375 725,470 L725,735 C725,756 745,764 812,760 L812,768 C760,778 690,780 657,762 C645,754 640,742 640,725 L640,470 C640,395 592,348 522,348 C452,348 386,392 335,472 Z'/%3E%3Cpath d='M640,490 C540,500 405,555 405,650 C405,722 455,762 532,762 C582,762 620,742 640,716 L640,700 C620,726 592,738 562,738 C516,738 490,700 490,645 C490,575 560,522 640,505 Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..500,1&family=Inter:wght@400..600&display=swap">
+<style>
+/* ---------- Marca (Guia de Marca Dassah v4) ---------- */
+:root{
+  --bordo:#45171B; --chocolate:#2A0B0F; --escova:#D8D1C2; --seda:#EFE7D8; --rosado:#BC8F88;
+  --fundo:var(--seda); --faixa:var(--escova); --cartao:#FBF7EF; --tinta:var(--chocolate); --apoio:#664446;
+  --linha:rgb(42 11 15/.16); --botao:var(--bordo); --botao-txt:var(--seda); --botao-hover:var(--chocolate);
+  --titulo:"Fraunces",Georgia,"Times New Roman",serif;
+  --texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lado:clamp(16px,5vw,64px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --fundo:#1C0709; --faixa:var(--chocolate); --cartao:#3A1418; --tinta:var(--seda); --apoio:#d2bfb0;
+  --linha:rgb(239 231 216/.2); --botao:var(--seda); --botao-txt:var(--chocolate); --botao-hover:#fff; color-scheme:dark}}
+:root[data-theme=dark]{
+  --fundo:#1C0709; --faixa:var(--chocolate); --cartao:#3A1418; --tinta:var(--seda); --apoio:#d2bfb0;
+  --linha:rgb(239 231 216/.2); --botao:var(--seda); --botao-txt:var(--chocolate); --botao-hover:#fff; color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1rem/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+img,video{display:block;width:100%;height:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:3px}
+.pular{position:absolute;left:16px;top:-80px;z-index:9;background:var(--seda);color:var(--chocolate);padding:12px 16px}
+.pular:focus{top:12px}
+
+/* ---------- Banner ---------- */
+.banner{position:relative;height:clamp(200px,26.6vw,420px);background:var(--bordo);color:var(--escova);overflow:hidden}
+.banner img{position:absolute;inset:0;object-fit:cover;object-position:88% 50%}
+.banner div{position:relative;height:100%;max-width:1240px;margin:auto;padding-inline:var(--lado);display:flex;flex-direction:column;justify-content:center;gap:.5em}
+.logo{font-family:var(--titulo);letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.banner .logo{font-size:clamp(2.5rem,8.4vw,7.25rem)}
+.banner p+p{color:#c9b9ab;font-size:clamp(.875rem,1.6vw,1.25rem)}
+@media (max-width:699px){.banner{height:54vw;min-height:190px;max-height:320px}.banner img{object-position:100% 50%}}
+
+/* ---------- Produtos ---------- */
+.produtos{max-width:1240px;margin:auto;padding:clamp(36px,4.6vw,60px) var(--lado) clamp(48px,6vw,80px)}
+.abre{text-align:center;max-width:620px;margin:0 auto clamp(28px,3.4vw,44px)}
+h1{font-size:clamp(2rem,4.2vw,3.25rem)}
+.abre p{margin-top:14px;color:var(--apoio);font-size:1.0625rem}
+.grade{display:grid;gap:24px}
+@media (min-width:660px){.grade{grid-template-columns:1fr 1fr}}
+.cartao{display:flex;flex-direction:column;background:var(--cartao);border-radius:10px;overflow:hidden;box-shadow:0 22px 44px -30px rgb(42 11 15/.6)}
+
+.album{position:relative;aspect-ratio:4/3;background:var(--capa)}
+.trilho{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.trilho::-webkit-scrollbar{display:none}
+.trilho>li{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.trilho img,.trilho video{object-fit:cover}
+.trilho .inteiro{background:var(--rosado);padding:4% 0}
+.trilho .inteiro video{object-fit:contain}
+.album button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--seda);color:var(--bordo);cursor:pointer;box-shadow:0 4px 14px rgb(28 7 9/.4)}
+.album button:focus-visible{outline-color:var(--bordo);box-shadow:0 0 0 7px var(--seda)}
+.album button[hidden]{display:none}
+.album svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ant{left:12px;bottom:12px}
+.prox{right:12px;bottom:12px}
+.pausa{right:12px;top:12px}
+.pausa svg{fill:currentColor}
+.pontos{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:7px;padding:6px 9px;border-radius:99px;background:rgb(28 7 9/.55);pointer-events:none}
+.pontos i{width:7px;height:7px;border-radius:50%;background:rgb(239 231 216/.45)}
+.pontos .aqui{background:var(--seda)}
+
+.info{flex:1;display:flex;flex-direction:column;padding:clamp(20px,2.4vw,30px)}
+.info h2{font-size:clamp(1.625rem,2.7vw,2.125rem)}
+.info h2 a{text-decoration:none}
+.info h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.info .faz{margin:10px 0 20px}
+.preco{margin-top:auto;padding-top:16px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.preco strong{font:400 2.25rem/1.1 var(--titulo);letter-spacing:-.02em;white-space:nowrap}
+.preco span{color:var(--apoio);font-size:.9375rem}
+.acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:18px}
+.botao{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:4px;border:1px solid var(--botao);background:var(--botao);color:var(--botao-txt);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;transition:background-color .15s,color .15s}
+.botao:hover{background:var(--botao-hover)}
+.vazado{background:none;color:inherit;border-color:currentColor;font-weight:500}
+.vazado:hover{background:var(--botao);color:var(--botao-txt)}
+.breve{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:24px;padding:24px;border:1px dashed var(--linha);border-radius:10px;color:var(--apoio);text-align:center}
+.breve strong{font:400 1.375rem/1.2 var(--titulo);color:var(--tinta)}
+
+/* ---------- Situações ---------- */
+.situacoes{background:var(--faixa);padding-block:clamp(44px,5vw,68px)}
+.situacoes h2{font-size:clamp(1.75rem,3.2vw,2.5rem);text-align:center;padding-inline:var(--lado)}
+.situacoes>p{margin:10px auto 0;text-align:center;color:var(--apoio);padding-inline:var(--lado)}
+.fila{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:28px;padding:6px max(var(--lado),calc((100vw - 1240px)/2 + var(--lado))) 16px;scroll-padding-inline:max(var(--lado),calc((100vw - 1240px)/2 + var(--lado)));scrollbar-width:thin;scrollbar-color:var(--rosado) transparent}
+.fila li{flex:0 0 clamp(236px,70vw,270px);scroll-snap-align:start}
+.fila a{height:100%;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:20px;border-radius:10px;background:var(--cartao);text-decoration:none;transition:background-color .2s,color .2s}
+.fila a:hover{background:var(--bordo);color:var(--seda)}
+.fila q{quotes:none;font:400 1.375rem/1.25 var(--titulo);letter-spacing:-.012em}
+.fila span{display:grid;grid-template-columns:44px 1fr;gap:0 12px;align-items:center;font-size:.875rem;line-height:1.35}
+.fila img{width:44px;height:44px;border-radius:6px;object-fit:cover;object-position:0 0}
+.fila b{display:block;font-weight:600}
+
+footer{background:var(--bordo);color:var(--escova);padding:clamp(36px,4vw,52px) var(--lado);text-align:center;font-size:.875rem}
+footer .logo{font-size:2rem;margin-bottom:12px}
+footer p{max-width:760px;margin-inline:auto}
+footer a{display:inline-block;padding:12px 4px;font-size:1rem}
+footer .legal{margin-top:10px;color:#c9b9ab;font-size:.8125rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#produtos">Ir para os produtos</a>
+
+<header class="banner">
+  <picture><source media="(max-width:699px)" srcset="midia/banner-celular.webp" width="900" height="500"><img src="midia/banner.webp" width="2400" height="640" alt="" fetchpriority="high"></picture>
+  <div>
+    <p class="logo">dassah.co</p>
+    <p>loja de produtos digitais</p>
+  </div>
+</header>
+
+<main>
+<section class="produtos" id="produtos">
+  <div class="abre">
+    <h1>O que você quer resolver primeiro?</h1>
+    <p>Dois produtos prontos para usar no Notion, até na conta gratuita. Você paga uma vez e recebe o acesso por e-mail.</p>
+  </div>
+
+  <div class="grade">
+
+    <!-- PRODUTO: Perfil Organizado -->
+    <article class="cartao" id="perfil-organizado">
+      <div class="album" style="--capa:#1C0709" role="group" aria-label="Imagens e vídeos do Perfil Organizado">
+        <ul class="trilho" tabindex="0" aria-label="Passe para o lado para ver por dentro">
+          <li><img src="midia/perfil-capa.webp" width="960" height="720" alt="Capa do Perfil Organizado, planejador de redes sociais no Notion, com pastas de papel e telas do planejador"></li>
+          <li><video muted playsinline loop preload="none" width="960" height="720" poster="midia/perfil-computador.webp" src="midia/perfil-computador.mp4" aria-label="Vídeo do planejador no computador: objetivos, editorias e calendário"></video></li>
+          <li class="inteiro"><video muted playsinline loop preload="none" width="332" height="720" poster="midia/perfil-celular.webp" src="midia/perfil-celular.mp4" aria-label="Vídeo do planejador no celular"></video></li>
+        </ul>
+      </div>
+      <div class="info">
+        <h2><a href="https://perfil.dassah.co/">Perfil Organizado</a></h2>
+        <p class="faz">Planejador que liga cada post do Instagram a um objetivo do seu negócio, em 8 etapas.</p>
+        <!-- PREÇO: mude aqui, na página do produto e na Cakto. Em 11/01/2027 o lançamento acaba. -->
+        <p class="preco"><strong>R$&nbsp;97</strong> <span>Lançamento até 10 de janeiro. Depois, R$&nbsp;197.</span></p>
+        <div class="acoes">
+          <a class="botao" href="https://perfil.dassah.co/">Conhecer o planejador</a>
+          <a class="botao vazado" href="https://perfil.dassah.co/#por-dentro">Ver por dentro</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUTO: Piscina de Agentes -->
+    <article class="cartao" id="piscina-de-agentes">
+      <div class="album" style="--capa:#0b4a66" role="group" aria-label="Imagens e vídeos da Piscina de Agentes">
+        <ul class="trilho" tabindex="0" aria-label="Passe para o lado para ver por dentro">
+          <li><img src="midia/piscina-capa.webp" width="960" height="720" alt="Capa da Piscina de Agentes: pessoa caindo na água, com a frase Pode pular"></li>
+          <li><video muted playsinline loop preload="none" width="960" height="720" poster="midia/piscina-demo.webp" src="midia/piscina-demo.mp4" aria-label="Demonstração da biblioteca: escolher um agente, copiar a instrução e marcar como favorito"></video></li>
+        </ul>
+      </div>
+      <div class="info">
+        <h2><a href="https://piscinadeagentes.dassah.co/">Piscina de Agentes</a></h2>
+        <p class="faz">30 agentes de IA prontos para copiar e colar no ChatGPT, no Claude ou no Gemini.</p>
+        <!-- PREÇO: mude aqui, na página do produto e na Cakto. -->
+        <p class="preco"><strong>R$&nbsp;79</strong> <span>Lançamento por tempo limitado. Depois, R$&nbsp;97.</span></p>
+        <div class="acoes">
+          <a class="botao" href="https://piscinadeagentes.dassah.co/">Conhecer os 30 agentes</a>
+          <a class="botao vazado" href="https://piscinadeagentes.dassah.co/#teste">Testar um grátis</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- PRÓXIMO PRODUTO: quando existir, copie um <article class="cartao"> para dentro da grade e apague esta linha. -->
+  <p class="breve"><strong>Em breve</strong> <span>Tem produto novo a caminho.</span></p>
+
+</section>
+
+<section class="situacoes" aria-labelledby="t-situacoes">
+  <h2 id="t-situacoes">Alguma dessas é a sua?</h2>
+  <p>Toque na frase para ver o que ajuda.</p>
+  <ul class="fila" id="fila"></ul>
+</section>
+</main>
+
+<footer>
+  <p class="logo">dassah.co</p>
+  <p><a href="mailto:victoria.lima@dassah.co">victoria.lima@dassah.co</a></p>
+  <p class="legal">69.023.065 Victoria Lima Campos · CNPJ 69.023.065/0001-59 · Estrada Velha da Penha, 70, Tatuapé, São Paulo, SP, CEP 03090-020</p>
+  <p class="legal">Notion, Instagram, ChatGPT, Claude e Gemini são marcas de seus donos, sem ligação com estes produtos.</p>
+</footer>
+
+<script>
+{
+// SITUAÇÕES: [frase, produto, o que ajuda, parte da página que abre]
+const SITUACOES = [
+  ["Abro o Instagram e não sei o que postar.", "perfil", "20 perguntas para achar assunto", ""],
+  ["Não sei quanto cobrar.", "piscina", "Agente Precificador", "#areas"],
+  ["Posto sempre e não sei se traz cliente.", "perfil", "Resultados do mês", ""],
+  ["Travo na hora de responder o cliente.", "piscina", "Agente Atendente de WhatsApp", "#areas"],
+  ["Tenho entrevista e quero treinar.", "piscina", "Agente Treino de Entrevista", "#areas"],
+  ["A matéria não entrou na cabeça.", "piscina", "Agente Professor Particular, grátis", "#teste"],
+  ["O edital saiu e não sei por onde começar.", "piscina", "Agente Leitor de Edital", "#areas"],
+];
+const PRODUTOS = {
+  perfil: ["Perfil Organizado", "https://perfil.dassah.co/", "midia/perfil-capa.webp"],
+  piscina: ["Piscina de Agentes", "https://piscinadeagentes.dassah.co/", "midia/piscina-capa.webp"],
+};
+document.getElementById("fila").innerHTML = SITUACOES.map(([frase, p, ajuda, parte]) => {
+  const [nome, link, capa] = PRODUTOS[p];
+  return `<li><a href="${link}${parte}"><q>${frase}</q><span><img src="${capa}" width="44" height="44" alt="" loading="lazy"><span style="display:block"><b>${nome}</b>${ajuda}</span></span></a></li>`;
+}).join("");
+
+// De onde a pessoa veio (utm_... do link da bio) segue junto para a página de venda e, dela, para a Cakto.
+const origem = [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"));
+origem.push(["sck", "vitrine"]); // na Cakto, a venda aparece como vinda da vitrine
+document.querySelectorAll("main a[href^='https://']").forEach((a) => {
+  const url = new URL(a.href);
+  origem.forEach(([k, v]) => url.searchParams.set(k, v));
+  a.href = url;
+});
+
+// Álbum de cada cartão: passa com o dedo, com as setas ou com o teclado. O vídeo toca quando aparece.
+const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TOCAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+const PAUSAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>';
+const seta = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+document.querySelectorAll(".album").forEach((album) => {
+  const trilho = album.querySelector(".trilho");
+  const telas = [...trilho.children];
+  album.insertAdjacentHTML("beforeend",
+    `<button type="button" class="ant" aria-label="Voltar" hidden>${seta("M15 5l-7 7 7 7")}</button>
+     <button type="button" class="prox" aria-label="Ver a próxima">${seta("M9 5l7 7-7 7")}</button>
+     <button type="button" class="pausa" hidden></button>
+     <div class="pontos" aria-hidden="true">${telas.map(() => "<i></i>").join("")}</div>`);
+  const [ant, prox, pausa] = album.querySelectorAll("button");
+  const pontos = [...album.querySelectorAll("i")];
+  let atual = 0;
+  let naTela = false;
+  let parado = menosMovimento; // quem pede menos movimento aperta para tocar
+  const video = () => telas[atual].querySelector("video");
+  const botao = () => {
+    const v = video();
+    pausa.hidden = !v;
+    if (!v) return;
+    pausa.innerHTML = v.paused ? TOCAR : PAUSAR;
+    pausa.setAttribute("aria-label", v.paused ? "Tocar vídeo" : "Pausar vídeo");
+  };
+  const ajustar = () => {
+    telas.forEach((t, i) => { const v = t.querySelector("video"); if (v && i !== atual) v.pause(); });
+    const v = video();
+    if (v) { if (naTela && !parado) v.play().catch(botao); else v.pause(); }
+    pontos.forEach((p, i) => p.classList.toggle("aqui", i === atual));
+    ant.hidden = atual === 0;
+    prox.hidden = atual === telas.length - 1;
+    botao();
+  };
+  const ir = (i) => trilho.scrollTo({ left: i * trilho.clientWidth, behavior: menosMovimento ? "auto" : "smooth" });
+  // ao chegar na ponta a seta usada some; o foco passa para a outra
+  const andar = (passo) => { const i = Math.min(telas.length - 1, Math.max(0, atual + passo)); ir(i); atual = i; ajustar(); if (ant.hidden && passo < 0) prox.focus(); if (prox.hidden && passo > 0) ant.focus(); };
+  ant.addEventListener("click", () => andar(-1));
+  prox.addEventListener("click", () => andar(1));
+  trilho.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    ir(Math.min(telas.length - 1, Math.max(0, atual + (e.key === "ArrowRight" ? 1 : -1))));
+  });
+  pausa.addEventListener("click", () => { parado = !video().paused; ajustar(); });
+  album.querySelectorAll("video").forEach((v) => ["play", "pause"].forEach((ev) => v.addEventListener(ev, botao)));
+  let espera;
+  trilho.addEventListener("scroll", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
+      if (i !== atual) { atual = i; ajustar(); }
+    }, 90);
+  }, { passive: true });
+  new IntersectionObserver(([e]) => { naTela = e.isIntersecting; ajustar(); }, { threshold: 0.4 }).observe(album);
+  // girou o aparelho ou mudou a janela: continua na mesma tela
+  new ResizeObserver(() => trilho.scrollTo({ left: atual * trilho.clientWidth, behavior: "instant" })).observe(trilho);
+  ajustar();
+});
+}
+</script>
+</body>
+</html>

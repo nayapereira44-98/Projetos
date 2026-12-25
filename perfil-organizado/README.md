@@ -2,7 +2,8 @@
 
 Landing page do Perfil Organizado, planejador de redes sociais no Notion da dassah.co (R$ 97 no lançamento, pagamento único).
 
-- **Endereço:** https://nayapereira44-98.github.io/Projetos/perfil-organizado/
+- **Endereço:** https://perfil.dassah.co/
+- **Publicação:** Cloudflare Pages, projeto `perfil-organizado`. Toda mudança nesta pasta que chega à `main` vai ao ar sozinha. O domínio `perfil.dassah.co` aponta para `perfil-organizado.pages.dev` (CNAME no DNS do dassah.co). Os endereços antigos (`pages.dev` e GitHub Pages) continuam funcionando.
 - **Como é feita:** a página está em `index.html`; os vídeos e as fotos reais do planejador estão na pasta `midia/`. Não usa banco de dados nem coleta dados de quem visita.
 - **Serviços:** Cakto (pagamento), Google Fonts (letras Fraunces, Inter e Reenie Beanie) e GitHub Pages (hospedagem gratuita).
 
@@ -29,4 +30,4 @@ Landing page do Perfil Organizado, planejador de redes sociais no Notion da dass
 
 ## Origem da venda
 
-As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`rascunhos/loja-dassah/`) vai com `sck=vitrine`.
+As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`loja-dassah/`) vai com `sck=vitrine`.
