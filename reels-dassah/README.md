@@ -7,6 +7,7 @@ Vídeos verticais (1080 x 1920, 30 quadros por segundo) para o Instagram. Uma pa
 | 01 · Primeiro o negócio, depois o post | 29 s | `video.mp4` e `capa.jpg` |
 | 02 · Não precisa postar todo dia. Precisa saber por quê. | 29 s | `video.mp4` e `capa.jpg` |
 | 03 · Quantos clientes vieram do Instagram em 2026? | 22 s | `video.mp4` (voz Gemma), `video-isabella.mp4` (voz Isabella) e `capa.jpg` |
+| 04 · Abri o planejador para você ver | 24 s | `video.mp4` e `capa.jpg` |
 
 ## Como refazer um vídeo
 
@@ -21,3 +22,5 @@ Dentro da pasta do vídeo:
 Manter o texto importante entre 250 e 1.500 px de altura: fora disso, os botões do Instagram cobrem.
 
 No vídeo 03, a narração é gravada frase por frase (`narracao.py` gera as tentativas, `frases/` guarda as escolhidas). `python3 voz.py` junta as frases e `python3 som.py gemma` (ou `isabella`) cria o som final, `gemma-mix.wav`.
+
+O vídeo 04 usa a gravação real do planejador. Antes de gerar os quadros: `mkdir -p tela && ffmpeg -i ../../perfil-organizado/midia/celular.mp4 -vf "scale=1172:-2:flags=lanczos,unsharp=5:5:0.6" -q:v 3 tela/%04d.jpg`.
