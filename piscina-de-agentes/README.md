@@ -17,7 +17,8 @@ Endereço: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 
 Abra o `index.html` e procure por `CONFIGURAÇÃO`. Escreva entre as aspas:
 
-- `PRECO`: preço de lançamento, mostrado em toda a página (hoje, R$ 67). Vazio: o preço some de todos os lugares.
+- `PRECO`: preço de lançamento, mostrado em toda a página (hoje, R$ 79). Vazio: o preço some de todos os lugares.
+- Taxa da Cakto: o aviso de R$ 0,99 fica logo acima do botão da oferta. Se a taxa mudar, procure por `class="taxa"` no `index.html`.
 - `PRECO_DEPOIS`: preço que vale depois do lançamento (R$ 97). Vazio: a frase "Preço de lançamento..." some. Quando o lançamento acabar, coloque o preço novo em `PRECO` e esvazie este.
 - `LINK_PAGAMENTO`: endereço da página de pagamento na Cakto. Enquanto estiver vazio, a oferta avisa "As vendas abrem em breve."
 - `EMAIL_SUPORTE`: e-mail para dúvidas e reembolso.
@@ -54,6 +55,13 @@ Todas foram só cortadas, reduzidas e ajustadas na cor geral. No topo para compu
 |---|---|---|---|
 | `agua*`, `img/agua-viva-*` | Água em movimento, desacelerada, desfocada e escurecida | [Coverr](https://coverr.co), "Flowing water" | Coverr: uso comercial livre, sem crédito obrigatório |
 | `mergulho*`, `img/mergulho-*` | Casal mergulhando no mar, com ajuste de cor | [Coverr](https://coverr.co), "A couple diving into the ocean" | Coverr: uso comercial livre, sem crédito obrigatório |
+
+### Visual do Notion (pasta `img/notion/`)
+
+Capas e ícones da demonstração, em versão leve (66 KB ao todo, baixados só quando a demonstração está chegando na tela). Os originais ficam em `rascunhos/template-notion/`; desenhos dos ícones: Phosphor (licença MIT).
+
+- `icones.webp`: 25 ícones numa imagem só, 5 por linha: boia, agentes 01 a 20 e os números 1 a 4 dos passos.
+- `boia.webp`, `professor.webp`: ícones grandes. `capa.webp`, `capa-professor.webp`: capas.
 
 Se o template mudar no Notion (nome de agente, ícone, texto da ficha), atualize também a demonstração: no `index.html`, procure por `id="demo"`. O conteúdo aparece duas vezes, no computador e no celular.
 

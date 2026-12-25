@@ -169,7 +169,7 @@ html:not(.js) .js-so{display:none}
 /* demonstracao: o template do Notion em acao */
 .demo{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:#07303C;container-type:inline-size}
 .demo>picture img,.demo>.vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.palco{--parado-cel:-45em;position:relative;height:850px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.palco{--parado-cel:-56.6em;position:relative;height:850px;pointer-events:none;user-select:none;-webkit-user-select:none}
 .palco .giz{position:absolute;color:#F6FAF6;overflow:hidden;padding:4px 6px;filter:none}
 .palco .giz>span{display:block;filter:url(#po-de-giz)}
 .n-giz1,.n-giz2{left:18px;top:14px}
@@ -196,21 +196,36 @@ html:not(.js) .js-so{display:none}
 .trilha>span{font-size:.875em}
 .trilha .barra-t{color:#A3A19D;margin:0 .45em}
 .ver{position:absolute;inset:2.75em 0 0;overflow:hidden}
-.rola{position:absolute;left:0;right:0;top:0;padding:2em 2.2em 8em}
+.rola{position:absolute;left:0;right:0;top:0;--capa:8.4em;padding:calc(var(--capa) - 2.9em) 2.2em 8em}
 .rola,.cursor,.toque,.pc,.vista,.palco .giz,.palco .giz>span{will-change:transform}
 .vista{position:absolute;inset:0;background:#fff}
-.nt-icone{font-size:4em;line-height:1.1;display:block}
+/* imagens do Notion: so carregam quando a demonstracao esta perto da tela (.perto) */
+.nt-capa{position:absolute;left:0;right:0;top:0;height:var(--capa);background:#45171B center/cover no-repeat}
+.nt-capa.c-prof{background-color:#8FD0EC}
+.nt-icone{position:relative;display:block;width:5em;height:5em;background:center/contain no-repeat}
+.ic{display:inline-block;width:1.4em;height:1.4em;margin-right:.4em;vertical-align:-.35em;background-size:500% 500%;background-position:calc(var(--x)*25%) calc(var(--y)*25%)}
+.perto .ic{background-image:url(img/notion/icones.webp)}
+.perto .nt-capa{background-image:url(img/notion/capa.webp)}
+.perto .nt-capa.c-prof{background-image:url(img/notion/capa-professor.webp)}
+.perto .nt-icone{background-image:url(img/notion/boia.webp)}
+.perto .nt-icone.i-prof{background-image:url(img/notion/professor.webp)}
 .nt-titulo{font-size:2.35em;font-weight:700;line-height:1.2;margin:.15em 0 .3em;letter-spacing:-.01em!important}
 .nt-p{font-size:.95em;margin:.25em 0}
 .nt-h{font-size:1.45em;font-weight:600;line-height:1.3;margin:1.05em 0 .3em}
-.chamada{display:flex;gap:.7em;background:#E7F3F8;border-radius:.6em;padding:.95em 1em;margin:.8em 0;font-size:.95em}
-.passos-n{font-size:.95em;counter-reset:p}
-.passos-n span{display:block;padding:.16em 0 .16em 1.6em;position:relative;counter-increment:p}
-.passos-n span::before{content:counter(p) ".";position:absolute;left:.1em}
-.abas{display:flex;gap:.3em;border-bottom:1px solid #E9E9E7;margin:.5em 0 .3em;height:2.3em;align-items:center}
-.abas span{position:relative;font-size:.875em;padding:.25em .6em;color:#787774;white-space:nowrap}
-.abas i{position:absolute;inset:0;font-style:normal;font-weight:500;padding:inherit;color:#37352F;opacity:0}
-.abas i::after{content:"";position:absolute;left:.4em;right:.4em;bottom:-.36em;height:2px;background:#37352F}
+.nt-h.azul{color:#387DC9}
+.chamada{display:flex;gap:.7em;background:#FCE9E7;border-radius:.6em;padding:.95em 1em;margin:.8em 0;font-size:.95em}
+.passos-n{display:grid;grid-template-columns:repeat(4,1fr);gap:.9em;align-items:start;font-size:.84em;line-height:1.45;margin-top:.7em}
+.passos-n span{display:block;position:relative;padding:.85em .5em .9em 2.35em;border-radius:.6em;background:#E5F2FC}
+.passos-n .ic{position:absolute;left:.55em;top:.82em;margin:0}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;margin-top:1.3em}
+.bloco-n{position:relative;padding:.95em 1em 1em 2.7em;border-radius:.6em}
+.b-azul{background:#E5F2FC;color:#337EA9}.b-bege{background:#F5EDE9;color:#9F6B53}
+.bloco-n p{color:#37352F}.bloco-n .nt-h{margin:0 0 .35em;font-size:1.2em}
+.bloco-n svg{position:absolute;left:1em;top:1.18em;width:1.1em;height:1.1em;fill:currentColor}
+.codigo+.bloco-n{margin-top:.8em}
+.abas{display:flex;gap:.3em;margin:.5em 0 .3em;height:2.3em;align-items:center}
+.abas span{position:relative;font-size:.875em;padding:.25em .8em;color:#787774;white-space:nowrap}
+.abas i{position:absolute;inset:0;font-style:normal;font-weight:500;padding:inherit;border-radius:2em;background:#F1F0EF;color:#37352F;opacity:0}
 .abas .ativa i{opacity:1}
 .base{position:relative}
 .galeria{position:absolute;inset:0;background:#fff;opacity:0;padding-top:.8em}
@@ -221,12 +236,11 @@ html:not(.js) .js-so{display:none}
 .grupo-n::before{content:"";border:.3em solid transparent;border-top:.42em solid #37352F;margin:.2em .1em 0 .2em}
 .grupo-n small{font-size:.85em;color:#91918E}
 .tag{display:inline-block;border-radius:.25em;padding:.08em .45em;font-size:.875em;line-height:1.45;white-space:nowrap}
-.t-negocio{background:#D3E5EF;color:#183347}.t-marketing{background:#FADEC9;color:#49290E}.t-carreira{background:#E8DEEE;color:#412454}.t-escola{background:#FDECC8;color:#402C1B}
+.t-negocio{background:#CBE3F7;color:#264A72}.t-marketing{background:#F7D9D5;color:#6D3531}.t-carreira{background:#EBDFD7;color:#584437}.t-escola{background:#D7E6DD;color:#2A533C}
 .lin{position:relative;display:grid;grid-template-columns:14.2em 1fr 4.6em;height:2.3em;align-items:center;border-bottom:1px solid #E9E9E7}
 .lin>span{font-size:.875em;padding:0 .55em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lin.cab{color:#787774;border-top:1px solid #E9E9E7;height:2.1em}
 .lin .nome{font-weight:500}
-.lin .nome::first-letter{letter-spacing:.3em}
 .cx{display:inline-block;position:relative;width:1.05em;height:1.05em;border:1.5px solid #6B6A66;border-radius:.15em;vertical-align:-.15em}
 .cx i{position:absolute;inset:-1.5px;border-radius:inherit;background:#2383E2;opacity:0}
 .cx i::after{content:"";position:absolute;left:34%;top:12%;width:26%;height:52%;border:solid #fff;border-width:0 .14em .14em 0;transform:rotate(42deg)}
@@ -251,8 +265,10 @@ html:not(.js) .js-so{display:none}
 .cel .nt-barra svg{width:.7em;height:1.1em}
 .cel .nt-barra em{margin-left:auto;font-style:normal;letter-spacing:.08em}
 .cel .ver{top:4.6em}
-.cel .rola{padding:.6em 1.15em 9em}
-.cel .nt-icone{font-size:3.2em}.cel .nt-titulo{font-size:1.75em}
+.cel .rola{--capa:7.6em;padding:calc(var(--capa) - 2.3em) 1.15em 9em}
+.cel .passos-n,.cel .dupla{grid-template-columns:1fr;gap:.7em}
+.cel .passos-n{font-size:.92em}
+.cel .nt-icone{width:4.4em;height:4.4em}.cel .nt-titulo{font-size:1.75em}
 .cel .lin{width:29em;grid-template-columns:14.2em 1fr}
 .cel .lin>span:nth-child(3){display:none}
 .cel .base{overflow:hidden}
@@ -262,7 +278,7 @@ html:not(.js) .js-so{display:none}
 
 /* quadro parado (sem movimento ou sem script): ficha no computador, tabela no celular */
 .pc .v-casa,.cel .v-ficha{opacity:0}
-.pc .v-ficha .rola{transform:translateY(-2.3em)}
+.pc .v-ficha .rola{transform:none}
 .cel .v-casa .rola{transform:translateY(var(--parado-cel))}
 .pc .trilha.t-casa{opacity:0}
 .demo.viva .bt-copia{opacity:0}
@@ -297,7 +313,7 @@ html:not(.js) .js-so{display:none}
   .nt-lado .filho{padding-left:2em}
   .nt-corpo{left:12.4em}
   .trilha{left:1.1em}
-  .pc .rola{padding:2.4em 7.6em 9em 3.6em}
+  .pc .rola{--capa:9.4em;padding:calc(var(--capa) - 2.9em) 7.6em 9em 3.6em}
   .cel{right:4cqw;bottom:4cqw;width:22.4cqw;height:43cqw;padding:.62cqw;border-radius:3.3cqw}
   .cel .nt{inset:.62cqw;border-radius:2.7cqw;font-size:1.13cqw}
   .palco .giz{font-size:2.1rem}
@@ -397,7 +413,7 @@ html:not(.js) .arcos,html:not(.js) .controle{display:none}
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:1rem;line-height:1.6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ficha{--n-fundo:#191919;--n-tinta:#D4D4D4;--n-suave:#9B9B9B;--n-linha:#2F2F2F;--n-codigo:#262626;--n-tag:#89632A;--n-tag-t:#FFFFFF}}
 :root[data-theme="dark"] .ficha{--n-fundo:#191919;--n-tinta:#D4D4D4;--n-suave:#9B9B9B;--n-linha:#2F2F2F;--n-codigo:#262626;--n-tag:#89632A;--n-tag-t:#FFFFFF}
-.ficha-icone{font-size:4rem;line-height:1.1}
+.ficha-icone img{display:block;width:4.5rem;height:4.5rem}
 .ficha h3{margin:10px 0 18px;font-size:1.75rem;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:inherit}
 .ficha dt{margin:24px 0 4px;font-weight:600;font-size:1.1875rem;line-height:1.3;color:inherit}
 .ficha .prop{display:grid;grid-template-columns:8.2rem 1fr;gap:12px;padding:6px 0}
@@ -430,6 +446,7 @@ html:not(.js) .arcos,html:not(.js) .controle{display:none}
 .preco-lado .botao{width:100%;margin-top:22px}
 .preco-lado p{text-wrap:balance}
 #depois{margin-bottom:8px}
+.preco-lado .taxa{margin-top:8px;font-size:1rem;line-height:1.45}
 .garantia{margin-top:16px}
 
 /* duvidas */
@@ -532,7 +549,7 @@ html:not(.js) .arcos,html:not(.js) .controle{display:none}
     <h1 id="t-inicio"><span>Pode pular. </span><span>A parte difícil já foi pensada.</span></h1>
     <p class="sub">30 agentes de IA prontos para colar no ChatGPT, Claude ou Gemini.</p>
     <div class="acoes">
-      <a class="botao" data-compra href="#oferta">Quero acesso<span data-com-preco>&nbsp;por&nbsp;<span data-preco>R$ 67</span></span></a>
+      <a class="botao" data-compra href="#oferta">Quero acesso<span data-com-preco>&nbsp;por&nbsp;<span data-preco>R$ 79</span></span></a>
       <a class="botao vidro" href="#teste">Testar um grátis</a>
     </div>
     <p class="nota">Pagamento único.</p>
@@ -561,51 +578,52 @@ html:not(.js) .arcos,html:not(.js) .controle{display:none}
     <div class="abre larga"><h2 id="t-template">É isto que você abre.</h2><p class="subtitulo">Uma biblioteca no Notion.</p><p>Notion é um aplicativo de anotações. Dá para usar na versão gratuita.</p></div>
     <p class="so-leitor">Demonstração em imagem da biblioteca no Notion, no computador e no celular: a pessoa rola a página Piscina de Agentes até a tabela de agentes, abre a ficha do Professor Particular, copia a instrução com um clique, marca como favorito e encontra o agente na aba Meus favoritos.</p>
     <div class="demo" id="demo">
+      <noscript><style>.ic{background-image:url(img/notion/icones.webp)}.nt-capa{background-image:url(img/notion/capa.webp)}.nt-capa.c-prof{background-image:url(img/notion/capa-professor.webp)}.nt-icone{background-image:url(img/notion/boia.webp)}.nt-icone.i-prof{background-image:url(img/notion/professor.webp)}</style></noscript>
       <picture><source media="(max-width:599px)" srcset="img/agua-viva-400.webp" width="400" height="968"><img src="img/agua-viva-1080.webp" width="1080" height="740" alt="" loading="lazy" decoding="async"></picture>
       <video class="vivo" id="v-agua" muted playsinline loop preload="none" data-src="vid/agua.mp4" data-celular="vid/agua-celular.mp4" aria-hidden="true" tabindex="-1"></video>
       <div class="palco" aria-hidden="true" inert>
         <div class="corte"><div class="nt pc">
           <div class="luzes"><i></i><i></i><i></i></div>
-          <div class="nt-lado"><span>Buscar</span><span>Página inicial</span><span class="sel">🏊 Piscina de Agentes</span><span class="filho">Agentes</span></div>
+          <div class="nt-lado"><span>Buscar</span><span>Página inicial</span><span class="sel"><i class="ic" style="--x:0;--y:0"></i>Piscina de Agentes</span><span class="filho">Agentes</span></div>
           <div class="nt-corpo">
-            <div class="nt-barra"><div class="trilha t-casa"><span>🏊 Piscina de Agentes</span></div><div class="trilha t-ficha"><span class="voltar">🏊 Piscina de Agentes</span><span><span class="barra-t">/</span>Agentes<span class="barra-t">/</span>🎓 Professor Particular</span></div></div>
-            <div class="ver"><div class="vista v-casa"><div class="rola"><span class="nt-icone">🏊</span><p class="nt-titulo">Piscina de Agentes</p><p class="nt-p">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
+            <div class="nt-barra"><div class="trilha t-casa"><span><i class="ic" style="--x:0;--y:0"></i>Piscina de Agentes</span></div><div class="trilha t-ficha"><span class="voltar"><i class="ic" style="--x:0;--y:0"></i>Piscina de Agentes</span><span><span class="barra-t">/</span>Agentes<span class="barra-t">/</span><i class="ic" style="--x:1;--y:3"></i>Professor Particular</span></div></div>
+            <div class="ver"><div class="vista v-casa"><div class="rola"><span class="nt-capa"></span><span class="nt-icone"></span><p class="nt-titulo">Piscina de Agentes</p><p class="nt-p">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
 <div class="chamada"><span>👋</span><p><b>Primeira vez aqui?</b> Duplique esta página na sua conta do Notion, abra um agente, copie a instrução e cole numa conversa nova do ChatGPT, do Claude ou do Gemini.</p></div>
-<p class="nt-h">Como usar em 4 passos</p><p class="passos-n"><span><b>Escolha</b> o agente pela tarefa que você tem agora.</span><span><b>Copie</b> a instrução inteira da ficha.</span><span><b>Cole</b> numa conversa nova da sua IA e envie.</span><span><b>Responda</b> às perguntas que ela fizer.</span></p>
-<p class="nt-h t-base">Os agentes</p><div class="abas"><span class="a-todos ativa">🏊 Todos<i>🏊 Todos</i></span><span class="a-fav">⭐ Meus favoritos<i>⭐ Meus favoritos</i></span></div>
-<div class="base"><div class="realce"></div><div class="grupo-n"><span class="tag t-negocio">Negócio</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">💰 Precificador</span><span>Ajuda a calcular um preço com custos e lucro</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📄 Propostas que Fecham</span><span>Transforma uma conversa com o cliente em proposta clara</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">💬 Atendente de WhatsApp</span><span>Escreve respostas prontas para as perguntas de sempre</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🤝 Cobrança Gentil</span><span>Escreve a cobrança com firmeza e educação</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗂️ Semana do Negócio</span><span>Escolhe as prioridades e monta sua semana</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-marketing">Marketing e conteúdo</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">🔎 Raio-x do Cliente Ideal</span><span>Descobre quem compra de você e por quê</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📅 Calendário de Conteúdo</span><span>Planeja o mês de posts com objetivo</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎬 Roteirista de Vídeos Curtos</span><span>Cria roteiros de Reels e TikTok prontos para gravar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✍️ Legendas com a Sua Voz</span><span>Aprende seu jeito de escrever e mantém o tom</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🛒 Página de Vendas</span><span>Escreve a página que explica e vende sua oferta</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-carreira">Carreira</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">📋 Currículo sob Medida</span><span>Adapta seu currículo à vaga, sem inventar nada</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎤 Treino de Entrevista</span><span>Simula a entrevista e avalia suas respostas</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🔗 LinkedIn em Dia</span><span>Reescreve seu perfil para ser encontrado</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">⚖️ Negociador de Salário</span><span>Prepara você para pedir aumento ou discutir proposta</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧭 Mudança de Carreira</span><span>Monta um plano de transição com passos pequenos</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-escola">Escola e faculdade</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin prof"><span class="nome">🎓 Professor Particular</span><span>Explica até você entender de verdade</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧠 Resumo que Fixa</span><span>Transforma a matéria em perguntas e revisão</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📚 Orientador de TCC</span><span>Organiza tema, problema e capítulos</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✏️ Corretor de Redação do Enem</span><span>Avalia pelas 5 competências e mostra como melhorar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗣️ Seminário sem Medo</span><span>Estrutura a apresentação e treina a fala</span><span><i class="cx"></i></span></div><div class="galeria"><div class="cartao"><p>🎓 Professor Particular</p><span class="tag t-escola">Escola e faculdade</span><small>Explica até você entender de verdade</small></div></div></div></div></div><div class="vista v-ficha"><div class="rola"><span class="nt-icone">🎓</span><p class="nt-titulo">Professor Particular</p>
+<p class="nt-h azul">Como usar em 4 passos</p><p class="passos-n"><span><i class="ic" style="--x:1;--y:4"></i><b>Escolha</b> o agente pela tarefa que você tem agora.</span><span><i class="ic" style="--x:2;--y:4"></i><b>Copie</b> a instrução inteira da ficha.</span><span><i class="ic" style="--x:3;--y:4"></i><b>Cole</b> numa conversa nova da sua IA e envie.</span><span><i class="ic" style="--x:4;--y:4"></i><b>Responda</b> às perguntas que ela fizer.</span></p>
+<p class="nt-h azul t-base">Os agentes</p><div class="abas"><span class="a-todos ativa">Todos<i>Todos</i></span><span class="a-fav">Meus favoritos<i>Meus favoritos</i></span></div>
+<div class="base"><div class="realce"></div><div class="grupo-n"><span class="tag t-negocio">Negócio</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome"><i class="ic" style="--x:1;--y:0"></i>Precificador</span><span>Ajuda a calcular um preço com custos e lucro</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:0"></i>Propostas que Fecham</span><span>Transforma uma conversa com o cliente em proposta clara</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:0"></i>Atendente de WhatsApp</span><span>Escreve respostas prontas para as perguntas de sempre</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:0"></i>Cobrança Gentil</span><span>Escreve a cobrança com firmeza e educação</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:1"></i>Semana do Negócio</span><span>Escolhe as prioridades e monta sua semana</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-marketing">Marketing e conteúdo</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome"><i class="ic" style="--x:1;--y:1"></i>Raio-x do Cliente Ideal</span><span>Descobre quem compra de você e por quê</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:1"></i>Calendário de Conteúdo</span><span>Planeja o mês de posts com objetivo</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:1"></i>Roteirista de Vídeos Curtos</span><span>Cria roteiros de Reels e TikTok prontos para gravar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:1"></i>Legendas com a Sua Voz</span><span>Aprende seu jeito de escrever e mantém o tom</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:2"></i>Página de Vendas</span><span>Escreve a página que explica e vende sua oferta</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-carreira">Carreira</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome"><i class="ic" style="--x:1;--y:2"></i>Currículo sob Medida</span><span>Adapta seu currículo à vaga, sem inventar nada</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:2"></i>Treino de Entrevista</span><span>Simula a entrevista e avalia suas respostas</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:2"></i>LinkedIn em Dia</span><span>Reescreve seu perfil para ser encontrado</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:2"></i>Negociador de Salário</span><span>Prepara você para pedir aumento ou discutir proposta</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:3"></i>Mudança de Carreira</span><span>Monta um plano de transição com passos pequenos</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-escola">Escola e faculdade</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin prof"><span class="nome"><i class="ic" style="--x:1;--y:3"></i>Professor Particular</span><span>Explica até você entender de verdade</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:3"></i>Resumo que Fixa</span><span>Transforma a matéria em perguntas e revisão</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:3"></i>Orientador de TCC</span><span>Organiza tema, problema e capítulos</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:3"></i>Corretor de Redação do Enem</span><span>Avalia pelas 5 competências e mostra como melhorar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:4"></i>Seminário sem Medo</span><span>Estrutura a apresentação e treina a fala</span><span><i class="cx"></i></span></div><div class="galeria"><div class="cartao"><p><i class="ic" style="--x:1;--y:3"></i>Professor Particular</p><span class="tag t-escola">Escola e faculdade</span><small>Explica até você entender de verdade</small></div></div></div></div></div><div class="vista v-ficha"><div class="rola"><span class="nt-capa c-prof"></span><span class="nt-icone i-prof"></span><p class="nt-titulo">Professor Particular</p>
 <div class="props"><div><span>Área</span><span><span class="tag t-escola">Escola e faculdade</span></span></div><div><span>Para que serve</span><span>Explica até você entender de verdade</span></div><div><span>Favorito</span><span><i class="cx"><i></i></i></span></div></div>
-<p class="nt-h">Quando usar</p><p class="nt-p">Quando a matéria não entrou e você precisa de outra explicação.</p>
-<p class="nt-h">O que ter em mãos</p><p class="nt-p">O assunto, a sua série ou nível e o ponto em que você trava.</p>
-<p class="nt-h">Instrução para copiar</p><div class="codigo">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
+<div class="dupla"><div class="bloco-n b-azul"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.600" d="M8 1.300a6.700 6.700 0 1 0 0 13.400A6.700 6.700 0 0 0 8 1.300zm0 3.200a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/><circle cx="8" cy="8" r="1.400"/></svg><p class="nt-h">Quando usar</p><p class="nt-p">Quando a matéria não entrou e você precisa de outra explicação.</p></div>
+<div class="bloco-n b-bege"><svg viewBox="0 0 16 16"><path d="M5.500 3V1.800C5.500 1 6 .500 6.800.500h2.400c.800 0 1.300.500 1.300 1.300V3c1.700.700 2.700 2 2.700 4v7.200c0 .800-.500 1.300-1.300 1.300H4.100c-.800 0-1.300-.500-1.300-1.300V7c0-2 1-3.300 2.700-4zM7 2.600h2V2H7zM5 9.300v1.400h6V9.300z" fill-rule="evenodd"/></svg><p class="nt-h">O que ter em mãos</p><p class="nt-p">O assunto, a sua série ou nível e o ponto em que você trava.</p></div></div>
+<p class="nt-h azul">Instrução para copiar</p><div class="codigo">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
 
 Antes de explicar, pergunte, uma pergunta por vez:
 1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?
 2. Em que série ou nível estou?
 3. O que já sei e onde travo?<span class="bt-copia">Copiar<i>Copiado</i></span></div>
-<p class="nt-h">Exemplo de primeiro pedido</p><p class="cita">Quero entender frações para a prova. Estou no 6º ano.</p></div></div></div>
+<div class="bloco-n b-azul"><svg viewBox="0 0 16 16"><path d="M8 1.500c4.100 0 7.300 2.600 7.300 6s-3.200 6-7.300 6c-.900 0-1.800-.100-2.600-.400-1 .900-2.500 1.500-4.200 1.500.700-.700 1.200-1.700 1.300-2.700C1.400 10.800.700 9.200.700 7.500c0-3.400 3.200-6 7.300-6z"/></svg><p class="nt-h">Exemplo de primeiro pedido</p><p class="cita">Quero entender frações para a prova. Estou no 6º ano.</p></div></div></div></div>
           </div>
           <div class="veu"></div><div class="onda"></div>
           <div class="cursor"><svg viewBox="0 0 22 28"><path d="M2 1.500v20.300l5-4.700 3.300 7.700 3.900-1.700-3.300-7.500h6.900z" fill="#000" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"/></svg></div>
         </div></div>
         <div class="cel"><div class="nt">
           <span class="ilha"></span>
-          <div class="nt-barra"><svg viewBox="0 0 7 11" fill="none" stroke="#37352F" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.500 5.500 6 10"/></svg><b>🏊 Piscina de Agentes</b><em>•••</em></div>
-          <div class="ver"><div class="vista v-casa"><div class="rola"><span class="nt-icone">🏊</span><p class="nt-titulo">Piscina de Agentes</p><p class="nt-p">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
+          <div class="nt-barra"><svg viewBox="0 0 7 11" fill="none" stroke="#37352F" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1 1.500 5.500 6 10"/></svg><b><i class="ic" style="--x:0;--y:0"></i>Piscina de Agentes</b><em>•••</em></div>
+          <div class="ver"><div class="vista v-casa"><div class="rola"><span class="nt-capa"></span><span class="nt-icone"></span><p class="nt-titulo">Piscina de Agentes</p><p class="nt-p">30 agentes de IA em português, prontos para copiar e usar no negócio, nos estudos, no concurso e na vida pessoal.</p>
 <div class="chamada"><span>👋</span><p><b>Primeira vez aqui?</b> Duplique esta página na sua conta do Notion, abra um agente, copie a instrução e cole numa conversa nova do ChatGPT, do Claude ou do Gemini.</p></div>
-<p class="nt-h">Como usar em 4 passos</p><p class="passos-n"><span><b>Escolha</b> o agente pela tarefa que você tem agora.</span><span><b>Copie</b> a instrução inteira da ficha.</span><span><b>Cole</b> numa conversa nova da sua IA e envie.</span><span><b>Responda</b> às perguntas que ela fizer.</span></p>
-<p class="nt-h t-base">Os agentes</p><div class="abas"><span class="a-todos ativa">🏊 Todos<i>🏊 Todos</i></span><span class="a-fav">⭐ Meus favoritos<i>⭐ Meus favoritos</i></span></div>
-<div class="base"><div class="realce"></div><div class="grupo-n"><span class="tag t-negocio">Negócio</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">💰 Precificador</span><span>Ajuda a calcular um preço com custos e lucro</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📄 Propostas que Fecham</span><span>Transforma uma conversa com o cliente em proposta clara</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">💬 Atendente de WhatsApp</span><span>Escreve respostas prontas para as perguntas de sempre</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🤝 Cobrança Gentil</span><span>Escreve a cobrança com firmeza e educação</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗂️ Semana do Negócio</span><span>Escolhe as prioridades e monta sua semana</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-marketing">Marketing e conteúdo</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">🔎 Raio-x do Cliente Ideal</span><span>Descobre quem compra de você e por quê</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📅 Calendário de Conteúdo</span><span>Planeja o mês de posts com objetivo</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎬 Roteirista de Vídeos Curtos</span><span>Cria roteiros de Reels e TikTok prontos para gravar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✍️ Legendas com a Sua Voz</span><span>Aprende seu jeito de escrever e mantém o tom</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🛒 Página de Vendas</span><span>Escreve a página que explica e vende sua oferta</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-carreira">Carreira</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome">📋 Currículo sob Medida</span><span>Adapta seu currículo à vaga, sem inventar nada</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🎤 Treino de Entrevista</span><span>Simula a entrevista e avalia suas respostas</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🔗 LinkedIn em Dia</span><span>Reescreve seu perfil para ser encontrado</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">⚖️ Negociador de Salário</span><span>Prepara você para pedir aumento ou discutir proposta</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧭 Mudança de Carreira</span><span>Monta um plano de transição com passos pequenos</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-escola">Escola e faculdade</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin prof"><span class="nome">🎓 Professor Particular</span><span>Explica até você entender de verdade</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🧠 Resumo que Fixa</span><span>Transforma a matéria em perguntas e revisão</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">📚 Orientador de TCC</span><span>Organiza tema, problema e capítulos</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">✏️ Corretor de Redação do Enem</span><span>Avalia pelas 5 competências e mostra como melhorar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome">🗣️ Seminário sem Medo</span><span>Estrutura a apresentação e treina a fala</span><span><i class="cx"></i></span></div></div></div></div><div class="vista v-ficha"><div class="rola"><span class="nt-icone">🎓</span><p class="nt-titulo">Professor Particular</p>
+<p class="nt-h azul">Como usar em 4 passos</p><p class="passos-n"><span><i class="ic" style="--x:1;--y:4"></i><b>Escolha</b> o agente pela tarefa que você tem agora.</span><span><i class="ic" style="--x:2;--y:4"></i><b>Copie</b> a instrução inteira da ficha.</span><span><i class="ic" style="--x:3;--y:4"></i><b>Cole</b> numa conversa nova da sua IA e envie.</span><span><i class="ic" style="--x:4;--y:4"></i><b>Responda</b> às perguntas que ela fizer.</span></p>
+<p class="nt-h azul t-base">Os agentes</p><div class="abas"><span class="a-todos ativa">Todos<i>Todos</i></span><span class="a-fav">Meus favoritos<i>Meus favoritos</i></span></div>
+<div class="base"><div class="realce"></div><div class="grupo-n"><span class="tag t-negocio">Negócio</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome"><i class="ic" style="--x:1;--y:0"></i>Precificador</span><span>Ajuda a calcular um preço com custos e lucro</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:0"></i>Propostas que Fecham</span><span>Transforma uma conversa com o cliente em proposta clara</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:0"></i>Atendente de WhatsApp</span><span>Escreve respostas prontas para as perguntas de sempre</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:0"></i>Cobrança Gentil</span><span>Escreve a cobrança com firmeza e educação</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:1"></i>Semana do Negócio</span><span>Escolhe as prioridades e monta sua semana</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-marketing">Marketing e conteúdo</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome"><i class="ic" style="--x:1;--y:1"></i>Raio-x do Cliente Ideal</span><span>Descobre quem compra de você e por quê</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:1"></i>Calendário de Conteúdo</span><span>Planeja o mês de posts com objetivo</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:1"></i>Roteirista de Vídeos Curtos</span><span>Cria roteiros de Reels e TikTok prontos para gravar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:1"></i>Legendas com a Sua Voz</span><span>Aprende seu jeito de escrever e mantém o tom</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:2"></i>Página de Vendas</span><span>Escreve a página que explica e vende sua oferta</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-carreira">Carreira</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin"><span class="nome"><i class="ic" style="--x:1;--y:2"></i>Currículo sob Medida</span><span>Adapta seu currículo à vaga, sem inventar nada</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:2"></i>Treino de Entrevista</span><span>Simula a entrevista e avalia suas respostas</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:2"></i>LinkedIn em Dia</span><span>Reescreve seu perfil para ser encontrado</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:2"></i>Negociador de Salário</span><span>Prepara você para pedir aumento ou discutir proposta</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:3"></i>Mudança de Carreira</span><span>Monta um plano de transição com passos pequenos</span><span><i class="cx"></i></span></div><div class="grupo-n"><span class="tag t-escola">Escola e faculdade</span><small>5</small></div><div class="lin cab"><span>Agente</span><span>Para que serve</span><span>Favorito</span></div><div class="lin prof"><span class="nome"><i class="ic" style="--x:1;--y:3"></i>Professor Particular</span><span>Explica até você entender de verdade</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:2;--y:3"></i>Resumo que Fixa</span><span>Transforma a matéria em perguntas e revisão</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:3;--y:3"></i>Orientador de TCC</span><span>Organiza tema, problema e capítulos</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:4;--y:3"></i>Corretor de Redação do Enem</span><span>Avalia pelas 5 competências e mostra como melhorar</span><span><i class="cx"></i></span></div><div class="lin"><span class="nome"><i class="ic" style="--x:0;--y:4"></i>Seminário sem Medo</span><span>Estrutura a apresentação e treina a fala</span><span><i class="cx"></i></span></div></div></div></div><div class="vista v-ficha"><div class="rola"><span class="nt-capa c-prof"></span><span class="nt-icone i-prof"></span><p class="nt-titulo">Professor Particular</p>
 <div class="props"><div><span>Área</span><span><span class="tag t-escola">Escola e faculdade</span></span></div><div><span>Para que serve</span><span>Explica até você entender de verdade</span></div><div><span>Favorito</span><span><i class="cx"><i></i></i></span></div></div>
-<p class="nt-h">Quando usar</p><p class="nt-p">Quando a matéria não entrou e você precisa de outra explicação.</p>
-<p class="nt-h">O que ter em mãos</p><p class="nt-p">O assunto, a sua série ou nível e o ponto em que você trava.</p>
-<p class="nt-h">Instrução para copiar</p><div class="codigo">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
+<div class="dupla"><div class="bloco-n b-azul"><svg viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.600" d="M8 1.300a6.700 6.700 0 1 0 0 13.400A6.700 6.700 0 0 0 8 1.300zm0 3.200a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/><circle cx="8" cy="8" r="1.400"/></svg><p class="nt-h">Quando usar</p><p class="nt-p">Quando a matéria não entrou e você precisa de outra explicação.</p></div>
+<div class="bloco-n b-bege"><svg viewBox="0 0 16 16"><path d="M5.500 3V1.800C5.500 1 6 .500 6.800.500h2.400c.800 0 1.300.500 1.300 1.300V3c1.700.700 2.700 2 2.700 4v7.200c0 .800-.500 1.300-1.300 1.300H4.100c-.800 0-1.300-.500-1.300-1.300V7c0-2 1-3.300 2.700-4zM7 2.600h2V2H7zM5 9.300v1.400h6V9.300z" fill-rule="evenodd"/></svg><p class="nt-h">O que ter em mãos</p><p class="nt-p">O assunto, a sua série ou nível e o ponto em que você trava.</p></div></div>
+<p class="nt-h azul">Instrução para copiar</p><div class="codigo">Você é um professor particular paciente. Seu objetivo é que eu entenda o assunto, não que eu decore.
 
 Antes de explicar, pergunte, uma pergunta por vez:
 1. Qual assunto quero aprender e para quê (prova, trabalho, curiosidade)?
 2. Em que série ou nível estou?
 3. O que já sei e onde travo?<span class="bt-copia">Copiar<i>Copiado</i></span></div>
-<p class="nt-h">Exemplo de primeiro pedido</p><p class="cita">Quero entender frações para a prova. Estou no 6º ano.</p></div></div></div>
+<div class="bloco-n b-azul"><svg viewBox="0 0 16 16"><path d="M8 1.500c4.100 0 7.300 2.600 7.300 6s-3.200 6-7.300 6c-.900 0-1.800-.100-2.600-.400-1 .900-2.500 1.500-4.200 1.500.700-.700 1.200-1.700 1.300-2.700C1.400 10.800.700 9.200.700 7.500c0-3.400 3.200-6 7.300-6z"/></svg><p class="nt-h">Exemplo de primeiro pedido</p><p class="cita">Quero entender frações para a prova. Estou no 6º ano.</p></div></div></div></div>
           <div class="veu"></div><div class="toque"></div>
         </div></div>
         <div class="giz n-giz1"><span class="linha-giz">escolha pela tarefa <svg viewBox="0 0 30 32"><path d="M4 4c13-1 19 8 18 23M14.500 20.500 22 28l6-9"/></svg></span></div>
@@ -631,7 +649,7 @@ Antes de explicar, pergunte, uma pergunta por vez:
       </ul>
       <details class="recolhe" id="ficha"><summary>Ver ficha de exemplo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
     <div class="ficha">
-      <div class="ficha-icone" aria-hidden="true">🎓</div>
+      <div class="ficha-icone" aria-hidden="true"><img src="img/notion/professor.webp" width="72" height="72" alt="" loading="lazy" decoding="async"></div>
       <h3>Professor Particular</h3>
       <dl>
         <div class="prop"><dt>Área</dt><dd><span class="tag">Escola e faculdade</span></dd></div>
@@ -786,9 +804,10 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Biblioteca no seu Notion</span><span class="giz n-giz5 desenha"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M27 25C14 26 7 19 8 4M2 12 8 3l8 8"/></svg>é sua, pode editar</span></li>
       </ul>
       <div class="preco-lado">
-        <p class="preco" data-com-preco><span data-preco>R$ 67</span><svg class="giz desenha" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M188 9C96-1 14 18 8 58c-5 40 74 56 152 53 82-3 136-24 133-60C290 18 214 4 128 10 90 13 60 20 42 30"/></svg></p>
+        <p class="preco" data-com-preco><span data-preco>R$ 79</span><svg class="giz desenha" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M188 9C96-1 14 18 8 58c-5 40 74 56 152 53 82-3 136-24 133-60C290 18 214 4 128 10 90 13 60 20 42 30"/></svg></p>
         <p id="depois">Preço de lançamento por tempo limitado. Depois, <span data-preco-depois>R$ 97</span>.</p>
         <p>Pagamento único pela Cakto. Acesso por e-mail.</p>
+        <p class="taxa" data-com-preco>A Cakto soma R$&nbsp;0,99 de taxa de serviço.</p>
         <a class="botao" id="comprar" data-compra href="#oferta">Quero acesso</a>
         <div role="status"><p class="aviso" id="aviso" hidden>As vendas abrem em breve.</p></div>
         <p class="garantia">Desistiu em até 7 dias? Devolvemos todo o valor.</p>
@@ -816,7 +835,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
     <video class="vivo" id="v-mar" muted playsinline loop preload="none" data-src="vid/mergulho.mp4" data-celular="vid/mergulho-celular.mp4" aria-hidden="true" tabindex="-1"></video>
   </div>
   <h2 id="t-fim">A água está boa.</h2>
-  <p class="subtitulo">30 agentes<span data-com-preco> por <span data-preco>R$ 67</span></span>.</p>
+  <p class="subtitulo">30 agentes<span data-com-preco> por <span data-preco>R$ 79</span></span>.</p>
   <div class="vem"><p class="giz n-vem desenha" aria-hidden="true">vem! <svg viewBox="0 0 62 34" aria-hidden="true"><path d="M3 22C18 8 36 6 56 13M46 4l11 9-12 9"/></svg></p><a class="botao" data-compra href="#oferta">Quero acesso</a></div>
   <button class="pausa-mar" type="button" id="pausa-mar" aria-label="Pausar vídeo" hidden><svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="p2" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
 </section>
@@ -838,7 +857,7 @@ Regras: não faça a lição por mim. Se não tiver certeza de uma informação,
    ============================================================ */
 const CONFIG = {
   // Preço mostrado em todos os lugares da página. Vazio: some de todos.
-  PRECO: "R$ 67",
+  PRECO: "R$ 79",
   // Preço que vale depois do lançamento. Vazio: a frase "Depois, R$ 97." some.
   PRECO_DEPOIS: "R$ 97",
   // Endereço da página de pagamento na Cakto (https://pay.cakto.com.br/...).
@@ -1009,6 +1028,13 @@ const CONFIG = {
     // observa o pai: o próprio giz está recortado e não contaria como visível
     $$(".desenha").forEach((el) => { el.classList.add("por-vir"); olho.observe(el.parentElement); });
   }
+
+  // As imagens do Notion (capas e ícones) só são baixadas quando a demonstração está chegando.
+  const perto = () => $("#demo").classList.add("perto");
+  if ("IntersectionObserver" in window) {
+    const chega = new IntersectionObserver(([i]) => { if (i.isIntersecting) { perto(); chega.disconnect(); } }, { rootMargin: "500px 0px" });
+    chega.observe($("#demo"));
+  } else perto();
 
   // Demonstração do template: um relógio só move o computador e o celular.
   // Sem script ou com movimento reduzido, fica o quadro parado que está no HTML.
