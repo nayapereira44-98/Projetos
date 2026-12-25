@@ -10,7 +10,7 @@ Endereço, depois de publicada: https://nayapereira44-98.github.io/Projetos/rasc
 - Um cartão por produto: capa e vídeos (passe para o lado), preço e botões que levam à página de venda do produto. A compra acontece lá.
 - Faixa "Alguma dessas é a sua?": cada frase leva ao produto que ajuda. São situações, não depoimentos.
 - Versão clara e escura, conforme o aparelho.
-- Marcações `utm_` no link da bio seguem até a página de venda do produto. Ainda não passam dela para a Cakto.
+- Marcações `utm_` no link da bio seguem até a página de venda e, dela, para a Cakto, junto com `sck=vitrine`.
 
 ## Como mudar
 

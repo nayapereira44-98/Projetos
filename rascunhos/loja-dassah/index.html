@@ -232,8 +232,9 @@ document.getElementById("fila").innerHTML = SITUACOES.map(([frase, p, ajuda, par
   return `<li><a href="${link}${parte}"><q>${frase}</q><span><img src="${capa}" width="44" height="44" alt="" loading="lazy"><span style="display:block"><b>${nome}</b>${ajuda}</span></span></a></li>`;
 }).join("");
 
-// De onde a pessoa veio (utm_... do link da bio) segue junto para a página de venda do produto.
+// De onde a pessoa veio (utm_... do link da bio) segue junto para a página de venda e, dela, para a Cakto.
 const origem = [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"));
+origem.push(["sck", "vitrine"]); // na Cakto, a venda aparece como vinda da vitrine
 document.querySelectorAll("main a[href^='https://']").forEach((a) => {
   const url = new URL(a.href);
   origem.forEach(([k, v]) => url.searchParams.set(k, v));

@@ -1328,5 +1328,18 @@ const CONFIG = {
   }
 })();
 </script>
+<script>
+// ORIGEM DA VENDA: o que veio marcado no endereço (utm_... e sck, por exemplo da vitrine) segue junto para a Cakto.
+// Sem marcação, os links de compra ficam como estão.
+(() => {
+  const origem = [...new URLSearchParams(location.search)].filter(([nome]) => nome.startsWith("utm_") || nome === "sck");
+  if (!origem.length) return;
+  document.querySelectorAll('a[href^="https://pay.cakto.com.br/"]').forEach((link) => {
+    const url = new URL(link.href);
+    origem.forEach(([nome, valor]) => url.searchParams.set(nome, valor));
+    link.href = url;
+  });
+})();
+</script>
 </body>
 </html>

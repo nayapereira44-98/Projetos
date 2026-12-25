@@ -58,3 +58,7 @@ Todas foram só cortadas, reduzidas e ajustadas na cor geral. No topo para compu
 Se o template mudar no Notion (nome de agente, ícone, texto da ficha), atualize também a demonstração: no `index.html`, procure por `id="demo"`. O conteúdo aparece duas vezes, no computador e no celular.
 
 Se o título do topo mudar, a imagem `compartilhar.jpg` (a que aparece no WhatsApp) precisa ser refeita.
+
+## Origem da venda
+
+As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`rascunhos/loja-dassah/`) vai com `sck=vitrine`.
