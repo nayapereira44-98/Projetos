@@ -4,6 +4,7 @@ Pasta pública para ver e validar trabalhos em andamento antes de virarem projet
 
 Endereço: https://nayapereira44-98.github.io/Projetos/rascunhos/
 
+- `loja-dassah/`: vitrine da dassah.co para o link da bio, com o Perfil Organizado e a Piscina de Agentes. Em validação.
 - `../piscina-de-agentes/`: página de venda da Piscina de Agentes, biblioteca no Notion com 30 agentes de IA da dassah.co. Publicada em https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 - `../perfil-organizado/`: página de venda do Perfil Organizado, planejador de redes sociais no Notion da dassah.co. Publicada em https://nayapereira44-98.github.io/Projetos/perfil-organizado/
 - `igreja-arena-v3/`: link da cadeira com a identidade visual oficial (Guia de Marca ARENA 2027), versão para validação. Mesmo caminho da v2, com logo, cores, fontes, ornamentos e vídeo no início.

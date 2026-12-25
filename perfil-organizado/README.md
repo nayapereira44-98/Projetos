@@ -26,3 +26,7 @@ Landing page do Perfil Organizado, planejador de redes sociais no Notion da dass
 2. Conferir na Cakto se o e-mail de suporte é o mesmo da página.
 3. Mandar o endereço para si mesma no WhatsApp e ver se a imagem aparece.
 4. Em 11 de janeiro de 2027, subir o preço para R$ 197 (veja "Prazo do lançamento").
+
+## Origem da venda
+
+As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`rascunhos/loja-dassah/`) vai com `sck=vitrine`.
