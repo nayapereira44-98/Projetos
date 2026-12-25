@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loja dassah.co</title>
-<meta name="claude:search" content="Vitrine de produtos digitais da dassah.co, para o link da bio. Mostra o Perfil Organizado e a Piscina de Agentes em cartões com capa e vídeo, com preço, botão de compra e link para a página de cada um. Abaixo, uma faixa de situações leva ao produto certo. Visual em bordô e seda, com o monograma em relevo.">
+<meta name="claude:search" content="Vitrine de produtos digitais da dassah.co, para o link da bio. Mostra o Perfil Organizado e a Piscina de Agentes em cartões com capa e vídeo, com preço e botões para a página de venda de cada um. Abaixo, uma faixa de situações leva ao produto certo. Visual em bordô e seda, com o monograma em relevo.">
 <meta name="description" content="Perfil Organizado e Piscina de Agentes: dois produtos digitais da dassah.co, prontos para usar no Notion. Pagamento único.">
 <meta name="robots" content="noindex">
 <!-- Ao publicar de vez: apague a linha "robots" acima e troque os endereços das 3 linhas abaixo pelo endereço final. -->
@@ -108,7 +108,6 @@ h1{font-size:clamp(2rem,4.2vw,3.25rem)}
 .vazado:hover{background:var(--botao);color:var(--botao-txt)}
 .breve{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:24px;padding:24px;border:1px dashed var(--linha);border-radius:10px;color:var(--apoio);text-align:center}
 .breve strong{font:400 1.375rem/1.2 var(--titulo);color:var(--tinta)}
-.garantia{margin-top:24px;text-align:center;color:var(--apoio);font-size:.9375rem}
 
 /* ---------- Situações ---------- */
 .situacoes{background:var(--faixa);padding-block:clamp(44px,5vw,68px)}
@@ -166,8 +165,8 @@ footer .legal{margin-top:10px;color:#c9b9ab;font-size:.8125rem}
         <!-- PREÇO: mude aqui, na página do produto e na Cakto. Em 11/01/2027 o lançamento acaba. -->
         <p class="preco"><strong>R$&nbsp;97</strong> <span>Lançamento até 10 de janeiro. Depois, R$&nbsp;197.</span></p>
         <div class="acoes">
-          <a class="botao" data-compra href="https://pay.cakto.com.br/uhcaurr">Comprar o planejador</a>
-          <a class="botao vazado" href="https://nayapereira44-98.github.io/Projetos/perfil-organizado/">Ver por dentro</a>
+          <a class="botao" href="https://nayapereira44-98.github.io/Projetos/perfil-organizado/">Conhecer o planejador</a>
+          <a class="botao vazado" href="https://nayapereira44-98.github.io/Projetos/perfil-organizado/#por-dentro">Ver por dentro</a>
         </div>
       </div>
     </article>
@@ -186,7 +185,7 @@ footer .legal{margin-top:10px;color:#c9b9ab;font-size:.8125rem}
         <!-- PREÇO: mude aqui, na página do produto e na Cakto. -->
         <p class="preco"><strong>R$&nbsp;67</strong> <span>Lançamento por tempo limitado. Depois, R$&nbsp;97.</span></p>
         <div class="acoes">
-          <a class="botao" data-compra href="https://pay.cakto.com.br/3ermqp7_1537295?sck=vitrine">Comprar os 30 agentes</a>
+          <a class="botao" href="https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/">Conhecer os 30 agentes</a>
           <a class="botao vazado" href="https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/#teste">Testar um grátis</a>
         </div>
       </div>
@@ -196,7 +195,6 @@ footer .legal{margin-top:10px;color:#c9b9ab;font-size:.8125rem}
   <!-- PRÓXIMO PRODUTO: quando existir, copie um <article class="cartao"> para dentro da grade e apague esta linha. -->
   <p class="breve"><strong>Em breve</strong> <span>Tem produto novo a caminho.</span></p>
 
-  <p class="garantia">Pagamento pela Cakto. Você tem 7 dias após a compra para pedir o dinheiro de volta.</p>
 </section>
 
 <section class="situacoes" aria-labelledby="t-situacoes">
@@ -234,9 +232,9 @@ document.getElementById("fila").innerHTML = SITUACOES.map(([frase, p, ajuda, par
   return `<li><a href="${link}${parte}"><q>${frase}</q><span><img src="${capa}" width="44" height="44" alt="" loading="lazy"><span style="display:block"><b>${nome}</b>${ajuda}</span></span></a></li>`;
 }).join("");
 
-// De onde a pessoa veio (utm_... do link da bio) segue junto para a página de pagamento.
+// De onde a pessoa veio (utm_... do link da bio) segue junto para a página de venda do produto.
 const origem = [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"));
-document.querySelectorAll("[data-compra]").forEach((a) => {
+document.querySelectorAll("main a[href^='https://']").forEach((a) => {
   const url = new URL(a.href);
   origem.forEach(([k, v]) => url.searchParams.set(k, v));
   a.href = url;
