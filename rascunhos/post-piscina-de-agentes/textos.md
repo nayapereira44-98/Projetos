@@ -10,7 +10,7 @@ No carrossel tem 5 exemplos: proposta, preço, cobrança, posts e jantar.
 
 Eles fazem parte da Piscina de Agentes, da dassah.co: 30 agentes organizados no Notion, um aplicativo de anotações. Cada um vem com uma ficha que diz quando usar, o que ter em mãos e o que conferir.
 
-Custa R$ 67, pagamento único. É preço de lançamento por tempo limitado. Depois, R$ 97.
+Custa R$ 79, pagamento único. É preço de lançamento por tempo limitado. Depois, R$ 97.
 
 Quer molhar o pé primeiro? Comente PISCINA. A gente manda o link da página, onde um agente está aberto para testar de graça.
 
@@ -38,7 +38,7 @@ Aqui está: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 
 Comece pelo Professor Particular, que é grátis: copie o texto, cole na sua IA e responda às perguntas.
 
-Gostou? Os 30 agentes custam R$ 67, em pagamento único. É preço de lançamento por tempo limitado. Depois, R$ 97. Se desistir em até 7 dias, a gente devolve todo o valor.
+Gostou? Os 30 agentes custam R$ 79, em pagamento único. É preço de lançamento por tempo limitado. Depois, R$ 97. Se desistir em até 7 dias, a gente devolve todo o valor.
 
 Botão: Abrir a página
 

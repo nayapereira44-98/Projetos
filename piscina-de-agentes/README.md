@@ -18,7 +18,6 @@ Endereço: https://nayapereira44-98.github.io/Projetos/piscina-de-agentes/
 Abra o `index.html` e procure por `CONFIGURAÇÃO`. Escreva entre as aspas:
 
 - `PRECO`: preço de lançamento, mostrado em toda a página (hoje, R$ 79). Vazio: o preço some de todos os lugares.
-- Taxa da Cakto: o aviso de R$ 0,99 fica logo acima do botão da oferta. Se a taxa mudar, procure por `class="taxa"` no `index.html`.
 - `PRECO_DEPOIS`: preço que vale depois do lançamento (R$ 97). Vazio: a frase "Preço de lançamento..." some. Quando o lançamento acabar, coloque o preço novo em `PRECO` e esvazie este.
 - `LINK_PAGAMENTO`: endereço da página de pagamento na Cakto. Enquanto estiver vazio, a oferta avisa "As vendas abrem em breve."
 - `EMAIL_SUPORTE`: e-mail para dúvidas e reembolso.
@@ -66,3 +65,7 @@ Capas e ícones da demonstração, em versão leve (66 KB ao todo, baixados só 
 Se o template mudar no Notion (nome de agente, ícone, texto da ficha), atualize também a demonstração: no `index.html`, procure por `id="demo"`. O conteúdo aparece duas vezes, no computador e no celular.
 
 Se o título do topo mudar, a imagem `compartilhar.jpg` (a que aparece no WhatsApp) precisa ser refeita.
+
+## Origem da venda
+
+As marcações `utm_` e `sck` do endereço seguem para o link de pagamento da Cakto. Quem chega pela vitrine (`rascunhos/loja-dassah/`) vai com `sck=vitrine`.
