@@ -24,7 +24,7 @@ svg{position:absolute;overflow:visible}.ink{fill:none;stroke:#B3261E;stroke-widt
 </style><body>
 <div id=cam><div id=desk></div><div id=pile></div>
 <div class="sh gr" id=A style="left:60px;top:250px;width:960px;height:520px"><div class=a style="left:54px;top:80px;white-space:nowrap;font-size:126px;line-height:.95;letter-spacing:-.015em">Quantos clientes<br>vieram do Instagram<br>em 2026?</div></div>
-<div class="sl gr" id=c0 style="left:130px;top:900px">Muitos</div><div class="sl gr" id=c1 style="left:154px;top:1105px">Poucos</div><div class="sl gr" id=c2 style="left:122px;top:1310px">Não faço ideia</div>
+<div class="sl gr" id=c0 style="background:#45171B;color:#F8F3E9;left:130px;top:900px">Muitos</div><div class="sl gr" id=c1 style="background:#D3AFA0;left:154px;top:1105px">Poucos</div><div class="sl gr" id=c2 style="background:#FFFBF2;left:122px;top:1310px">Não faço ideia</div>
 <svg id=cs width=1080 height=1920 style="left:0;top:0"><path class=ink id=ci d="M640 1296C420 1270 92 1290 96 1396C104 1512 470 1518 690 1490C850 1464 850 1330 560 1290"/></svg>
 <div class="sh gr" id=F style="left:70px;top:250px;width:940px;height:1250px">
 <div class=yr>202<div id=dg><span>6</span><span style="color:#B3261E">7</span></div></div>
@@ -42,13 +42,14 @@ svg{position:absolute;overflow:visible}.ink{fill:none;stroke:#B3261E;stroke-widt
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),k=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 
 
-const T={c:[3.92,4.58,5.32],ci:6.2,F:7.45,yr:8.35,h1:9.5,h2:11.25,rows:11.9,ty:12.35,h3:12.75,end:15.2};window.T=T;
+const T={c:[3.92,4.85,6.4],ci:7.0,F:8.0,yr:9.2,h1:10.2,h2:12.95,rows:11.1,ty:14.0,h3:14.5,end:16.35};window.T=T;
 const st=(e,v)=>Object.assign((typeof e=='string'?$(e):e).style,v);
 const rnd=d=>{const x=Math.sin(d*12.9898)*43758.5453;return x-Math.floor(x)};
 // fichas de clientes, sem a origem anotada
 const L=[];[[40,850],[395,880],[735,845],[-60,1130],[250,1150],[560,1120],[840,1160],[90,1010],[640,1000],[330,1040],[10,1290],[700,1290],[380,1270]].forEach(([x,y],i)=>{const e=document.createElement('div');e.className='rc gr';e.style.cssText=`left:${x}px;top:${y}px`;e.innerHTML=`Cliente ${i+1}<hr><hr style="width:${50+rnd(i+3)*40}%"><u>Chegou por:</u><hr style="background:#B3261E;height:4px;margin-top:44px">`;$('pile').append(e);L.push({e,i,r:rnd(i+1)})});
 // contagem em grupos de cinco
 const TY=[];[[4,712],[6,844],[3,976]].forEach(([n,y],r)=>{for(let j=0;j<n;j++){const g=j/5|0,m=j%5,x=560+g*170+m*28,id='y'+r+j;$('ty').insertAdjacentHTML('beforeend',m==4?`<path class=ink style="stroke:#B3261E;stroke-width:9" id=${id} d="M${x-132} ${y+94}L${x-8} ${y+38}"/>`:`<path class=ink style="stroke:#B3261E;stroke-width:9" id=${id} d="M${x+3} ${y+32}L${x-2} ${y+100}"/>`);TY.push({id,o:j*3+r})}});TY.sort((a,b)=>a.o-b.o);
+$('pile').insertAdjacentHTML('beforeend','<div id=dm style="position:absolute;inset:-200px;background:#4d0d0a"></div>');
 for(const p of['ci',...TY.map(a=>a.id)]){const l=$(p).getTotalLength();$(p).style.strokeDasharray=l+' '+(l+60);$(p)._L=l}
 const ink=(p,x)=>{$(p).style.strokeDashoffset=$(p)._L*(1-x);$(p).style.opacity=x>0?1:0};
 const drop=(e,t,a,r)=>{const x=eo(k(t,a,.42));st(e,{opacity:x>0?1:0,transform:`translateY(${(1-x)*-70}px) rotate(${r+(1-x)*5}deg) scale(${1.28-.28*x})`})};
@@ -59,13 +60,14 @@ window.render=t=>{
  st('A',{transform:`rotate(-1deg)`});
  for(const o of L){const x=eo(k(t,-.5+o.i*.2,.45));st(o.e,{opacity:x>0?1:0,transform:`translateY(${(1-x)*-90}px) rotate(${(o.r-.5)*22+(1-x)*8}deg) scale(${1.35-.35*x})`})}
  [-1.2,1.1,-.6].forEach((r,i)=>{drop('c'+i,t,T.c[i],r);if(gone)$('c'+i).style.opacity=0});
+ st('dm',{opacity:.5*eo(k(t,T.c[0]-.1,.5))});
  ink('ci',io(k(t,T.ci,.75)));
  st('F',{opacity:f>0?1:0,transform:`translateY(${(1-f)*1600}px) rotate(${.8+(1-f)*6}deg)`});
  st('dg',{transform:`translateY(${-262*io(k(t,T.yr,.6))}px)`});
  up('h1',t,T.h1);up('h2',t,T.h2);up('rows',t,T.rows);up('h3',t,T.h3);up('h4',t,T.rows);
- TY.forEach((a,i)=>ink(a.id,eo(k(t,T.ty+i*.15,.16))));
+ TY.forEach((a,i)=>ink(a.id,eo(k(t,T.ty+i*.13,.16))));
  if(t>T.ci-.4&&t<T.ci+1.2){const e=$('ci'),x=io(k(t,T.ci,.75)),P=e.getPointAtLength(e._L*x).matrixTransform(e.getScreenCTM()),off=(1-eo(k(t,T.ci-.4,.38)))+io(k(t,T.ci+.75,.45)),M=new DOMMatrix(getComputedStyle($('cam')).transform),v=M.inverse().transformPoint(new DOMPoint(P.x-540,P.y-960));st('pen',{opacity:1,transform:`translate(${v.x+510+off*700}px,${v.y+960+off*900}px) rotate(-34deg)`})}else st('pen',{opacity:0});
  const e=io(k(t,T.end,.5));st('end',{clipPath:`inset(${(1-e)*100}% 0 0 0)`});
- ['e1','e2','e3','e4'].forEach((i,n)=>{const x=eo(k(t,[15.5,15.65,17.2,17.35][n],.6));st(i,{transform:`translateY(${(1-x)*115}%)`})});
- st('q',{opacity:eo(k(t,18.5,.5))});st('lg',{opacity:eo(k(t,T.end+.3,.6))});
+ ['e1','e2','e3','e4'].forEach((i,n)=>{const x=eo(k(t,[16.65,16.8,18.65,18.8][n],.6));st(i,{transform:`translateY(${(1-x)*115}%)`})});
+ st('q',{opacity:eo(k(t,20,.5))});st('lg',{opacity:eo(k(t,T.end+.3,.6))});
 };render(0)</script>

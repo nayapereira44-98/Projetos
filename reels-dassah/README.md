@@ -6,7 +6,7 @@ Vídeos verticais (1080 x 1920, 30 quadros por segundo) para o Instagram. Uma pa
 |---|---|---|
 | 01 · Primeiro o negócio, depois o post | 29 s | `video.mp4` e `capa.jpg` |
 | 02 · Não precisa postar todo dia. Precisa saber por quê. | 29 s | `video.mp4` e `capa.jpg` |
-| 03 · Quantos clientes vieram do Instagram em 2026? | 21 s | `video.mp4` e `capa.jpg` |
+| 03 · Quantos clientes vieram do Instagram em 2026? | 22 s | `video.mp4` (voz Gemma), `video-isabella.mp4` (voz Isabella) e `capa.jpg` |
 
 ## Como refazer um vídeo
 
@@ -19,3 +19,5 @@ Dentro da pasta do vídeo:
 5. `ffmpeg -framerate 30 -i f/%04d.jpg -i a.wav -vf format=yuv420p -c:v libx264 -crf 18 -c:a aac -af loudnorm=I=-15:TP=-1.5 -ar 48000 -movflags +faststart -shortest video.mp4`
 
 Manter o texto importante entre 250 e 1.500 px de altura: fora disso, os botões do Instagram cobrem.
+
+No vídeo 03, a narração é gravada frase por frase (`narracao.py` gera as tentativas, `frases/` guarda as escolhidas). `python3 voz.py` junta as frases e `python3 som.py gemma` (ou `isabella`) cria o som final, `gemma-mix.wav`.
