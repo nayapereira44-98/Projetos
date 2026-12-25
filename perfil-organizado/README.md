@@ -2,7 +2,8 @@
 
 Landing page do Perfil Organizado, planejador de redes sociais no Notion da dassah.co (R$ 97 no lançamento, pagamento único).
 
-- **Endereço:** https://nayapereira44-98.github.io/Projetos/perfil-organizado/
+- **Endereço:** https://perfil-organizado.pages.dev/
+- **Publicação:** Cloudflare Pages, projeto `perfil-organizado`. Toda mudança nesta pasta que chega à `main` vai ao ar sozinha. O endereço antigo (GitHub Pages) continua funcionando.
 - **Como é feita:** a página está em `index.html`; os vídeos e as fotos reais do planejador estão na pasta `midia/`. Não usa banco de dados nem coleta dados de quem visita.
 - **Serviços:** Cakto (pagamento), Google Fonts (letras Fraunces, Inter e Reenie Beanie) e GitHub Pages (hospedagem gratuita).
 
