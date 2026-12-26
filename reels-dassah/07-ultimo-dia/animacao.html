@@ -1,0 +1,53 @@
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@500;600&family=Fraunces:opsz,wght@144,400&display=block">
+<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#45171B;font-family:"Instrument Serif"}
+#cam,#ui{position:absolute;inset:0}.a{position:absolute}
+#desk{position:absolute;inset:-200px;background:radial-gradient(90% 60% at 25% 20%,#6a2a2f,#45171B 60%,#2A0B0F)}
+.sh{position:absolute;background:#EFE7D8;color:#2A0B0F;box-shadow:0 3px 5px #0004,0 34px 60px #0007}
+.gr::after,#desk::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .15 0 0 0 1.1 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.big{font-size:196px;line-height:.94;letter-spacing:-.015em}.red{color:#B3261E}
+.lab{font:600 38px "Hanken Grotesk";color:#5E3A35}
+.card{position:absolute;left:150px;width:700px;height:170px;background:#fbf7ee;box-shadow:0 2px 4px #0003,0 16px 28px #0004;font-size:78px;display:flex;align-items:center;padding:0 44px;color:#2A0B0F}
+svg{position:absolute;overflow:visible}.ink{fill:none;stroke:#B3261E;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+#light{position:absolute;inset:-300px;background:repeating-linear-gradient(112deg,#fff0 0 330px,#ffe9c81f 380px 690px,#fff0 740px 900px);mix-blend-mode:screen}
+#end{position:absolute;inset:0;background:#2A0B0F;color:#EFE7D8}
+.ln{overflow:hidden;padding-bottom:.12em}.ln>span{display:block}
+
+#desk{background:radial-gradient(90% 60% at 25% 20%,#c3d3d3,#A9C0C3 60%,#8fabb0)}
+.c{position:absolute;left:0;right:0;text-align:center;letter-spacing:-.015em;line-height:1;white-space:nowrap;color:#2A0B0F}
+#cal{position:absolute;left:215px;top:690px;width:650px;height:720px;perspective:1800px}
+.pg{position:absolute;inset:0;background:#F8F3E9;box-shadow:0 2px 4px #0002,0 26px 50px #17333855;text-align:center;color:#2A0B0F;transform-origin:50% 0;backface-visibility:hidden}
+.pg i{position:absolute;left:0;right:0;top:0;height:128px;background:#45171B;color:#F8F3E9;font:600 46px/128px "Hanken Grotesk"}
+.pg b{position:absolute;left:0;right:0;top:120px;font-weight:400;font-size:440px;line-height:1.1;letter-spacing:-.02em}
+.pg u{position:absolute;left:0;right:0;bottom:46px;text-decoration:none;font:500 44px "Hanken Grotesk";color:#5E3A35}
+#pr{transform:none}
+#end{background:#F8F3E9;color:#2A0B0F}
+</style><body>
+<div id=cam><div id=desk></div><div id=light></div></div>
+<div class=c id=a style="top:316px;font-size:146px"><div class=ln><span id=a1>Hoje é o último dia</span></div><div class=ln style="margin-top:-.08em"><span id=a2 >por R$ 97</span></div></div>
+<div class=c id=b style="top:316px;font-size:146px"><div class=ln><span id=b1>Amanhã,</span></div><div class=ln style="margin-top:-.08em"><span id=b2 >R$ 197</span></div></div>
+<div class=c id=c style="top:640px;font-size:150px"><div class=ln><span id=c1>Se você já queria,</span></div><div class=ln style="margin-top:-.08em"><span id=c2 >hoje é um bom dia.</span></div></div>
+<div class=c id=d style="top:640px;font-size:150px"><div class=ln><span id=d1>Se não for a hora,</span></div><div class=ln style="margin-top:-.08em"><span id=d2 >tudo bem.</span></div></div>
+
+<div class=c id=pn style="top:252px;font:600 42px 'Hanken Grotesk';letter-spacing:0;color:#45171B">Perfil Organizado</div><div id=cal><div class="pg gr"><i>segunda-feira</i><b>11</b><u>janeiro</u></div><div class="pg gr" id=p10><i>domingo</i><b>10</b><u>janeiro</u></div></div>
+<div id=end><div class=a id=lg style="left:92px;top:300px;font:400 60px Fraunces;color:#45171B">dassah.co</div>
+<div class=a style="left:86px;top:560px;font-size:150px;line-height:1;letter-spacing:-.015em;white-space:nowrap"><div class=ln><span id=e1>Perfil</span></div><div class=ln style="margin-top:-.08em"><span id=e2>Organizado</span></div></div>
+<div class=a id=e3 style="left:92px;top:900px;font:600 50px/1.45 'Hanken Grotesk'">Hoje, R$ 97. A partir de amanhã, R$ 197.<br><span style="font-weight:500;color:#5E3A35">Link na bio.</span></div></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),k=(t,a,d)=>cl((t-a)/d),eo=x=>1-Math.pow(1-x,4),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+
+
+
+const st=(e,v)=>Object.assign((typeof e=='string'?$(e):e).style,v);
+
+// tempos medidos na narração (segundos)
+const T={am:7.2,v197:8.55,se:10.2,bom:12.35,nao:13.75,tudo:14.95,end:16.05};window.T=T;
+const up=(i,a,t)=>st(i,{transform:`translateY(${(1-eo(k(t,a,.8)))*118}%)`});
+const txt=(i,a,o,t,a2)=>{const y=io(k(t,o,.45));st(i,{opacity:(t>=a?1:0)*(1-y),transform:`translateY(${-y*30}px)`});up(i+'1',a,t);up(i+'2',a2,t)};
+window.render=t=>{
+ st('cam',{transform:`scale(${1.02+.015*Math.sin(t*.3)})`});st('light',{transform:`translateX(${-60+t*9}px)`});
+ txt('a',-3,T.am-.35,t,-3);txt('b',T.am,T.se-.35,t,T.v197);txt('c',T.se,T.nao-.4,t,T.bom);txt('d',T.nao,T.end-.15,t,T.tudo);st('pn',{opacity:1-io(k(t,T.se-.35,.45))});
+ const o=io(k(t,T.se-.35,.9));st('cal',{transform:`translateY(${o*1300+Math.sin(t*.9)*4}px) rotate(${-1.2+Math.sin(t*.6)*.3+o*4}deg)`});
+ const f=io(k(t,T.am-.25,1.15));st('p10',{transform:`rotateX(${f*100}deg)`,opacity:f<.9?1:0,filter:`brightness(${1-.18*f})`});
+ st('end',{opacity:io(k(t,T.end,.7))});up('e1',T.end+.45,t);up('e2',T.end+.6,t);st('lg',{opacity:eo(k(t,T.end+.3,.7))});st('e3',{opacity:eo(k(t,T.end+1,.7))});
+};render(0)</script>
