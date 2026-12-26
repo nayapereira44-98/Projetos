@@ -10,7 +10,7 @@ Vídeos verticais (1080 x 1920, 30 quadros por segundo) para o Instagram. Uma pa
 | 04 · Abri o planejador para você ver | 28 s (Larissa) ou 24 s (Gemma) | `video.mp4`, `video-gemma.mp4` e `capa.jpg` |
 | 05 · “Quero mais seguidores” não diz o que fazer | 27 s (Larissa) | `video.mp4` e `capa.jpg` |
 | 06 · Oito etapas, na ordem certa | 31 s (Larissa) | `video.mp4` e `capa.jpg` |
-| 07 · Hoje é o último dia por R$ 97 | 20 s (Larissa) | `video.mp4` e `capa.jpg` |
+| 07 · “Amanhã eu compro”, a história da Ana | 42 s (Larissa) ou 36 s (Daniel) | `video.mp4`, `video-daniel.mp4` e `capa.jpg` |
 
 ## Como refazer um vídeo
 
@@ -29,3 +29,5 @@ No vídeo 03, a narração é gravada frase por frase (`narracao.py` gera as ten
 O vídeo 04 usa a gravação real do planejador. Antes de gerar os quadros: `mkdir -p tela && ffmpeg -i ../../perfil-organizado/midia/celular.mp4 -vf "scale=1172:-2:flags=lanczos,unsharp=5:5:0.6" -q:v 3 tela/%04d.jpg`.
 
 No vídeo 04 a narração é uma gravação corrida, em tom de conversa (`tk/conversa.py`). `python3 som.py gemma` cria o som e `mkdir -p f-gemma && node quadros.js todos gemma` cria os quadros. Para a outra voz, troque `gemma` por `larissa`.
+
+O vídeo 07 é um desenho animado com a Ana, a mesma personagem da fábula "Agora dá pé". As cenas seguem a hora de cada palavra da narração. `python3 narracao.py larissa e1 e` grava a fala e a hora das palavras (copiar o `.json` de `tk/` para `tempo-larissa.js`, com `window.TEMPO=` na frente), `python3 som.py larissa e1` cria `mix-larissa.wav` e `node quadros.js larissa 0 1270` cria os quadros em `f-larissa/`. `node quadros.js larissa 2.5,9` gera só esses segundos, para conferir. Para a outra voz, usar `daniel e2` e 1090 quadros.
