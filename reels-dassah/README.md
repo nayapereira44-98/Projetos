@@ -9,6 +9,7 @@ Vídeos verticais (1080 x 1920, 30 quadros por segundo) para o Instagram. Uma pa
 | 03 · Quantos clientes vieram do Instagram em 2026? | 22 s | `video.mp4` (voz Gemma), `video-isabella.mp4` (voz Isabella) e `capa.jpg` |
 | 04 · Abri o planejador para você ver | 28 s (Larissa) ou 24 s (Gemma) | `video.mp4`, `video-gemma.mp4` e `capa.jpg` |
 | 05 · “Quero mais seguidores” não diz o que fazer | 27 s (Larissa) | `video.mp4` e `capa.jpg` |
+| 06 · Oito etapas, na ordem certa | 31 s (Larissa) | `video.mp4` e `capa.jpg` |
 
 ## Como refazer um vídeo
 
